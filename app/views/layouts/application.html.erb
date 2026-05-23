@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html class="h-full">
+  <head>
+    <title><%= content_for(:title) || "SolidAudit" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="SolidAudit">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="h-full bg-gray-50 text-gray-900">
+    <nav class="nav-bar">
+      <div class="nav-container">
+        <div class="nav-inner">
+          <div class="nav-left">
+            <%= link_to root_path, class: "nav-logo" do %>
+              <svg xmlns="http://www.w3.org/2000/svg" class="nav-logo-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span>SolidAudit</span>
+            <% end %>
+
+            <% if user_signed_in? %>
+              <%= link_to "Dashboard", dashboard_path, class: "nav-link" %>
+              <%= link_to "History", analyses_path, class: "nav-link" %>
+            <% end %>
+          </div>
+
+          <div class="nav-right">
+            <% if user_signed_in? %>
+              <span class="nav-email"><%= current_user.email %></span>
+              <%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete }, class: "nav-signout" %>
+            <% else %>
+              <%= link_to "Sign in", new_user_session_path, class: "nav-signin" %>
+              <%= link_to "Sign up", new_user_registration_path, class: "btn-signup" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <% if notice.present? %>
+      <div class="flash-container">
+        <div class="flash-notice">
+          <p class="flash-notice-text"><%= notice %></p>
+        </div>
+      </div>
+    <% end %>
+
+    <% if alert.present? %>
+      <div class="flash-container">
+        <div class="flash-alert">
+          <p class="flash-alert-text"><%= alert %></p>
+        </div>
+      </div>
+    <% end %>
+
+    <main class="main-content">
+      <%= yield %>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<% if resource.errors.any? %>
+  <div class="form-errors">
+    <h3 class="form-errors-title"><%= pluralize(resource.errors.count, "error") %> prevented this action:</h3>
+    <ul class="form-errors-list">
+      <% resource.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

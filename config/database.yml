@@ -1,0 +1,32 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 10 } %>
+
+development:
+  <<: *default
+  database: solid_audit_development
+
+test:
+  <<: *default
+  database: solid_audit_test
+
+production:
+  primary:
+    <<: *default
+    database: solid_audit_production
+    username: <%= ENV["DATABASE_USERNAME"] %>
+    password: <%= ENV["DATABASE_PASSWORD"] %>
+    host: <%= ENV.fetch("DATABASE_HOST") { "localhost" } %>
+  cache:
+    <<: *default
+    database: solid_audit_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *default
+    database: solid_audit_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *default
+    database: solid_audit_production_cable
+    migrations_paths: db/cable_migrate

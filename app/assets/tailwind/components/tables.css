@@ -1,0 +1,98 @@
+/* Data tables (history, dashboard) */
+
+.data-table-wrap {
+  @apply bg-white rounded-xl shadow-sm border overflow-hidden;
+}
+
+.data-table {
+  @apply min-w-full divide-y divide-gray-200;
+}
+
+.data-table thead {
+  @apply bg-gray-50;
+}
+
+.data-table th {
+  @apply px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider;
+}
+
+.data-table th.center {
+  @apply text-center;
+}
+
+.data-table tbody {
+  @apply divide-y divide-gray-200;
+}
+
+.data-table tbody tr {
+  @apply hover:bg-gray-50;
+}
+
+.data-table td {
+  @apply px-6 py-4 text-sm;
+}
+
+.data-table td.primary {
+  @apply font-medium text-gray-900;
+}
+
+.data-table td.muted {
+  @apply text-gray-500;
+}
+
+.data-table td.center {
+  @apply text-center text-gray-600;
+}
+
+.data-table td.right {
+  @apply text-right;
+}
+
+.page-title {
+  @apply text-3xl font-bold text-gray-900;
+}
+
+.page-subtitle {
+  @apply mt-1 text-gray-500;
+}
+
+.empty-state {
+  @apply text-center py-16 bg-white rounded-xl shadow-sm border;
+}
+
+.empty-state-text {
+  @apply text-gray-500;
+}
+
+/* List panels (dashboard saved repos, recent analyses) */
+.list-panel {
+  @apply bg-white rounded-xl shadow-sm border;
+}
+
+.list-panel-header {
+  @apply px-6 py-4 border-b;
+}
+
+.list-panel-title {
+  @apply text-lg font-semibold text-gray-900;
+}
+
+.list-panel-empty {
+  @apply px-6 py-8 text-center text-gray-400;
+}
+
+.list-panel-row {
+  @apply px-6 py-4 flex items-center justify-between;
+}
+
+.list-panel-name {
+  @apply font-medium text-gray-900;
+}
+
+.list-panel-meta {
+  @apply text-xs text-gray-400;
+}
+
+.list-panel-actions {
+  @apply flex items-center gap-2;
+}

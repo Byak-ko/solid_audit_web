@@ -1,0 +1,61 @@
+<div class="max-w-4xl mx-auto">
+  <div class="hero-section">
+    <h1 class="hero-title">Analyze your Ruby code quality</h1>
+    <p class="hero-subtitle">
+      SolidAudit checks your code against SOLID principles and calculates technical debt using industry-standard metrics (Chidamber & Kemerer suite).
+    </p>
+  </div>
+
+  <div class="analyze-form-card">
+    <%= form_with url: analyses_path, method: :post, class: "analyze-form" do |f| %>
+      <div class="flex-1">
+        <%= f.text_field :github_url,
+          placeholder: "https://github.com/owner/repository",
+          required: true,
+          pattern: "https://github\\.com/.+/.+",
+          class: "form-input-lg" %>
+      </div>
+      <%= f.submit "Analyze", class: "btn-primary-lg" %>
+    <% end %>
+  </div>
+
+  <% unless user_signed_in? %>
+    <div class="guest-banner">
+      <p class="guest-banner-text">
+        <%= link_to "Sign up", new_user_registration_path, class: "guest-banner-link" %> to save your analysis history, track progress, and bookmark repositories.
+      </p>
+    </div>
+  <% end %>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon-circle feature-icon-circle--indigo">
+        <svg xmlns="http://www.w3.org/2000/svg" class="feature-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+      </div>
+      <h3 class="feature-title">C&K Metrics</h3>
+      <p class="feature-text">LOC, WMC, CBO, LCOM4, DIT, RFC calculated for every class</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon-circle feature-icon-circle--green">
+        <svg xmlns="http://www.w3.org/2000/svg" class="feature-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      </div>
+      <h3 class="feature-title">SOLID Analysis</h3>
+      <p class="feature-text">Detects violations of SRP, OCP, LSP, ISP, and DIP principles</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon-circle feature-icon-circle--amber">
+        <svg xmlns="http://www.w3.org/2000/svg" class="feature-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="feature-title">Technical Debt</h3>
+      <p class="feature-text">Adaptive remediation cost with TDR% rating from A to E</p>
+    </div>
+  </div>
+</div>
