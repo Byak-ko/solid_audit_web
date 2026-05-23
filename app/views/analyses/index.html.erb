@@ -1,0 +1,49 @@
+<div class="mb-8">
+  <h1 class="page-title">Analysis History</h1>
+  <p class="page-subtitle">All your past code analyses</p>
+</div>
+
+<% if @analyses.any? %>
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Repository</th>
+          <th>Date</th>
+          <th class="center">Rating</th>
+          <th class="center">TDR%</th>
+          <th class="center">Violations</th>
+          <th class="center">Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @analyses.each do |analysis| %>
+          <tr>
+            <td class="primary"><%= analysis.project_name %></td>
+            <td class="muted"><%= analysis.created_at.strftime("%b %d, %Y %H:%M") %></td>
+            <td class="center">
+              <% if analysis.completed? && analysis.rating %>
+                <span class="rating-badge-sm rating-badge-sm--<%= analysis.rating %>"><%= analysis.rating %></span>
+              <% else %>
+                <span class="text-gray-400">&mdash;</span>
+              <% end %>
+            </td>
+            <td class="center"><%= analysis.completed? ? "#{analysis.tdr_percent&.round(1)}%" : "&mdash;".html_safe %></td>
+            <td class="center"><%= analysis.completed? ? analysis.total_violations : "&mdash;".html_safe %></td>
+            <td class="center">
+              <span class="status-badge status-badge--<%= analysis.status %>"><%= analysis.status %></span>
+            </td>
+            <td class="right">
+              <%= link_to "Details", analysis_path(analysis), class: "btn-link" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="empty-state">
+    <p class="empty-state-text">No analyses yet. Start by analyzing a repository from the <%= link_to "home page", root_path, class: "auth-link" %>.</p>
+  </div>
+<% end %>

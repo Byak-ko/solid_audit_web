@@ -1,0 +1,70 @@
+/* Landing / home page */
+
+.hero-section {
+  @apply text-center mb-12;
+}
+
+.hero-title {
+  @apply text-5xl font-extrabold text-gray-900 tracking-tight;
+}
+
+.hero-subtitle {
+  @apply mt-4 text-xl text-gray-500 max-w-2xl mx-auto;
+}
+
+.analyze-form-card {
+  @apply bg-white rounded-2xl shadow-lg p-8 mb-8;
+}
+
+.analyze-form {
+  @apply flex flex-col sm:flex-row gap-4;
+}
+
+.guest-banner {
+  @apply bg-indigo-50 border border-indigo-200 rounded-xl p-6 text-center;
+}
+
+.guest-banner-text {
+  @apply text-indigo-700;
+}
+
+.guest-banner-link {
+  @apply font-semibold underline;
+}
+
+/* Feature cards */
+.features-grid {
+  @apply mt-16 grid grid-cols-1 md:grid-cols-3 gap-8;
+}
+
+.feature-card {
+  @apply text-center;
+}
+
+.feature-icon-circle {
+  @apply inline-flex items-center justify-center w-14 h-14 rounded-full mb-4;
+}
+
+.feature-icon-circle--indigo {
+  @apply bg-indigo-100 text-indigo-600;
+}
+
+.feature-icon-circle--green {
+  @apply bg-green-100 text-green-600;
+}
+
+.feature-icon-circle--amber {
+  @apply bg-amber-100 text-amber-600;
+}
+
+.feature-icon {
+  @apply h-7 w-7;
+}
+
+.feature-title {
+  @apply text-lg font-semibold text-gray-900;
+}
+
+.feature-text {
+  @apply mt-2 text-gray-500;
+}

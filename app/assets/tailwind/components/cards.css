@@ -1,0 +1,57 @@
+/* Card containers */
+
+.card {
+  @apply bg-white rounded-xl shadow-sm border p-6;
+}
+
+.card--center {
+  @apply text-center;
+}
+
+.card-label {
+  @apply text-sm font-medium text-gray-500 uppercase tracking-wide;
+}
+
+.card-big-value {
+  @apply mt-2 text-4xl font-extrabold text-gray-900;
+}
+
+.card-subtext {
+  @apply text-sm text-gray-400;
+}
+
+.summary-grid {
+  @apply grid grid-cols-1 md:grid-cols-3 gap-6 mb-8;
+}
+
+.stats-grid {
+  @apply grid grid-cols-1 md:grid-cols-3 gap-6 mb-8;
+}
+
+.stat-card {
+  @apply bg-white rounded-xl shadow-sm border p-6;
+}
+
+.stat-label {
+  @apply text-sm font-medium text-gray-500;
+}
+
+.stat-value {
+  @apply mt-2 text-3xl font-bold text-gray-900;
+}
+
+.charts-grid {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8;
+}
+
+.chart-title {
+  @apply text-lg font-semibold text-gray-900 mb-4;
+}
+
+.chart-canvas {
+  @apply max-h-64;
+}
+
+.two-col-grid {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-8;
+}

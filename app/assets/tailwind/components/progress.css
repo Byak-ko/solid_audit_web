@@ -1,0 +1,138 @@
+/* Analysis progress / loading states */
+
+.progress-container {
+  @apply max-w-2xl mx-auto py-12;
+}
+
+.progress-title {
+  @apply text-2xl font-bold text-gray-900 text-center mb-8;
+}
+
+/* Vertical stepper */
+.stepper {
+  @apply space-y-3 mb-8;
+}
+
+.stepper-item {
+  @apply flex items-center gap-3;
+}
+
+.stepper-icon-col {
+  @apply flex-shrink-0;
+}
+
+.step-icon {
+  @apply w-8 h-8 rounded-full flex items-center justify-center;
+}
+
+.step-icon--done {
+  @apply bg-green-100 text-green-600;
+}
+
+.step-icon--active {
+  @apply bg-indigo-100 text-indigo-600;
+}
+
+.step-icon--pending {
+  @apply bg-gray-100 text-gray-400;
+}
+
+.step-svg {
+  @apply w-4 h-4;
+}
+
+.step-spinner {
+  @apply w-4 h-4 border-2 border-indigo-200 border-t-indigo-600 rounded-full animate-spin;
+}
+
+.step-dot {
+  @apply w-2 h-2 bg-gray-300 rounded-full;
+}
+
+.step-label {
+  @apply text-sm;
+}
+
+.step-label--done {
+  @apply text-green-700 font-medium;
+}
+
+.step-label--active {
+  @apply text-indigo-700 font-semibold;
+}
+
+.step-label--pending {
+  @apply text-gray-400;
+}
+
+/* Progress bar */
+.progress-section {
+  @apply mb-6;
+}
+
+.progress-bar-track {
+  @apply w-full bg-gray-200 rounded-full h-3 overflow-hidden;
+}
+
+.progress-bar-fill {
+  @apply bg-indigo-600 h-3 rounded-full transition-all duration-500 ease-out;
+}
+
+.progress-percent-text {
+  @apply text-sm text-gray-500 mt-2 text-center;
+}
+
+/* Current file indicator */
+.current-file-box {
+  @apply bg-gray-50 rounded-lg p-4 mb-6 text-center;
+}
+
+.current-file-label {
+  @apply text-xs text-gray-500 uppercase tracking-wide;
+}
+
+.current-file-path {
+  @apply text-sm font-mono text-gray-800 mt-1 break-all;
+}
+
+.current-file-count {
+  @apply text-xs text-gray-400 mt-1;
+}
+
+/* Live stats during analysis */
+.live-stats-grid {
+  @apply grid grid-cols-2 sm:grid-cols-4 gap-4;
+}
+
+.live-stat-card {
+  @apply bg-white rounded-lg border p-4 text-center;
+}
+
+.live-stat-value {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.live-stat-label {
+  @apply text-xs text-gray-500 mt-1;
+}
+
+/* Failed state */
+.analysis-failed-container {
+  @apply text-center py-20;
+}
+
+.failed-icon-circle {
+  @apply inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-100 text-red-600 mb-6;
+}
+
+.failed-icon {
+  @apply h-8 w-8;
+}
+
+.failed-title {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.failed-message {
+  @apply mt-2 text-red-600;
+}

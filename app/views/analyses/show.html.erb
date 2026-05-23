@@ -1,0 +1,128 @@
+<% if @analysis.pending? || @analysis.running? %>
+  <%= turbo_stream_from "analysis_#{@analysis.id}" %>
+  <%= render "analyses/progress", analysis: @analysis %>
+<% elsif @analysis.failed? %>
+  <%= render "analyses/progress", analysis: @analysis %>
+<% else %>
+  <%# Header %>
+  <div class="results-header">
+    <div>
+      <h1 class="results-title"><%= @analysis.project_name %></h1>
+      <p class="results-subtitle">Analyzed <%= time_ago_in_words(@analysis.created_at) %> ago</p>
+    </div>
+    <div class="results-actions">
+      <% if user_signed_in? %>
+        <%= form_with url: saved_repositories_path, method: :post, class: "inline" do |f| %>
+          <%= f.hidden_field :analysis_id, value: @analysis.id %>
+          <%= f.submit "Save Repository", class: "btn-outline" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <%# Rating and TDR %>
+  <div class="summary-grid">
+    <div class="card card--center">
+      <p class="card-label">Rating</p>
+      <p class="rating-badge rating-badge--<%= @analysis.rating_color %>">
+        <%= @analysis.rating || "?" %>
+      </p>
+    </div>
+    <div class="card card--center">
+      <p class="card-label">Technical Debt Ratio</p>
+      <p class="card-big-value"><%= @analysis.tdr_percent&.round(1) %>%</p>
+    </div>
+    <div class="card card--center">
+      <p class="card-label">Total Debt</p>
+      <p class="card-big-value"><%= @analysis.debt_hours %> hrs</p>
+      <p class="card-subtext"><%= @analysis.total_violations %> violations in <%= @analysis.total_files %> files</p>
+    </div>
+  </div>
+
+  <%# SOLID principle debt cards %>
+  <div class="principle-grid">
+    <% %w[srp ocp lsp isp dip].each do |principle| %>
+      <%
+        p_violations = @analysis.violations.where(principle: principle)
+        p_debt = p_violations.sum(:remediation_minutes)
+        p_count = p_violations.count
+      %>
+      <div class="principle-card principle-card--<%= principle %>">
+        <p class="principle-name"><%= principle.upcase %></p>
+        <p class="principle-count"><%= p_count %></p>
+        <p class="principle-debt"><%= (p_debt / 60.0).round(1) %> hrs</p>
+      </div>
+    <% end %>
+  </div>
+
+  <%# AI Summary %>
+  <% if @analysis.ai_summary.present? %>
+    <div class="ai-summary-box">
+      <div class="ai-summary-header">
+        <span class="ai-sparkle">&#10024;</span>
+        <h3 class="ai-summary-title">AI Summary</h3>
+      </div>
+      <div class="ai-summary-body">
+        <%= simple_format(@analysis.ai_summary) %>
+      </div>
+    </div>
+  <% end %>
+
+  <%# Charts %>
+  <div class="charts-grid">
+    <div class="card">
+      <h3 class="chart-title">Violations by Principle</h3>
+      <div data-controller="chart" data-chart-type-value="pie" data-chart-data-value="<%= @analysis.violations_by_principle.to_json %>">
+        <canvas data-chart-target="canvas" class="chart-canvas"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="chart-title">Top 10 Files by Debt</h3>
+      <% top_files = @analysis.top_files_by_debt(10) %>
+      <div data-controller="chart" data-chart-type-value="bar" data-chart-data-value="<%= top_files.map { |f| { label: f.file_path.split('/').last(2).join('/'), value: f.debt_score } }.to_json %>">
+        <canvas data-chart-target="canvas" class="chart-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <%# Violations table %>
+  <div class="violations-table-container">
+    <div class="violations-table-header">
+      <h3 class="violations-table-title">Violations</h3>
+    </div>
+    <% %w[srp ocp lsp isp dip].each do |principle| %>
+      <% principle_violations = @violations.select { |v| v.principle == principle } %>
+      <% next if principle_violations.empty? %>
+      <div class="violation-group">
+        <div class="violation-group-header">
+          <h4 class="violation-group-title"><%= principle.upcase %> — <%= principle_violations.size %> violations</h4>
+        </div>
+        <div class="divide-y">
+          <% principle_violations.each do |violation| %>
+            <div class="violation-row">
+              <div class="violation-content">
+                <div class="violation-meta">
+                  <span class="severity-badge severity-badge--<%= violation.severity %>"><%= violation.severity %></span>
+                  <span class="violation-class"><%= violation.class_name %></span>
+                  <span class="violation-file"><%= violation.file_report.file_path %></span>
+                </div>
+                <p class="violation-description"><%= violation.description %></p>
+                <p class="violation-cost">Fix cost: <%= violation.remediation_hours %> hrs</p>
+              </div>
+              <% if violation.ai_suggestion.present? %>
+                <button onclick="this.closest('.violation-row').querySelector('[data-ai-hint]').classList.toggle('hidden')" class="ai-hint-toggle">
+                  AI hint &#10024;
+                </button>
+              <% end %>
+            </div>
+            <% if violation.ai_suggestion.present? %>
+              <div data-ai-hint class="ai-hint-box hidden">
+                <%= simple_format(violation.ai_suggestion) %>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,83 @@
+<div class="mb-8">
+  <h1 class="page-title">Dashboard</h1>
+  <p class="page-subtitle">Your code quality overview</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <p class="stat-label">Total Analyses</p>
+    <p class="stat-value"><%= @total_analyses %></p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-label">Average Rating</p>
+    <p class="stat-value"><%= @average_rating %></p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-label">Most Problematic Principle</p>
+    <p class="stat-value"><%= @most_problematic %></p>
+  </div>
+</div>
+
+<% if @tdr_history.any? %>
+  <div class="card mb-8">
+    <h3 class="chart-title">TDR% Trend (Last 10 Analyses)</h3>
+    <div data-controller="chart" data-chart-type-value="line" data-chart-data-value="<%= @tdr_history.reverse.map { |name, tdr| { label: name, value: tdr } }.to_json %>">
+      <canvas data-chart-target="canvas" class="max-h-72"></canvas>
+    </div>
+  </div>
+<% end %>
+
+<div class="two-col-grid">
+  <div class="list-panel">
+    <div class="list-panel-header">
+      <h3 class="list-panel-title">Saved Repositories</h3>
+    </div>
+    <% if @saved_repositories.any? %>
+      <div class="divide-y">
+        <% @saved_repositories.each do |repo| %>
+          <div class="list-panel-row">
+            <div>
+              <p class="list-panel-name"><%= repo.name %></p>
+              <p class="list-panel-meta">Last analyzed: <%= repo.last_analyzed_at&.strftime("%b %d, %Y") || "Never" %></p>
+            </div>
+            <div class="list-panel-actions">
+              <%= form_with url: analyses_path, method: :post, class: "inline" do |f| %>
+                <%= f.hidden_field :github_url, value: repo.github_url %>
+                <%= f.submit "Re-analyze", class: "btn-link-transparent" %>
+              <% end %>
+              <%= link_to "Remove", saved_repository_path(repo), data: { turbo_method: :delete, turbo_confirm: "Remove this repository?" }, class: "btn-link-red" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="list-panel-empty">No saved repositories yet</div>
+    <% end %>
+  </div>
+
+  <div class="list-panel">
+    <div class="list-panel-header">
+      <h3 class="list-panel-title">Recent Analyses</h3>
+    </div>
+    <% if @recent_analyses.any? %>
+      <div class="divide-y">
+        <% @recent_analyses.each do |analysis| %>
+          <div class="list-panel-row">
+            <div>
+              <p class="list-panel-name"><%= analysis.project_name %></p>
+              <p class="list-panel-meta"><%= analysis.created_at.strftime("%b %d, %Y %H:%M") %></p>
+            </div>
+            <div class="list-panel-actions">
+              <% if analysis.completed? && analysis.rating %>
+                <span class="rating-badge-sm rating-badge-sm--<%= analysis.rating %>"><%= analysis.rating %></span>
+              <% end %>
+              <%= link_to "Details", analysis_path(analysis), class: "btn-link" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="list-panel-empty">No analyses yet</div>
+    <% end %>
+  </div>
+</div>
