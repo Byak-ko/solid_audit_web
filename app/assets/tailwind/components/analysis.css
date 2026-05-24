@@ -167,6 +167,191 @@
 .severity-badge--medium   { @apply bg-yellow-100 text-yellow-800; }
 .severity-badge--low      { @apply bg-blue-100 text-blue-800; }
 
+/* Security rating badge (S:A through S:E) */
+.security-badge {
+  @apply mt-2 inline-flex items-center px-5 py-2 rounded-full text-2xl font-extrabold border-2;
+}
+
+.security-badge--green  { @apply bg-green-100 text-green-800 border-green-300; }
+.security-badge--lime   { @apply bg-lime-100 text-lime-800 border-lime-300; }
+.security-badge--yellow { @apply bg-yellow-100 text-yellow-800 border-yellow-300; }
+.security-badge--orange { @apply bg-orange-100 text-orange-800 border-orange-300; }
+.security-badge--red    { @apply bg-red-100 text-red-800 border-red-300; }
+.security-badge--gray   { @apply bg-gray-100 text-gray-800 border-gray-300; }
+
+.security-table-header {
+  @apply flex items-center justify-between;
+}
+
+.security-rating-pill {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border;
+}
+
+/* Tech-debt money widget */
+.money-widget {
+  @apply bg-white rounded-xl shadow-sm border p-5 mb-8 flex items-center gap-4;
+}
+
+.money-widget-text {
+  @apply flex-1;
+}
+
+.money-widget-line {
+  @apply text-sm text-gray-600;
+}
+
+.money-widget-rate-wrap {
+  @apply inline-flex items-center bg-gray-50 border border-gray-200 rounded-md px-2 py-0.5 text-gray-800 font-semibold;
+}
+
+.money-widget-rate {
+  @apply w-16 bg-transparent text-gray-900 font-semibold focus:outline-none ml-0.5;
+}
+
+.money-widget-cost {
+  @apply text-3xl font-extrabold text-indigo-700 mt-1;
+}
+
+.money-widget-hint {
+  @apply text-xs text-gray-400 mt-0.5;
+}
+
+/* ISO/IEC 25010 quality profile */
+.quality-profile-grid {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8;
+}
+
+.quality-summary {
+  @apply flex flex-col;
+}
+
+.quality-score-list {
+  @apply flex flex-col gap-3 mt-2;
+}
+
+.quality-score-item {
+  @apply flex items-center gap-3 text-sm;
+}
+
+.quality-score-label {
+  @apply w-32 text-gray-700 font-medium;
+}
+
+.quality-score-bar {
+  @apply flex-1 h-2 rounded-full bg-gray-100 overflow-hidden;
+}
+
+.quality-score-fill {
+  @apply h-full rounded-full bg-indigo-500;
+}
+
+.quality-score-value {
+  @apply w-10 text-right font-semibold text-gray-900;
+}
+
+.quality-weakest {
+  @apply mt-4 p-3 rounded-lg bg-amber-50 border border-amber-200;
+}
+
+.quality-weakest-label {
+  @apply text-sm text-amber-900;
+}
+
+.quality-weakest-explain {
+  @apply text-xs text-amber-800 mt-1;
+}
+
+/* Improvement report */
+.improvement-report-card {
+  @apply bg-white rounded-xl shadow-sm border p-6 mb-8;
+}
+
+.improvement-report-title {
+  @apply text-lg font-semibold text-gray-900 mb-4;
+}
+
+.improvement-report-list {
+  @apply flex flex-col gap-4;
+}
+
+.improvement-report-list--more {
+  @apply mt-4;
+}
+
+.improvement-action {
+  @apply flex gap-4;
+}
+
+.improvement-action-rank {
+  @apply flex-shrink-0 w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm;
+}
+
+.improvement-action-body {
+  @apply flex-1;
+}
+
+.improvement-action-title {
+  @apply text-sm font-semibold text-gray-900;
+}
+
+.improvement-action-desc {
+  @apply text-xs text-gray-600 mt-1;
+}
+
+.improvement-action-meta {
+  @apply text-xs text-gray-500 mt-1.5;
+}
+
+.improvement-more {
+  @apply mt-4 text-sm text-indigo-600 cursor-pointer;
+}
+
+/* Print stylesheet — clean PDF output via window.print() */
+@media print {
+  .nav-bar,
+  .print-hidden,
+  .flash-container,
+  details > summary {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .main-content {
+    padding: 0 !important;
+  }
+
+  .card,
+  .money-widget,
+  .improvement-report-card,
+  .violations-table-container,
+  .principle-card {
+    box-shadow: none !important;
+    border-color: #d1d5db !important;
+    break-inside: avoid;
+  }
+
+  details {
+    open: open;
+  }
+
+  details > * {
+    display: block !important;
+  }
+
+  .ai-hint-box.hidden {
+    display: block !important;
+  }
+
+  .charts-grid,
+  .quality-profile-grid,
+  .summary-grid {
+    break-inside: avoid;
+  }
+}
+
 /* Status badges */
 .status-badge {
   @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;

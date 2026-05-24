@@ -18,6 +18,9 @@ export default class extends Controller {
       case "line":
         this.renderLine(ctx, data)
         break
+      case "radar":
+        this.renderRadar(ctx, data)
+        break
     }
   }
 
@@ -66,6 +69,44 @@ export default class extends Controller {
         },
         scales: {
           x: { beginAtZero: true }
+        }
+      }
+    })
+  }
+
+  renderRadar(ctx, data) {
+    const labels = data.labels || []
+    const values = data.values || []
+
+    new Chart(ctx, {
+      type: "radar",
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "Quality score",
+          data: values,
+          backgroundColor: "rgba(99, 102, 241, 0.2)",
+          borderColor: "#6366f1",
+          pointBackgroundColor: "#6366f1",
+          pointBorderColor: "#fff",
+          pointHoverBackgroundColor: "#fff",
+          pointHoverBorderColor: "#6366f1"
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          r: {
+            min: 0,
+            max: 100,
+            ticks: { stepSize: 20, color: "#6b7280" },
+            pointLabels: { font: { size: 12, weight: "600" }, color: "#374151" },
+            grid: { color: "rgba(107, 114, 128, 0.2)" },
+            angleLines: { color: "rgba(107, 114, 128, 0.2)" }
+          }
         }
       }
     })

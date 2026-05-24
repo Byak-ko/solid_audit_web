@@ -8,9 +8,13 @@
   <div class="results-header">
     <div>
       <h1 class="results-title"><%= @analysis.project_name %></h1>
-      <p class="results-subtitle">Analyzed <%= time_ago_in_words(@analysis.created_at) %> ago</p>
+      <p class="results-subtitle">
+        <%= @analysis.source_kind == "zip" ? "Uploaded archive" : "GitHub" %> &middot;
+        Analyzed <%= time_ago_in_words(@analysis.created_at) %> ago
+      </p>
     </div>
-    <div class="results-actions">
+    <div class="results-actions print-hidden">
+      <button type="button" class="btn-outline" onclick="window.print()">Save as PDF</button>
       <% if user_signed_in? %>
         <%= form_with url: saved_repositories_path, method: :post, class: "inline" do |f| %>
           <%= f.hidden_field :analysis_id, value: @analysis.id %>
@@ -20,7 +24,7 @@
     </div>
   </div>
 
-  <%# Rating and TDR %>
+  <%# Rating, TDR, debt %>
   <div class="summary-grid">
     <div class="card card--center">
       <p class="card-label">Rating</p>
@@ -36,6 +40,36 @@
       <p class="card-label">Total Debt</p>
       <p class="card-big-value"><%= @analysis.debt_hours %> hrs</p>
       <p class="card-subtext"><%= @analysis.total_violations %> violations in <%= @analysis.total_files %> files</p>
+    </div>
+    <div class="card card--center">
+      <p class="card-label">Security</p>
+      <p class="security-badge security-badge--<%= @analysis.security_rating_color %>">
+        <%= @analysis.security_rating || "S:?" %>
+      </p>
+      <p class="card-subtext"><%= @analysis.security_score || "—" %> / 100</p>
+    </div>
+  </div>
+
+  <%# Tech-debt money widget %>
+  <div class="money-widget"
+       data-controller="debt-money"
+       data-debt-money-hours-value="<%= @analysis.debt_hours %>">
+    <div class="money-widget-text">
+      <p class="money-widget-line">
+        At
+        <span class="money-widget-rate-wrap">
+          $<input type="number"
+                  min="1"
+                  step="1"
+                  value="50"
+                  class="money-widget-rate"
+                  data-debt-money-target="rate"
+                  data-action="input->debt-money#update change->debt-money#update">
+        </span>
+        / hour developer rate, fixing this project costs:
+      </p>
+      <p class="money-widget-cost" data-debt-money-target="cost">$0</p>
+      <p class="money-widget-hint"><%= @analysis.debt_hours %> hrs of remediation work</p>
     </div>
   </div>
 
@@ -68,6 +102,96 @@
     </div>
   <% end %>
 
+  <%# ISO/IEC 25010 quality profile %>
+  <% iso = @analysis.iso25010.presence %>
+  <% if iso.is_a?(Hash) && iso["scores"].present? %>
+    <%
+      labels  = iso["scores"].keys.map { |k| iso.dig("labels", k) || k.humanize }
+      values  = iso["scores"].values
+      weakest = iso["weakest"]
+      weakest_label = iso.dig("labels", weakest) || weakest.to_s.humanize
+    %>
+    <div class="quality-profile-grid">
+      <div class="card">
+        <h3 class="chart-title">ISO/IEC 25010 Quality Profile</h3>
+        <div data-controller="chart"
+             data-chart-type-value="radar"
+             data-chart-data-value="<%= { labels: labels, values: values }.to_json %>">
+          <canvas data-chart-target="canvas" class="chart-canvas"></canvas>
+        </div>
+      </div>
+      <div class="card quality-summary">
+        <h3 class="chart-title">Per-characteristic scores</h3>
+        <ul class="quality-score-list">
+          <% iso["scores"].each do |key, score| %>
+            <li class="quality-score-item">
+              <span class="quality-score-label"><%= iso.dig("labels", key) || key.humanize %></span>
+              <div class="quality-score-bar"><div class="quality-score-fill" style="width: <%= score %>%"></div></div>
+              <span class="quality-score-value"><%= score %></span>
+            </li>
+          <% end %>
+        </ul>
+        <% if weakest %>
+          <div class="quality-weakest">
+            <p class="quality-weakest-label">Weakest: <strong><%= weakest_label %></strong> (<%= iso["weakest_score"] %>)</p>
+            <p class="quality-weakest-explain"><%= iso["explanation"] %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <%# Prioritised improvement report %>
+  <% report = @analysis.improvement_report.presence %>
+  <% if report.is_a?(Hash) && report["actions"].present? %>
+    <div class="improvement-report-card">
+      <h3 class="improvement-report-title">
+        <% if report["projected_rating"] && report["current_rating"] && report["projected_rating"] != report["current_rating"] %>
+          To improve your project from rating <%= report["current_rating"] %> to <%= report["projected_rating"] %>, focus on:
+        <% else %>
+          Top refactoring priorities for this project:
+        <% end %>
+      </h3>
+      <ol class="improvement-report-list">
+        <% report["actions"].first(3).each_with_index do |action, idx| %>
+          <li class="improvement-action">
+            <div class="improvement-action-rank"><%= idx + 1 %></div>
+            <div class="improvement-action-body">
+              <p class="improvement-action-title"><%= action["title"] %></p>
+              <p class="improvement-action-desc"><%= action["description"] %></p>
+              <p class="improvement-action-meta">
+                Estimated impact: <strong>+<%= action["rating_points"] %> points</strong> &middot;
+                Effort: <strong><%= action["effort_hours"] %> hrs</strong> &middot;
+                Affects <%= action["count"] %> finding<%= "s" if action["count"].to_i != 1 %>
+              </p>
+            </div>
+          </li>
+        <% end %>
+      </ol>
+      <% if report["actions"].size > 3 %>
+        <details class="improvement-more">
+          <summary>Show <%= report["actions"].size - 3 %> more</summary>
+          <ol class="improvement-report-list improvement-report-list--more" start="4">
+            <% report["actions"][3..].each_with_index do |action, idx| %>
+              <li class="improvement-action">
+                <div class="improvement-action-rank"><%= idx + 4 %></div>
+                <div class="improvement-action-body">
+                  <p class="improvement-action-title"><%= action["title"] %></p>
+                  <p class="improvement-action-desc"><%= action["description"] %></p>
+                  <p class="improvement-action-meta">
+                    Estimated impact: +<%= action["rating_points"] %> points &middot;
+                    Effort: <%= action["effort_hours"] %> hrs &middot;
+                    Affects <%= action["count"] %> finding<%= "s" if action["count"].to_i != 1 %>
+                  </p>
+                </div>
+              </li>
+            <% end %>
+          </ol>
+        </details>
+      <% end %>
+    </div>
+  <% end %>
+
   <%# Charts %>
   <div class="charts-grid">
     <div class="card">
@@ -85,10 +209,52 @@
     </div>
   </div>
 
-  <%# Violations table %>
+  <%# Security findings %>
+  <% if @security_findings.any? %>
+    <div class="violations-table-container">
+      <div class="violations-table-header security-table-header">
+        <h3 class="violations-table-title">Security findings</h3>
+        <span class="security-rating-pill security-badge--<%= @analysis.security_rating_color %>">
+          <%= @analysis.security_rating %> &middot; <%= @analysis.security_score %>/100
+        </span>
+      </div>
+      <% @security_findings.group_by(&:kind).each do |kind, findings| %>
+        <div class="violation-group">
+          <div class="violation-group-header">
+            <h4 class="violation-group-title">
+              <%= SecurityFinding::KIND_LABELS[kind] || kind.humanize %> &mdash; <%= findings.size %>
+            </h4>
+          </div>
+          <div class="divide-y">
+            <% findings.each do |finding| %>
+              <div class="violation-row">
+                <div class="violation-content">
+                  <div class="violation-meta">
+                    <span class="severity-badge severity-badge--<%= finding.severity %>"><%= finding.severity %></span>
+                    <% if finding.class_name.present? %>
+                      <span class="violation-class"><%= finding.class_name %></span>
+                    <% end %>
+                    <span class="violation-file">
+                      <%= finding.file_report.file_path %><%= finding.line ? ":#{finding.line}" : "" %>
+                    </span>
+                  </div>
+                  <p class="violation-description"><%= finding.description %></p>
+                  <% if finding.recommendation.present? %>
+                    <p class="violation-cost">Recommendation: <%= finding.recommendation %></p>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%# SOLID violations table %>
   <div class="violations-table-container">
     <div class="violations-table-header">
-      <h3 class="violations-table-title">Violations</h3>
+      <h3 class="violations-table-title">SOLID violations</h3>
     </div>
     <% %w[srp ocp lsp isp dip].each do |principle| %>
       <% principle_violations = @violations.select { |v| v.principle == principle } %>
@@ -110,7 +276,7 @@
                 <p class="violation-cost">Fix cost: <%= violation.remediation_hours %> hrs</p>
               </div>
               <% if violation.ai_suggestion.present? %>
-                <button onclick="this.closest('.violation-row').querySelector('[data-ai-hint]').classList.toggle('hidden')" class="ai-hint-toggle">
+                <button onclick="this.closest('.violation-row').querySelector('[data-ai-hint]').classList.toggle('hidden')" class="ai-hint-toggle print-hidden">
                   AI hint &#10024;
                 </button>
               <% end %>
