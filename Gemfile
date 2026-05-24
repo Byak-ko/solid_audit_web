@@ -52,6 +52,9 @@ gem "rubocop-ast"
 # Git operations
 gem "git"
 
+# ZIP archive extraction for uploaded source bundles
+gem "rubyzip", "~> 2.4"
+
 # HTTP client for AI API
 gem "faraday"
 

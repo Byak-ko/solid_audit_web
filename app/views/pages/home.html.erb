@@ -2,20 +2,71 @@
   <div class="hero-section">
     <h1 class="hero-title">Analyze your Ruby code quality</h1>
     <p class="hero-subtitle">
-      SolidAudit checks your code against SOLID principles and calculates technical debt using industry-standard metrics (Chidamber & Kemerer suite).
+      SolidAudit checks your code against SOLID principles, scans for security issues, and calculates technical debt using industry-standard metrics (Chidamber & Kemerer suite).
     </p>
   </div>
 
-  <div class="analyze-form-card">
-    <%= form_with url: analyses_path, method: :post, class: "analyze-form" do |f| %>
-      <div class="flex-1">
-        <%= f.text_field :github_url,
-          placeholder: "https://github.com/owner/repository",
-          required: true,
-          pattern: "https://github\\.com/.+/.+",
-          class: "form-input-lg" %>
+  <div class="analyze-form-card" data-controller="source-tabs">
+    <div class="source-tabs" role="tablist">
+      <button type="button"
+              class="source-tab source-tab--active"
+              role="tab"
+              data-source-tabs-target="tab"
+              data-action="click->source-tabs#select"
+              data-kind="git">
+        GitHub URL
+      </button>
+      <button type="button"
+              class="source-tab"
+              role="tab"
+              data-source-tabs-target="tab"
+              data-action="click->source-tabs#select"
+              data-kind="zip">
+        Upload ZIP
+      </button>
+    </div>
+
+    <%= form_with url: analyses_path, method: :post, multipart: true, class: "analyze-form-stack" do |f| %>
+      <%= f.hidden_field :source_kind, value: "git", data: { source_tabs_target: "kindInput" } %>
+
+      <div class="source-pane" data-source-tabs-target="pane" data-kind="git">
+        <div class="flex-1">
+          <%= f.text_field :github_url,
+            placeholder: "https://github.com/owner/repository",
+            pattern: "https://github\\.com/.+/.+",
+            data: { source_tabs_target: "urlInput" },
+            class: "form-input-lg" %>
+        </div>
       </div>
-      <%= f.submit "Analyze", class: "btn-primary-lg" %>
+
+      <div class="source-pane source-pane--hidden"
+           data-source-tabs-target="pane"
+           data-kind="zip"
+           data-controller="upload"
+           data-upload-max-bytes-value="<%= AnalysesController::MAX_UPLOAD_BYTES %>">
+        <label class="upload-dropzone"
+               data-upload-target="zone"
+               data-action="dragover->upload#dragover dragleave->upload#dragleave drop->upload#drop click->upload#openPicker">
+          <input type="file"
+                 name="zip_file"
+                 accept=".zip,application/zip,application/x-zip-compressed"
+                 class="upload-input"
+                 data-upload-target="input"
+                 data-action="change->upload#fileSelected">
+          <div class="upload-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" class="upload-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+          </div>
+          <p class="upload-text" data-upload-target="text">
+            Drag & drop your ZIP archive here or <span class="upload-text-link">browse</span>
+          </p>
+          <p class="upload-hint">Maximum size: 50 MB. The archive should contain your Ruby project files.</p>
+          <p class="upload-error upload-error--hidden" data-upload-target="error"></p>
+        </label>
+      </div>
+
+      <%= f.submit "Analyze", class: "btn-primary-lg btn-block" %>
     <% end %>
   </div>
 
@@ -44,8 +95,8 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
         </svg>
       </div>
-      <h3 class="feature-title">SOLID Analysis</h3>
-      <p class="feature-text">Detects violations of SRP, OCP, LSP, ISP, and DIP principles</p>
+      <h3 class="feature-title">SOLID + Security</h3>
+      <p class="feature-text">Detects SRP/OCP/LSP/ISP/DIP violations and AST-based security issues</p>
     </div>
 
     <div class="feature-card">
@@ -54,8 +105,8 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       </div>
-      <h3 class="feature-title">Technical Debt</h3>
-      <p class="feature-text">Adaptive remediation cost with TDR% rating from A to E</p>
+      <h3 class="feature-title">ISO/IEC 25010</h3>
+      <p class="feature-text">Quality profile across 5 characteristics with technical-debt cost in dollars</p>
     </div>
   </div>
 </div>
