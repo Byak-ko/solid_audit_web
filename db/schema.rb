@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_24_183022) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_24_131810) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,15 +21,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_24_183022) do
     t.string "current_step"
     t.text "error_message"
     t.integer "files_processed", default: 0
-    t.string "github_url", null: false
+    t.string "github_url"
+    t.jsonb "improvement_report", default: {}, null: false
+    t.jsonb "iso25010", default: {}, null: false
     t.string "project_name"
     t.string "rating"
+    t.string "security_rating"
+    t.integer "security_score"
+    t.string "source_kind", default: "git", null: false
     t.integer "status", default: 0, null: false
     t.float "tdr_percent"
     t.integer "total_debt_minutes"
     t.integer "total_files"
     t.integer "total_violations"
     t.datetime "updated_at", null: false
+    t.string "upload_filename"
     t.bigint "user_id"
     t.index ["user_id"], name: "index_analyses_on_user_id"
   end
@@ -61,6 +67,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_24_183022) do
     t.index ["user_id"], name: "index_saved_repositories_on_user_id"
   end
 
+  create_table "security_findings", force: :cascade do |t|
+    t.string "class_name"
+    t.datetime "created_at", null: false
+    t.text "description", null: false
+    t.bigint "file_report_id", null: false
+    t.string "kind", null: false
+    t.integer "line"
+    t.text "recommendation"
+    t.integer "severity", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["file_report_id"], name: "index_security_findings_on_file_report_id"
+    t.index ["kind"], name: "index_security_findings_on_kind"
+    t.index ["severity"], name: "index_security_findings_on_severity"
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", default: "", null: false
@@ -89,5 +110,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_24_183022) do
   add_foreign_key "analyses", "users"
   add_foreign_key "file_reports", "analyses"
   add_foreign_key "saved_repositories", "users"
+  add_foreign_key "security_findings", "file_reports"
   add_foreign_key "violations", "file_reports"
 end
