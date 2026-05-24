@@ -10,7 +10,8 @@ module AstBoundedWalk
 
     steps = 0
     stack = [root]
-    while (node = stack.pop)
+    until stack.empty?
+      node = stack.pop
       steps += 1
       break if steps > max_steps
       next unless node.is_a?(AST::Node)
