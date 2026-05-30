@@ -8,6 +8,15 @@ module Debt
       "dip" => 30
     }.freeze
 
+    # Each contextual factor adds a small bonus (0..0.5) that is then averaged.
+    # The average is added to 1, so the final contextual multiplier sits between
+    # 1.0 (no contextual bonus) and 1.5 (everything maxed out). Combined with
+    # severity (max ×2.0) this caps a critical SRP fix at ≈3 hours and a high
+    # SRP fix at ≈2.25 hours, regardless of project size — matching empirical
+    # remediation studies. The previous purely multiplicative chain inflated
+    # those fixes to 8+ hours for large repositories.
+    BONUS_CEILING = 0.5
+
     def initialize(violation, file_metrics, project_stats: {})
       @violation = violation
       # Prefer the class-level metrics carried inside the violation hash; fall
@@ -19,14 +28,12 @@ module Debt
     def call
       score = base_score
       sev = severity(score)
-      multiplier = severity_multiplier(sev)
+      sev_multiplier = severity_multiplier(sev)
 
-      cost = BASE_MINUTES[@violation[:principle]] *
-        multiplier *
-        coupling_factor *
-        size_factor *
-        frequency_multiplier *
-        complexity_factor
+      bonuses = [ coupling_bonus, size_bonus, complexity_bonus, frequency_bonus ]
+      context_multiplier = 1.0 + (bonuses.sum / bonuses.size.to_f)
+
+      cost = BASE_MINUTES[@violation[:principle]] * sev_multiplier * context_multiplier
 
       {
         base_score: score,
@@ -95,22 +102,26 @@ module Debt
       end
     end
 
-    def coupling_factor
-      1 + (@metrics[:cbo].to_f / 10) * 0.5
+    # Each *_bonus returns a value in [0, BONUS_CEILING].
+    # CBO = 10 saturates the bonus.
+    def coupling_bonus
+      (@metrics[:cbo].to_f / 20.0).clamp(0.0, BONUS_CEILING)
     end
 
-    def size_factor
-      1 + Math.log10([ @metrics[:loc], 1 ].max)
+    # Saturates around LOC = 10_000 (log10 = 4 → 4/8 = 0.5).
+    def size_bonus
+      (Math.log10([ @metrics[:loc], 1 ].max) / 8.0).clamp(0.0, BONUS_CEILING)
     end
 
-    def frequency_multiplier
+    # avg_cc = 5 saturates the bonus.
+    def complexity_bonus
+      ((@metrics[:avg_cc].to_f - 1.0) / 8.0).clamp(0.0, BONUS_CEILING)
+    end
+
+    # Discrete: 0.3 if the same principle is violated more than 10 times, else 0.
+    def frequency_bonus
       count = @project_stats.dig(:violation_counts, @violation[:principle]) || 0
-      count > 10 ? 1.3 : 1.0
-    end
-
-    def complexity_factor
-      avg_cc = @metrics[:avg_cc] || 1.0
-      1 + (avg_cc / 5.0) * 0.4
+      count > 10 ? 0.3 : 0.0
     end
   end
 end

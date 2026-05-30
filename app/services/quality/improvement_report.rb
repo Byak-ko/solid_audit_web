@@ -118,7 +118,7 @@ module Quality
     def action(title:, description:, category:, count:, debt_minutes:, effort_hours:)
       effort = [ effort_hours, 0.5 ].max
       ratio = debt_minutes.to_f / effort
-      points = estimated_rating_points(debt_minutes)
+      impact_pct = impact_percentage(debt_minutes)
       {
         "title"        => title,
         "description"  => description,
@@ -127,18 +127,19 @@ module Quality
         "debt_reduction_minutes" => debt_minutes,
         "effort_hours" => effort_hours,
         "ratio"        => ratio.round(1),
-        "rating_points" => points
+        "impact_pct"   => impact_pct,
+        # Backwards compatibility for older analyses; same value as impact_pct.
+        "rating_points" => impact_pct
       }
     end
 
-    # Translate minutes saved into a rough TDR% delta and expose as "points".
-    # Avoids depending on the specific rating thresholds; the header still
-    # shows the projected rating computed below.
-    def estimated_rating_points(debt_minutes)
+    # Share (%) of the project's total debt that this single action would
+    # eliminate. Far more interpretable than a raw "points" number and scales
+    # naturally on the priority-matrix scatter plot regardless of repo size.
+    def impact_percentage(debt_minutes)
       total = @analysis.total_debt_minutes.to_i
-      return 0 if total <= 0
-      delta_pct = (debt_minutes.to_f / total) * (@analysis.tdr_percent.to_f)
-      delta_pct.round(1)
+      return 0.0 if total <= 0
+      ((debt_minutes.to_f / total) * 100).round(1)
     end
 
     def projected_rating(reduction_minutes)

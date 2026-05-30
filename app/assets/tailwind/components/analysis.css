@@ -187,6 +187,26 @@
   @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border;
 }
 
+.security-summary {
+  @apply px-5 py-4 bg-slate-50 border-b border-slate-200 space-y-2;
+}
+
+.security-summary__counts {
+  @apply flex flex-wrap gap-2;
+}
+
+.security-summary__formula {
+  @apply text-sm text-slate-700 font-mono;
+}
+
+.security-summary__floor {
+  @apply ml-1 text-xs text-slate-500 italic;
+}
+
+.security-summary__hint {
+  @apply text-xs text-slate-500;
+}
+
 /* Tech-debt money widget */
 .money-widget {
   @apply bg-white rounded-xl shadow-sm border p-5 mb-8 flex items-center gap-4;
@@ -304,6 +324,179 @@
 
 .improvement-more {
   @apply mt-4 text-sm text-indigo-600 cursor-pointer;
+}
+
+/* Multi-methodology assessment */
+.methodology-card {
+  @apply bg-white rounded-xl shadow-sm border p-6 mb-8;
+}
+
+.methodology-header {
+  @apply mb-4;
+}
+
+.methodology-subtitle {
+  @apply text-sm text-gray-500 mt-1;
+}
+
+.methodology-grid {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-6;
+}
+
+.methodology-table {
+  @apply w-full text-sm border-collapse;
+}
+
+.methodology-table thead th {
+  @apply px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide border-b;
+}
+
+.methodology-table thead th.center {
+  @apply text-center;
+}
+
+.methodology-table tbody td {
+  @apply px-3 py-3 align-middle border-b border-gray-100;
+}
+
+.methodology-row--good { @apply bg-green-50/40; }
+.methodology-row--warning { @apply bg-amber-50/40; }
+.methodology-row--critical { @apply bg-red-50/40; }
+
+.methodology-label {
+  @apply font-semibold text-gray-800;
+}
+
+.methodology-score {
+  @apply flex items-center gap-2 min-w-[160px];
+}
+
+.methodology-score-value {
+  @apply w-10 text-right font-bold text-gray-900;
+}
+
+.methodology-fill--good { @apply bg-green-500; }
+.methodology-fill--warning { @apply bg-amber-500; }
+.methodology-fill--critical { @apply bg-red-500; }
+
+.methodology-interp {
+  @apply text-xs text-gray-500;
+}
+
+.methodology-chart-card {
+  @apply flex flex-col;
+}
+
+.methodology-chart-title {
+  @apply text-sm font-semibold text-gray-700 mb-3;
+}
+
+/* MOOD secondary list */
+.mood-row {
+  @apply mt-6 border-t pt-4;
+}
+
+.mood-row-title {
+  @apply text-sm font-semibold text-gray-700 mb-2;
+}
+
+.mood-list {
+  @apply grid grid-cols-2 sm:grid-cols-4 gap-3;
+}
+
+.mood-list li {
+  @apply flex flex-col gap-0.5 px-3 py-2 bg-gray-50 rounded-md;
+}
+
+.mood-key {
+  @apply text-xs font-bold uppercase text-indigo-700;
+}
+
+.mood-val {
+  @apply text-lg font-extrabold text-gray-900;
+}
+
+.mood-hint {
+  @apply text-xs text-gray-500;
+}
+
+/* Consensus panel */
+.consensus-panel {
+  @apply mt-6 border-t pt-4;
+}
+
+.consensus-header {
+  @apply mb-3;
+}
+
+.consensus-title {
+  @apply text-sm font-semibold text-gray-700;
+}
+
+.consensus-subtitle {
+  @apply text-xs text-gray-500 mt-0.5;
+}
+
+.consensus-list {
+  @apply flex flex-col gap-2;
+}
+
+.consensus-row {
+  @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 py-2 rounded-lg border;
+}
+
+.consensus-row--warn {
+  @apply bg-amber-50 border-amber-200;
+}
+
+.consensus-row--critical {
+  @apply bg-red-50 border-red-300;
+}
+
+.consensus-row-main {
+  @apply flex items-center gap-3 min-w-0 flex-1;
+}
+
+.consensus-count {
+  @apply text-sm font-extrabold text-gray-700 bg-white px-2 py-0.5 rounded-md border;
+}
+
+.consensus-path {
+  @apply text-sm text-gray-800 truncate;
+}
+
+.consensus-row-chips {
+  @apply flex flex-wrap gap-1.5;
+}
+
+.method-chip {
+  @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border;
+}
+
+.method-chip--sqale    { @apply bg-blue-50 text-blue-700 border-blue-200; }
+.method-chip--ck       { @apply bg-violet-50 text-violet-700 border-violet-200; }
+.method-chip--mi       { @apply bg-emerald-50 text-emerald-700 border-emerald-200; }
+.method-chip--halstead { @apply bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200; }
+
+.quick-win-pill {
+  @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold;
+}
+
+.quick-win-pill--critical {
+  @apply bg-red-600 text-white;
+}
+
+/* Improvement priority matrix */
+.priority-matrix-card {
+  @apply mb-8;
+}
+
+.priority-matrix-hint {
+  @apply text-xs text-gray-500 -mt-2 mb-3;
+}
+
+.chart-canvas--tall {
+  @apply max-h-80;
 }
 
 /* Print stylesheet — clean PDF output via window.print() */
