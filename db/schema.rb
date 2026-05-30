@@ -10,20 +10,27 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_24_131810) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_24_142250) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "analyses", force: :cascade do |t|
     t.text "ai_summary"
+    t.integer "ck_score"
     t.datetime "created_at", null: false
     t.string "current_file"
     t.string "current_step"
     t.text "error_message"
     t.integer "files_processed", default: 0
     t.string "github_url"
+    t.float "halstead_bugs"
+    t.integer "halstead_health"
     t.jsonb "improvement_report", default: {}, null: false
     t.jsonb "iso25010", default: {}, null: false
+    t.integer "maintainability_index"
+    t.float "mood_cof"
+    t.float "mood_mhf"
+    t.float "mood_mif"
     t.string "project_name"
     t.string "rating"
     t.string "security_rating"
@@ -43,18 +50,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_24_131810) do
   create_table "file_reports", force: :cascade do |t|
     t.bigint "analysis_id", null: false
     t.integer "cbo"
+    t.integer "consensus_count", default: 0, null: false
     t.datetime "created_at", null: false
     t.integer "debt_minutes"
     t.float "debt_score"
     t.integer "dit"
     t.string "file_path"
+    t.boolean "flagged_by_ck", default: false, null: false
+    t.boolean "flagged_by_halstead", default: false, null: false
+    t.boolean "flagged_by_mi", default: false, null: false
+    t.boolean "flagged_by_sqale", default: false, null: false
+    t.float "halstead_bugs"
+    t.float "halstead_difficulty"
+    t.float "halstead_effort"
+    t.float "halstead_volume"
     t.integer "lcom4"
     t.integer "loc"
+    t.float "mi"
     t.integer "rfc"
     t.datetime "updated_at", null: false
     t.integer "violations_count"
     t.integer "wmc"
     t.index ["analysis_id"], name: "index_file_reports_on_analysis_id"
+    t.index ["consensus_count"], name: "index_file_reports_on_consensus_count"
   end
 
   create_table "saved_repositories", force: :cascade do |t|
