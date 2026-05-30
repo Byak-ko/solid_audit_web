@@ -45,8 +45,8 @@ class AnalysisRunner
       save_results(file_results, project_summary)
 
       update_step("quality")
-      Rails.logger.info "[AnalysisRunner] Step 7/9: Building ISO/IEC 25010 profile | mem=#{memory_mb}MB"
-      build_quality_profile_and_report
+      Rails.logger.info "[AnalysisRunner] Step 7/9: Building quality profile, methodologies, and improvement report | mem=#{memory_mb}MB"
+      build_quality_outputs(all_parsed)
 
       update_step("ai_suggestions")
       Rails.logger.info "[AnalysisRunner] Step 8/9: Generating AI suggestions | mem=#{memory_mb}MB"
@@ -147,7 +147,14 @@ class AnalysisRunner
 
       file_violations = []
       file_security = []
-      file_metrics = { loc: 0, wmc: 0, cbo: 0, lcom4: 0, dit: 0, rfc: 0, avg_cc: 1.0 }
+      file_metrics = {
+        loc: 0, wmc: 0, cbo: 0, lcom4: 0, dit: 0, rfc: 0, avg_cc: 1.0,
+        halstead_volume: 0.0, halstead_difficulty: 0.0,
+        halstead_effort: 0.0, halstead_bugs: 0.0
+      }
+      file_operators = Hash.new(0)
+      file_operands  = Hash.new(0)
+      cc_samples = []
 
       classes.each do |parsed_class|
         begin
@@ -160,6 +167,11 @@ class AnalysisRunner
           file_metrics[:dit] = [ file_metrics[:dit], metrics[:dit] ].max
           file_metrics[:rfc] += metrics[:rfc]
           file_metrics[:avg_cc] = metrics[:avg_cc]
+          cc_samples << metrics[:avg_cc] if metrics[:avg_cc]
+
+          halstead = Metrics::HalsteadMetric.new(parsed_class).call
+          halstead[:operators].each { |k, v| file_operators[k] += v }
+          halstead[:operands].each  { |k, v| file_operands[k]  += v }
 
           violations = run_analyzers(parsed_class, metrics, all_parsed)
           violations.each { |v| violation_counts[v[:principle]] += 1 }
@@ -173,6 +185,17 @@ class AnalysisRunner
           Rails.logger.warn "[AnalysisRunner] Skipping #{parsed_class.name} in #{rel}: #{e.class}: #{e.message}"
         end
       end
+
+      file_halstead = aggregate_halstead(file_operators, file_operands)
+      file_metrics[:halstead_volume]     = file_halstead[:volume]
+      file_metrics[:halstead_difficulty] = file_halstead[:difficulty]
+      file_metrics[:halstead_effort]     = file_halstead[:effort]
+      file_metrics[:halstead_bugs]       = file_halstead[:bugs]
+
+      file_avg_cc = cc_samples.empty? ? 1.0 : cc_samples.sum.to_f / cc_samples.size
+      file_metrics[:mi] = Metrics::MaintainabilityIndexMetric.call(
+        volume: file_halstead[:volume], avg_cc: file_avg_cc, loc: file_metrics[:loc]
+      )
 
       file_elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - file_t0
       Rails.logger.debug { "[AnalysisRunner] done #{rel} #{file_elapsed.round(2)}s" }
@@ -222,6 +245,27 @@ class AnalysisRunner
     end
   end
 
+  def aggregate_halstead(operators, operands)
+    n1 = operators.size
+    n2 = operands.size
+    total_n1 = operators.values.sum
+    total_n2 = operands.values.sum
+
+    vocabulary = n1 + n2
+    length     = total_n1 + total_n2
+    volume     = vocabulary > 1 ? length * Math.log2(vocabulary) : 0.0
+    difficulty = n2 > 0 ? (n1 / 2.0) * (total_n2.to_f / n2) : 0.0
+    effort     = difficulty * volume
+    bugs       = volume / 3000.0
+
+    {
+      volume:     volume.round(2),
+      difficulty: difficulty.round(2),
+      effort:     effort.round(2),
+      bugs:       bugs.round(3)
+    }
+  end
+
   def run_analyzers(parsed_class, metrics, all_parsed)
     [
       Analyzers::SrpAnalyzer.new(parsed_class, metrics),
@@ -259,7 +303,12 @@ class AnalysisRunner
           rfc: fr[:metrics][:rfc],
           debt_minutes: fr[:debt_minutes],
           violations_count: fr[:violations].size,
-          debt_score: fr[:debt_score]
+          debt_score: fr[:debt_score],
+          mi: fr[:metrics][:mi],
+          halstead_volume: fr[:metrics][:halstead_volume],
+          halstead_difficulty: fr[:metrics][:halstead_difficulty],
+          halstead_effort: fr[:metrics][:halstead_effort],
+          halstead_bugs: fr[:metrics][:halstead_bugs]
         )
 
         unless fr[:violations].empty?
@@ -299,9 +348,17 @@ class AnalysisRunner
     Rails.logger.info "[AnalysisRunner] Results saved to DB | mem=#{memory_mb}MB"
   end
 
+  # Granular security grading: -10 per critical, -5 per high, -2 per medium.
+  # Clamped to [10, 100] so a few isolated findings in a 200+ file project
+  # cannot collapse the project-wide score to absolute zero — the user still
+  # gets a meaningful score and the findings list shows what to fix.
+  SECURITY_PENALTIES = { critical: 10, high: 5, medium: 2 }.freeze
+  SECURITY_FLOOR = 10
+
   def compute_security_grade
-    score = 100 - (25 * @security_counts[:critical] + 10 * @security_counts[:high] + 5 * @security_counts[:medium])
-    score = [ score, 0 ].max
+    penalty = @security_counts.sum { |sev, count| (SECURITY_PENALTIES[sev] || 0) * count }
+    score = (100 - penalty).clamp(SECURITY_FLOOR, 100)
+
     rating =
       if score >= 90 then "S:A"
       elsif score >= 75 then "S:B"
@@ -312,12 +369,15 @@ class AnalysisRunner
     [ score, rating ]
   end
 
-  def build_quality_profile_and_report
+  def build_quality_outputs(all_parsed)
+    mood = Quality::MoodCalculator.new(all_parsed, analysis: @analysis).call
+    Quality::MethodologyComparison.new(@analysis, mood: mood).call
+
     profile = Quality::Iso25010Profile.new(@analysis).call
     report = Quality::ImprovementReport.new(@analysis).call
     @analysis.update!(iso25010: profile, improvement_report: report)
   rescue => e
-    Rails.logger.error "[AnalysisRunner] Failed to build quality profile/report: #{e.class}: #{e.message}"
+    Rails.logger.error "[AnalysisRunner] Failed to build quality outputs: #{e.class}: #{e.message}"
     Rails.logger.error e.backtrace&.first(5)&.join("\n")
   end
 

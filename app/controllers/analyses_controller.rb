@@ -15,6 +15,16 @@ class AnalysesController < ApplicationController
       @file_reports = @analysis.file_reports.order(debt_score: :desc)
       @violations = @analysis.violations.includes(:file_report).order(severity: :desc)
       @security_findings = @analysis.security_findings.includes(:file_report).order(severity: :desc, line: :asc)
+      @consensus_files = @analysis.file_reports
+                                  .where("consensus_count >= 2")
+                                  .order(consensus_count: :desc, debt_minutes: :desc)
+                                  .limit(10)
+      @methodology_scores = {
+        sqale: [ 100 - @analysis.tdr_percent.to_f, 0 ].max.round,
+        ck: @analysis.ck_score.to_i,
+        mi: @analysis.maintainability_index.to_i,
+        halstead: @analysis.halstead_health.to_i
+      }
     end
   end
 
