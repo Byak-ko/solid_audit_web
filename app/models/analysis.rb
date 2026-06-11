@@ -93,4 +93,45 @@ class Analysis < ApplicationRecord
   def display_source
     source_kind == "zip" ? (upload_filename.presence || "Uploaded archive") : github_url
   end
+
+  # --- Unified Quality Index ---------------------------------------------
+
+  def unified_grade
+    Quality::UnifiedQualityScore.grade_for(unified_quality_score)
+  end
+
+  def unified_grade_color
+    case unified_grade
+    when "A" then "green"
+    when "B" then "lime"
+    when "C" then "yellow"
+    when "D" then "orange"
+    when "E" then "red"
+    else "gray"
+    end
+  end
+
+  # --- Same-repo history / comparison ------------------------------------
+
+  # Stable identifier for "the same project" across re-analyses. Git repos key
+  # on their URL; uploaded archives key on the (user-supplied) project name.
+  def repo_key
+    source_kind == "git" ? github_url.presence : "zip:#{project_name}"
+  end
+
+  # The most recent completed analysis of the same repo, by the same owner,
+  # that ran before this one — or nil if this is the first run.
+  def previous_analysis
+    return nil if repo_key.blank?
+
+    scope = self.class
+                .completed
+                .where(user_id: user_id, source_kind: source_kind)
+                .where.not(id: id)
+                .where(created_at: ...created_at)
+                .order(created_at: :desc)
+
+    scope = source_kind == "git" ? scope.where(github_url: github_url) : scope.where(project_name: project_name)
+    scope.first
+  end
 end

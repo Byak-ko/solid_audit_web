@@ -13,10 +13,23 @@
     <p class="stat-value"><%= @average_rating %></p>
   </div>
   <div class="stat-card">
+    <p class="stat-label">Average Quality Index</p>
+    <p class="stat-value"><%= @average_uqi %><% if @average_uqi != "N/A" %><span class="text-lg text-gray-400 font-bold">/100</span><% end %></p>
+  </div>
+  <div class="stat-card">
     <p class="stat-label">Most Problematic Principle</p>
     <p class="stat-value"><%= @most_problematic %></p>
   </div>
 </div>
+
+<% if @uqi_history.any? %>
+  <div class="card mb-8">
+    <h3 class="chart-title">Unified Quality Index Trend (Last 10 Analyses)</h3>
+    <div data-controller="chart" data-chart-type-value="line" data-chart-data-value="<%= @uqi_history.reverse.map { |name, uqi| { label: name, value: uqi } }.to_json %>">
+      <canvas data-chart-target="canvas" class="max-h-72"></canvas>
+    </div>
+  </div>
+<% end %>
 
 <% if @tdr_history.any? %>
   <div class="card mb-8">
@@ -68,6 +81,9 @@
               <p class="list-panel-meta"><%= analysis.created_at.strftime("%b %d, %Y %H:%M") %></p>
             </div>
             <div class="list-panel-actions">
+              <% if analysis.completed? && analysis.unified_quality_score %>
+                <span class="rating-badge-sm rating-badge-sm--<%= analysis.unified_grade %>" title="Unified Quality Index"><%= analysis.unified_quality_score %></span>
+              <% end %>
               <% if analysis.completed? && analysis.rating %>
                 <span class="rating-badge-sm rating-badge-sm--<%= analysis.rating %>"><%= analysis.rating %></span>
               <% end %>

@@ -41,6 +41,7 @@ module Ai
         Violations by principle: SRP=#{counts['srp'] || 0}, OCP=#{counts['ocp'] || 0}, LSP=#{counts['lsp'] || 0}, ISP=#{counts['isp'] || 0}, DIP=#{counts['dip'] || 0}
         Top 5 problematic files: #{top_files}
 
+        Unified Quality Index (0-100, weighted composite of all methodologies): #{analysis.unified_quality_score || "n/a"} (grade #{analysis.unified_grade || "?"})
         Methodology scores (0-100, higher is better):
           - SQALE (TDR-based): #{sqale}
           - C&K threshold score: #{ck}

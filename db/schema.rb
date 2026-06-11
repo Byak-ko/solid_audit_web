@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_24_142250) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_30_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -41,6 +41,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_24_142250) do
     t.integer "total_debt_minutes"
     t.integer "total_files"
     t.integer "total_violations"
+    t.integer "unified_quality_score"
     t.datetime "updated_at", null: false
     t.string "upload_filename"
     t.bigint "user_id"

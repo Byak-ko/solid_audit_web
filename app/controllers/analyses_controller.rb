@@ -25,6 +25,10 @@ class AnalysesController < ApplicationController
         mi: @analysis.maintainability_index.to_i,
         halstead: @analysis.halstead_health.to_i
       }
+      @uqi_breakdown = Quality::UnifiedQualityScore.breakdown(@analysis)
+
+      @previous_analysis = @analysis.previous_analysis
+      @comparison = build_comparison(@analysis, @previous_analysis) if @previous_analysis
     end
   end
 
@@ -109,6 +113,23 @@ class AnalysesController < ApplicationController
 
   def find_analysis
     Analysis.find_by(id: params[:id])
+  end
+
+  # Per-metric deltas between this analysis and the previous run of the same
+  # repo. `lower_is_better` flips the sense of "improved" for debt-style metrics.
+  def build_comparison(current, previous)
+    [
+      { label: "Unified Quality Index", current: current.unified_quality_score, previous: previous.unified_quality_score, unit: "", lower_is_better: false },
+      { label: "Technical Debt Ratio",  current: current.tdr_percent&.round(1),  previous: previous.tdr_percent&.round(1),  unit: "%",   lower_is_better: true },
+      { label: "Total debt",            current: current.debt_hours,             previous: previous.debt_hours,             unit: " hrs", lower_is_better: true },
+      { label: "Violations",            current: current.total_violations,       previous: previous.total_violations,       unit: "",    lower_is_better: true },
+      { label: "Security score",        current: current.security_score,         previous: previous.security_score,         unit: "/100", lower_is_better: false }
+    ].map do |row|
+      delta = row[:current].to_f - row[:previous].to_f
+      improved = row[:lower_is_better] ? delta < 0 : delta > 0
+      direction = delta.zero? ? :flat : (improved ? :up : :down)
+      row.merge(delta: delta.round(1), direction: direction)
+    end
   end
 
   def track_guest_analysis(analysis)

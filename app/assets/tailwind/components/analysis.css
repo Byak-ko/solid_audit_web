@@ -1,7 +1,121 @@
 /* Analysis results page */
 
 .results-header {
-  @apply flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8;
+  @apply flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4;
+}
+
+/* ─── KPI strip ─────────────────────────────────────────────────────────── */
+
+.kpi-bar {
+  @apply flex flex-wrap items-center gap-x-0 gap-y-2 bg-white rounded-xl
+         border shadow-sm px-5 py-3 mb-6 overflow-x-auto;
+}
+
+.kpi-item {
+  @apply flex items-center gap-2 px-3;
+}
+
+.kpi-label {
+  @apply text-xs font-medium text-gray-400 uppercase tracking-wide;
+}
+
+.kpi-value {
+  @apply text-sm font-bold text-gray-900;
+}
+
+.kpi-grade {
+  @apply ml-1.5 text-xs font-semibold text-gray-500;
+}
+
+.kpi-value--green  { @apply text-green-600; }
+.kpi-value--lime   { @apply text-lime-600; }
+.kpi-value--yellow { @apply text-yellow-600; }
+.kpi-value--orange { @apply text-orange-600; }
+.kpi-value--red    { @apply text-red-600; }
+.kpi-value--gray   { @apply text-gray-600; }
+
+.kpi-divider {
+  @apply h-6 w-px bg-gray-200;
+}
+
+/* ─── Tab navigation ─────────────────────────────────────────────────────── */
+
+.tabs-wrapper {
+  @apply mb-8;
+}
+
+.tabs-nav {
+  @apply flex items-end gap-0 border-b-2 border-gray-200 mb-6 overflow-x-auto;
+}
+
+.tabs-tab {
+  @apply flex items-center gap-2 px-5 py-3 text-sm font-medium text-gray-500
+         cursor-pointer whitespace-nowrap border-b-2 border-transparent -mb-0.5
+         hover:text-gray-800 hover:border-gray-300
+         transition-colors duration-150 focus:outline-none;
+}
+
+.tabs-tab--active {
+  @apply text-indigo-600 border-indigo-600 hover:text-indigo-700 hover:border-indigo-600;
+}
+
+.tabs-badge {
+  @apply inline-flex items-center justify-center min-w-[1.375rem] h-[1.375rem]
+         text-xs font-bold rounded-full bg-gray-100 text-gray-600 px-1.5;
+}
+
+.tabs-badge--red    { @apply bg-red-100 text-red-700; }
+.tabs-badge--orange { @apply bg-orange-100 text-orange-700; }
+
+/* ─── Collapsible <details> groups ──────────────────────────────────────── */
+
+.collapsible {
+  @apply border-b last:border-b-0;
+}
+
+.collapsible-summary {
+  @apply px-6 py-3 bg-gray-50 cursor-pointer
+         list-none flex items-center justify-between gap-4
+         hover:bg-gray-100 transition-colors duration-100 select-none;
+}
+
+/* Remove default browser triangle */
+.collapsible-summary::-webkit-details-marker { display: none; }
+.collapsible-summary::marker                 { display: none; }
+
+.collapsible-summary-left {
+  @apply flex items-center gap-3 min-w-0 flex-1;
+}
+
+.collapsible-summary-count {
+  @apply text-sm text-gray-500;
+}
+
+.collapsible-chevron {
+  @apply w-4 h-4 text-gray-400 flex-shrink-0 transition-transform duration-200;
+}
+
+details[open] > .collapsible-summary .collapsible-chevron {
+  @apply rotate-180;
+}
+
+/* ─── Principle badge (coloured pill beside collapse header) ─────────────── */
+
+.principle-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold
+         border flex-shrink-0;
+}
+
+.principle-badge--srp { @apply bg-indigo-50 text-indigo-700 border-indigo-200; }
+.principle-badge--ocp { @apply bg-blue-50   text-blue-700   border-blue-200; }
+.principle-badge--lsp { @apply bg-violet-50 text-violet-700 border-violet-200; }
+.principle-badge--isp { @apply bg-cyan-50   text-cyan-700   border-cyan-200; }
+.principle-badge--dip { @apply bg-rose-50   text-rose-700   border-rose-200; }
+
+/* ─── Violations table header hint text ─────────────────────────────────── */
+
+.violations-table-hint {
+  @apply text-sm text-gray-400 mt-0.5;
 }
 
 .results-title {
@@ -499,6 +613,105 @@
   @apply max-h-80;
 }
 
+/* Unified Quality Index hero */
+.uqi-hero {
+  @apply grid grid-cols-1 lg:grid-cols-3 gap-6 bg-white rounded-xl shadow-sm border p-6 mb-8;
+}
+
+.uqi-hero-score {
+  @apply flex flex-col items-center justify-center text-center lg:border-r lg:pr-6;
+}
+
+.uqi-value {
+  @apply mt-2 text-6xl font-extrabold leading-none;
+}
+
+.uqi-value-max {
+  @apply text-2xl text-gray-400 font-bold;
+}
+
+.uqi-value--green  { @apply text-green-600; }
+.uqi-value--lime   { @apply text-lime-600; }
+.uqi-value--yellow { @apply text-yellow-600; }
+.uqi-value--orange { @apply text-orange-600; }
+.uqi-value--red    { @apply text-red-600; }
+.uqi-value--gray   { @apply text-gray-600; }
+
+.uqi-value + .rating-badge-sm {
+  @apply mt-3;
+}
+
+.uqi-hint {
+  @apply text-xs text-gray-500 mt-3 leading-relaxed;
+}
+
+.uqi-hero-chart {
+  @apply lg:col-span-2;
+}
+
+.uqi-breakdown-table {
+  @apply w-full text-sm mt-4 border-collapse;
+}
+
+.uqi-breakdown-table th {
+  @apply px-3 py-1.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide border-b;
+}
+
+.uqi-breakdown-table td {
+  @apply px-3 py-1.5 border-b border-gray-100 text-gray-700;
+}
+
+.uqi-breakdown-table .num {
+  @apply text-right tabular-nums;
+}
+
+.uqi-breakdown-total td {
+  @apply border-t-2 border-gray-300 font-semibold text-gray-900;
+}
+
+/* Comparison with previous run */
+.comparison-panel {
+  @apply bg-white rounded-xl shadow-sm border p-6 mb-8;
+}
+
+.comparison-header {
+  @apply mb-4;
+}
+
+.comparison-subtitle {
+  @apply text-sm text-gray-500 -mt-3;
+}
+
+.comparison-grid {
+  @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4;
+}
+
+.comparison-metric {
+  @apply rounded-lg border p-3 text-center bg-gray-50;
+}
+
+.comparison-metric-label {
+  @apply text-xs font-medium text-gray-500;
+}
+
+.comparison-metric-value {
+  @apply text-xl font-extrabold text-gray-900 mt-1;
+}
+
+.comparison-metric-delta {
+  @apply text-xs font-semibold mt-1;
+}
+
+.comparison-metric-prev {
+  @apply block text-gray-400 font-normal;
+}
+
+.comparison-metric--up    { @apply border-green-200 bg-green-50; }
+.comparison-metric--up    .comparison-metric-delta { @apply text-green-700; }
+.comparison-metric--down  { @apply border-red-200 bg-red-50; }
+.comparison-metric--down  .comparison-metric-delta { @apply text-red-700; }
+.comparison-metric--flat  .comparison-metric-delta { @apply text-gray-500; }
+
 /* Print stylesheet — clean PDF output via window.print() */
 @media print {
   .nav-bar,
@@ -520,7 +733,9 @@
   .money-widget,
   .improvement-report-card,
   .violations-table-container,
-  .principle-card {
+  .principle-card,
+  .uqi-hero,
+  .comparison-panel {
     box-shadow: none !important;
     border-color: #d1d5db !important;
     break-inside: avoid;

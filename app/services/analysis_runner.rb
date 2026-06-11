@@ -373,6 +373,9 @@ class AnalysisRunner
     mood = Quality::MoodCalculator.new(all_parsed, analysis: @analysis).call
     Quality::MethodologyComparison.new(@analysis, mood: mood).call
 
+    # Combine the now-normalised methodologies + security into one composite.
+    Quality::UnifiedQualityScore.new(@analysis).call
+
     profile = Quality::Iso25010Profile.new(@analysis).call
     report = Quality::ImprovementReport.new(@analysis).call
     @analysis.update!(iso25010: profile, improvement_report: report)

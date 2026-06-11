@@ -9,25 +9,56 @@ export default class extends Controller {
     const ctx = this.canvasTarget.getContext("2d")
 
     switch (this.typeValue) {
-      case "pie":
-        this.renderPie(ctx, data)
-        break
-      case "bar":
-        this.renderBar(ctx, data)
-        break
-      case "line":
-        this.renderLine(ctx, data)
-        break
-      case "radar":
-        this.renderRadar(ctx, data)
-        break
-      case "grouped-bar":
-        this.renderGroupedBar(ctx, data)
-        break
-      case "scatter":
-        this.renderScatter(ctx, data)
-        break
+      case "pie":          this._chart = this.renderPie(ctx, data);           break
+      case "bar":          this._chart = this.renderBar(ctx, data);           break
+      case "line":         this._chart = this.renderLine(ctx, data);          break
+      case "radar":        this._chart = this.renderRadar(ctx, data);         break
+      case "grouped-bar":  this._chart = this.renderGroupedBar(ctx, data);    break
+      case "scatter":      this._chart = this.renderScatter(ctx, data);       break
+      case "contribution": this._chart = this.renderContribution(ctx, data);  break
     }
+  }
+
+  disconnect() {
+    this._chart?.destroy()
+    this._chart = null
+  }
+
+  renderContribution(ctx, data) {
+    const segments = data.segments || []
+    const colors = ["#6366f1", "#8b5cf6", "#10b981", "#f43f5e", "#f59e0b"]
+
+    const datasets = segments.map((seg, i) => ({
+      label: seg.label,
+      data: [seg.contribution],
+      backgroundColor: colors[i % colors.length],
+      borderWidth: 0,
+      barThickness: 46
+    }))
+
+    return new Chart(ctx, {
+      type: "bar",
+      data: { labels: ["Unified Quality Index"], datasets },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        plugins: {
+          legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: (c) => {
+                const seg = segments[c.datasetIndex] || {}
+                return `${seg.label}: ${seg.contribution} pts (${seg.raw}/100 × ${seg.weight})`
+              }
+            }
+          }
+        },
+        scales: {
+          x: { stacked: true, beginAtZero: true, max: 100, ticks: { stepSize: 20 } },
+          y: { stacked: true }
+        }
+      }
+    })
   }
 
   renderPie(ctx, data) {
@@ -35,7 +66,7 @@ export default class extends Controller {
     const values = Object.values(data)
     const colors = ["#6366f1", "#3b82f6", "#8b5cf6", "#06b6d4", "#f43f5e"]
 
-    new Chart(ctx, {
+    return new Chart(ctx, {
       type: "pie",
       data: {
         labels: labels,
@@ -57,7 +88,7 @@ export default class extends Controller {
     const labels = data.map(d => d.label)
     const values = data.map(d => d.value)
 
-    new Chart(ctx, {
+    return new Chart(ctx, {
       type: "bar",
       data: {
         labels: labels,
@@ -84,7 +115,7 @@ export default class extends Controller {
     const labels = data.labels || []
     const values = data.values || []
 
-    new Chart(ctx, {
+    return new Chart(ctx, {
       type: "radar",
       data: {
         labels: labels,
@@ -126,7 +157,7 @@ export default class extends Controller {
       backgroundColor: ds.backgroundColor || ["#6366f1", "#3b82f6", "#10b981", "#f59e0b", "#8b5cf6"][i % 5]
     }))
 
-    new Chart(ctx, {
+    return new Chart(ctx, {
       type: "bar",
       data: { labels: labels, datasets: datasets },
       options: {
@@ -188,7 +219,7 @@ export default class extends Controller {
       }
     }
 
-    new Chart(ctx, {
+    return new Chart(ctx, {
       type: "scatter",
       data: {
         datasets: [
@@ -247,7 +278,7 @@ export default class extends Controller {
     const labels = data.map(d => d.label)
     const values = data.map(d => d.value)
 
-    new Chart(ctx, {
+    return new Chart(ctx, {
       type: "line",
       data: {
         labels: labels,
