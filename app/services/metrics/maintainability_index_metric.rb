@@ -5,8 +5,11 @@ module Metrics
   #   G   = average cyclomatic complexity per method
   #   LOC = lines of code (non-comment)
   module MaintainabilityIndexMetric
-    HIGH_BAND   = 85
-    MEDIUM_BAND = 65
+    # The SEI bands (85 / 65) are defined on the raw 171-point scale; applied to
+    # the normalised value they must be rescaled by 100/171.
+    RAW_SCALE   = 171.0
+    HIGH_BAND   = (85 * 100 / RAW_SCALE).round(1)
+    MEDIUM_BAND = (65 * 100 / RAW_SCALE).round(1)
 
     module_function
 
@@ -15,8 +18,8 @@ module Metrics
       l = [ loc.to_i, 1 ].max
       g = avg_cc.to_f.positive? ? avg_cc.to_f : 1.0
 
-      raw = 171.0 - 5.2 * Math.log(v) - 0.23 * g - 16.2 * Math.log(l)
-      ((raw * 100.0 / 171.0)).clamp(0.0, 100.0).round(2)
+      raw = RAW_SCALE - 5.2 * Math.log(v) - 0.23 * g - 16.2 * Math.log(l)
+      (raw * 100.0 / RAW_SCALE).clamp(0.0, 100.0).round(2)
     end
 
     def band(mi)

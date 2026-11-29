@@ -1,6 +1,8 @@
 module Metrics
   class WmcMetric
-    BRANCH_TYPES = %i[if case when while until for rescue].freeze
+    # McCabe decision points. A `case` adds one path per `when`, so the `case`
+    # node itself is not counted; each rescue clause (`resbody`) is a branch.
+    BRANCH_TYPES = %i[if when while until while_post until_post for resbody in_pattern].freeze
     LOGICAL_OPS = %i[and or].freeze
 
     def initialize(parsed_class)
@@ -9,10 +11,6 @@ module Metrics
 
     def call
       stats[:wmc]
-    end
-
-    def average_cc
-      stats[:avg_cc]
     end
 
     # Single pass over public method ASTs (used by MetricsCollector for both wmc and avg_cc).

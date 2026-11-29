@@ -16,7 +16,7 @@ module Metrics
 
     OPERATOR_METHODS = %i[
       + - * / % ** == != < <= > >= <=> << >> & | ^ ~ ! && || === =~
-      []  []=
+      [] []=
     ].freeze
 
     OPERAND_LITERAL_NODES = %i[int float str sym true false nil].freeze
@@ -33,7 +33,7 @@ module Metrics
       body = @parsed_class.class_body_node
       return blank_result unless body.is_a?(AST::Node)
 
-      AstBoundedWalk.each_node(body) do |node|
+      AstBoundedWalk.each_node(body, skip_nested_scopes: true) do |node|
         record_operator(node, operators)
         record_operand(node, operands)
       end

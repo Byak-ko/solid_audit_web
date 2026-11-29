@@ -1,4 +1,4 @@
-require "parser/current"
+require "parser/ruby34"
 
 module Parser
   class FileParser
@@ -11,6 +11,10 @@ module Parser
 
     ParsedMethod = Data.define(:name, :node, :visibility)
 
+    NESTED_SCOPES = %i[class module].freeze
+
+    attr_reader :source
+
     def initialize(file_path)
       @file_path = file_path
       @source = File.read(file_path)
@@ -18,7 +22,7 @@ module Parser
 
     def call
       buffer = ::Parser::Source::Buffer.new(@file_path, source: @source)
-      parser = ::Parser::CurrentRuby.new
+      parser = ::Parser::Ruby34.new
       ast = parser.parse(buffer)
       return [] unless ast
 
@@ -59,7 +63,7 @@ module Parser
           includes: includes,
           extends: extends,
           class_body_node: body,
-          source_lines: node_lines(node, source_lines),
+          source_lines: own_lines(node, body, source_lines),
           kind: :class
         )
 
@@ -79,7 +83,7 @@ module Parser
             includes: extract_mixins(body, :include),
             extends: extract_mixins(body, :extend),
             class_body_node: body,
-            source_lines: node_lines(node, source_lines),
+            source_lines: own_lines(node, body, source_lines),
             kind: :module
           )
         end
@@ -94,11 +98,14 @@ module Parser
       results
     end
 
+    VISIBILITY_MODIFIERS = %i[public private protected].freeze
+
     def extract_methods(node)
       return [] unless node.is_a?(AST::Node)
 
       methods = []
       current_visibility = :public
+      explicit_visibility = {}
 
       if node.type == :begin
         node.children.each do |child|
@@ -106,8 +113,23 @@ module Parser
 
           case child.type
           when :send
-            if [ :public, :private, :protected ].include?(child.children[1]) && child.children[0].nil?
-              current_visibility = child.children[1]
+            receiver, modifier, *args = *child
+            next unless receiver.nil? && VISIBILITY_MODIFIERS.include?(modifier)
+
+            # Only a bare `private` switches the default for the methods below;
+            # `private :foo` and `private def foo` affect just the named methods.
+            if args.empty?
+              current_visibility = modifier
+            else
+              args.each do |arg|
+                next unless arg.is_a?(AST::Node)
+
+                if arg.type == :def
+                  methods << ParsedMethod.new(name: arg.children[0], node: arg, visibility: modifier)
+                elsif %i[sym str].include?(arg.type)
+                  explicit_visibility[arg.children[0].to_sym] = modifier
+                end
+              end
             end
           when :def
             methods << ParsedMethod.new(
@@ -117,12 +139,19 @@ module Parser
             )
           end
         end
+        methods = methods.map { |m| explicit_visibility.key?(m.name) ? m.with(visibility: explicit_visibility[m.name]) : m }
       elsif node.type == :def
         methods << ParsedMethod.new(
           name: node.children[0],
           node: node,
           visibility: :public
         )
+      elsif node.type == :send && node.children[0].nil? && VISIBILITY_MODIFIERS.include?(node.children[1])
+        node.children[2..].each do |arg|
+          next unless arg.is_a?(AST::Node) && arg.type == :def
+
+          methods << ParsedMethod.new(name: arg.children[0], node: arg, visibility: node.children[1])
+        end
       end
 
       methods
@@ -137,7 +166,7 @@ module Parser
     end
 
     def collect_ivars(root, ivars)
-      AstBoundedWalk.each_node(root) do |node|
+      AstBoundedWalk.each_node(root, skip_nested_scopes: true) do |node|
         ivars << node.children[0] if node.type == :ivar || node.type == :ivasgn
       end
     end
@@ -181,13 +210,33 @@ module Parser
       namespace.any? ? "#{namespace.join('::')}::#{name}" : name
     end
 
-    # Return only the lines that belong to this class/module node (1-based, inclusive).
-    # Falls back to the full file if the parser didn't attach location info.
-    def node_lines(node, source_lines)
+    def own_lines(node, body, source_lines)
       expr = node.loc&.expression
       return source_lines unless expr
 
-      source_lines[expr.line - 1...expr.last_line] || source_lines
+      nested = nested_scope_ranges(body)
+      (expr.line..expr.last_line).filter_map do |number|
+        source_lines[number - 1] unless nested.any? { |range| range.cover?(number) }
+      end
+    end
+
+    def nested_scope_ranges(body)
+      return [] unless body.is_a?(AST::Node)
+
+      ranges = []
+      stack = [ body ]
+      until stack.empty?
+        current = stack.pop
+        next unless current.is_a?(AST::Node)
+
+        if NESTED_SCOPES.include?(current.type)
+          expr = current.loc&.expression
+          ranges << (expr.line..expr.last_line) if expr
+        else
+          stack.concat(current.children)
+        end
+      end
+      ranges
     end
   end
 end

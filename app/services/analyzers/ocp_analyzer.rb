@@ -16,21 +16,21 @@ module Analyzers
       type_check_count = 0
 
       @parsed_class.methods.each do |method|
-        max_case_branches = [max_case_branches, count_case_branches(method.node)].max
+        max_case_branches = [ max_case_branches, count_case_branches(method.node) ].max
         type_check_count += count_type_checks(method.node)
       end
 
       if max_case_branches > CASE_BRANCH_THRESHOLD
         violations << build_violation(
           "Long case statement with #{max_case_branches} branches (threshold=#{CASE_BRANCH_THRESHOLD}) — consider Strategy or polymorphism",
-          max_case_branches
+          branches: max_case_branches
         )
       end
 
       if type_check_count > TYPE_CHECK_THRESHOLD
         violations << build_violation(
           "#{type_check_count} type-checking conditionals (is_a?/kind_of?/.class ==) — violates Open/Closed principle",
-          type_check_count
+          type_checks: type_check_count
         )
       end
 
@@ -44,7 +44,7 @@ module Analyzers
       AstBoundedWalk.each_node(root) do |node|
         if node.type == :case
           whens = node.children.count { |c| c.is_a?(AST::Node) && c.type == :when }
-          max = [max, whens].max
+          max = [ max, whens ].max
         end
       end
       max
@@ -69,12 +69,13 @@ module Analyzers
       end
     end
 
-    def build_violation(description, branch_count)
+    def build_violation(description, branches: 0, type_checks: 0)
       {
         principle: "ocp",
         class_name: @parsed_class.name,
         description: description,
-        ocp_branches: branch_count,
+        ocp_branches: branches,
+        type_check_count: type_checks,
         metrics: @metrics
       }
     end

@@ -15,22 +15,29 @@ module Metrics
       @class_map = class_map
     end
 
+    # Each ancestor counts once. A parent that is not part of the analysed code
+    # (a gem or framework class) ends the chain and counts as one level, the
+    # same as the known framework bases.
     def call
       depth = 0
       current = @parsed_class
-      steps = 0
 
-      while current.superclass && !KNOWN_BASE_CLASSES.include?(current.superclass)
-        steps += 1
-        break if steps > MAX_SUPERCHAIN_STEPS
+      MAX_SUPERCHAIN_STEPS.times do
+        return depth unless current.superclass
 
         depth += 1
-        parent = @class_map[current.superclass]
-        break unless parent
+        return depth if KNOWN_BASE_CLASSES.include?(current.superclass)
+
+        parent = ConstResolver.resolve(
+          current.superclass,
+          scope: ConstResolver.namespace_of(current.name),
+          map: @class_map,
+          exclude: current.name
+        )
+        return depth unless parent
+
         current = parent
       end
-
-      depth += 1 if current.superclass
       depth
     end
   end

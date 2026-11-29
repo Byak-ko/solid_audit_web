@@ -20,7 +20,7 @@ module Metrics
     private
 
     def collect_instantiations(root, coupled)
-      AstBoundedWalk.each_node(root) do |node|
+      AstBoundedWalk.each_node(root, skip_nested_scopes: true) do |node|
         if node.type == :send && node.children[1] == :new && node.children[0].is_a?(AST::Node)
           name = const_name(node.children[0])
           coupled << name if name
