@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="924" height="494" viewBox="0 0 924 494" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="56.0" y="20.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="600">SQALE (техборг)</text>
+<line x1="56.0" y1="200.0" x2="296.0" y2="200.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="48.0" y="204.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400">0,70</text>
+<line x1="56.0" y1="143.33" x2="296.0" y2="143.33" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="48.0" y="147.33" font-size="10" fill="#898781" text-anchor="end" font-weight="400">0,80</text>
+<line x1="56.0" y1="86.67" x2="296.0" y2="86.67" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="48.0" y="90.67" font-size="10" fill="#898781" text-anchor="end" font-weight="400">0,90</text>
+<line x1="56.0" y1="30.0" x2="296.0" y2="30.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="48.0" y="34.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400">1,00</text>
+<text x="56.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">-50%</text>
+<text x="116.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">-25%</text>
+<text x="176.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">0%</text>
+<text x="236.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">+25%</text>
+<text x="296.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">+50%</text>
+<line x1="56.0" y1="200.0" x2="296.0" y2="200.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<polyline points="56.0,39.44 116.0,39.44 152.0,39.44 176.0,30.0 200.0,30.0 236.0,32.37 296.0,58.33" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.0" cy="39.44" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>SQALE (техборг), δ = -50%: τ = 0,983</title></circle>
+<circle cx="116.0" cy="39.44" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>SQALE (техборг), δ = -25%: τ = 0,983</title></circle>
+<circle cx="152.0" cy="39.44" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>SQALE (техборг), δ = -10%: τ = 0,983</title></circle>
+<circle cx="176.0" cy="30.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>SQALE (техборг), δ = 0%: τ = 1,000</title></circle>
+<circle cx="200.0" cy="30.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>SQALE (техборг), δ = 10%: τ = 1,000</title></circle>
+<circle cx="236.0" cy="32.37" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>SQALE (техборг), δ = 25%: τ = 0,996</title></circle>
+<circle cx="296.0" cy="58.33" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>SQALE (техборг), δ = 50%: τ = 0,950</title></circle>
+<text x="360.0" y="20.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="600">C&amp;K (метрики класів)</text>
+<line x1="360.0" y1="200.0" x2="600.0" y2="200.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<line x1="360.0" y1="143.33" x2="600.0" y2="143.33" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<line x1="360.0" y1="86.67" x2="600.0" y2="86.67" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<line x1="360.0" y1="30.0" x2="600.0" y2="30.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="360.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">-50%</text>
+<text x="420.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">-25%</text>
+<text x="480.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">0%</text>
+<text x="540.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">+25%</text>
+<text x="600.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">+50%</text>
+<line x1="360.0" y1="200.0" x2="600.0" y2="200.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<polyline points="360.0,86.67 420.0,67.78 456.0,48.89 480.0,30.0 504.0,30.0 540.0,58.33 600.0,77.22" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="360.0" cy="86.67" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>C&amp;K (метрики класів), δ = -50%: τ = 0,900</title></circle>
+<circle cx="420.0" cy="67.78" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>C&amp;K (метрики класів), δ = -25%: τ = 0,933</title></circle>
+<circle cx="456.0" cy="48.89" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>C&amp;K (метрики класів), δ = -10%: τ = 0,967</title></circle>
+<circle cx="480.0" cy="30.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>C&amp;K (метрики класів), δ = 0%: τ = 1,000</title></circle>
+<circle cx="504.0" cy="30.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>C&amp;K (метрики класів), δ = 10%: τ = 1,000</title></circle>
+<circle cx="540.0" cy="58.33" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>C&amp;K (метрики класів), δ = 25%: τ = 0,950</title></circle>
+<circle cx="600.0" cy="77.22" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>C&amp;K (метрики класів), δ = 50%: τ = 0,917</title></circle>
+<text x="664.0" y="20.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="600">Індекс підтримуваності</text>
+<line x1="664.0" y1="200.0" x2="904.0" y2="200.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<line x1="664.0" y1="143.33" x2="904.0" y2="143.33" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<line x1="664.0" y1="86.67" x2="904.0" y2="86.67" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<line x1="664.0" y1="30.0" x2="904.0" y2="30.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="664.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">-50%</text>
+<text x="724.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">-25%</text>
+<text x="784.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">0%</text>
+<text x="844.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">+25%</text>
+<text x="904.0" y="216.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">+50%</text>
+<line x1="664.0" y1="200.0" x2="904.0" y2="200.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<polyline points="664.0,58.33 724.0,48.89 760.0,39.44 784.0,30.0 808.0,30.0 844.0,58.33 904.0,67.78" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="664.0" cy="58.33" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Індекс підтримуваності, δ = -50%: τ = 0,950</title></circle>
+<circle cx="724.0" cy="48.89" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Індекс підтримуваності, δ = -25%: τ = 0,967</title></circle>
+<circle cx="760.0" cy="39.44" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Індекс підтримуваності, δ = -10%: τ = 0,983</title></circle>
+<circle cx="784.0" cy="30.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Індекс підтримуваності, δ = 0%: τ = 1,000</title></circle>
+<circle cx="808.0" cy="30.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Індекс підтримуваності, δ = 10%: τ = 1,000</title></circle>
+<circle cx="844.0" cy="58.33" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Індекс підтримуваності, δ = 25%: τ = 0,950</title></circle>
+<circle cx="904.0" cy="67.78" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Індекс підтримуваності, δ = 50%: τ = 0,933</title></circle>
+<text x="56.0" y="254.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="600">Безпека</text>
+<line x1="56.0" y1="434.0" x2="296.0" y2="434.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="48.0" y="438.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400">0,70</text>
+<line x1="56.0" y1="377.33" x2="296.0" y2="377.33" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="48.0" y="381.33" font-size="10" fill="#898781" text-anchor="end" font-weight="400">0,80</text>
+<line x1="56.0" y1="320.67" x2="296.0" y2="320.67" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="48.0" y="324.67" font-size="10" fill="#898781" text-anchor="end" font-weight="400">0,90</text>
+<line x1="56.0" y1="264.0" x2="296.0" y2="264.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="48.0" y="268.0" font-size="10" fill="#898781" text-anchor="end" font-weight="400">1,00</text>
+<text x="56.0" y="450.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">-50%</text>
+<text x="116.0" y="450.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">-25%</text>
+<text x="176.0" y="450.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">0%</text>
+<text x="236.0" y="450.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">+25%</text>
+<text x="296.0" y="450.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">+50%</text>
+<line x1="56.0" y1="434.0" x2="296.0" y2="434.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<polyline points="56.0,386.78 116.0,311.22 152.0,282.89 176.0,264.0 200.0,273.44 236.0,311.22 296.0,339.56" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.0" cy="386.78" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Безпека, δ = -50%: τ = 0,783</title></circle>
+<circle cx="116.0" cy="311.22" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Безпека, δ = -25%: τ = 0,917</title></circle>
+<circle cx="152.0" cy="282.89" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Безпека, δ = -10%: τ = 0,967</title></circle>
+<circle cx="176.0" cy="264.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Безпека, δ = 0%: τ = 1,000</title></circle>
+<circle cx="200.0" cy="273.44" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Безпека, δ = 10%: τ = 0,983</title></circle>
+<circle cx="236.0" cy="311.22" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Безпека, δ = 25%: τ = 0,917</title></circle>
+<circle cx="296.0" cy="339.56" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Безпека, δ = 50%: τ = 0,867</title></circle>
+<text x="360.0" y="254.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="600">Халстед</text>
+<line x1="360.0" y1="434.0" x2="600.0" y2="434.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<line x1="360.0" y1="377.33" x2="600.0" y2="377.33" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<line x1="360.0" y1="320.67" x2="600.0" y2="320.67" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<line x1="360.0" y1="264.0" x2="600.0" y2="264.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="360.0" y="450.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">-50%</text>
+<text x="420.0" y="450.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">-25%</text>
+<text x="480.0" y="450.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">0%</text>
+<text x="540.0" y="450.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">+25%</text>
+<text x="600.0" y="450.0" font-size="10" fill="#898781" text-anchor="middle" font-weight="400">+50%</text>
+<line x1="360.0" y1="434.0" x2="600.0" y2="434.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<polyline points="360.0,282.89 420.0,273.44 456.0,264.0 480.0,264.0 504.0,264.0 540.0,273.44 600.0,273.44" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="360.0" cy="282.89" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Халстед, δ = -50%: τ = 0,967</title></circle>
+<circle cx="420.0" cy="273.44" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Халстед, δ = -25%: τ = 0,983</title></circle>
+<circle cx="456.0" cy="264.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Халстед, δ = -10%: τ = 1,000</title></circle>
+<circle cx="480.0" cy="264.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Халстед, δ = 0%: τ = 1,000</title></circle>
+<circle cx="504.0" cy="264.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Халстед, δ = 10%: τ = 1,000</title></circle>
+<circle cx="540.0" cy="273.44" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Халстед, δ = 25%: τ = 0,983</title></circle>
+<circle cx="600.0" cy="273.44" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>Халстед, δ = 50%: τ = 0,983</title></circle>
+<text x="462.0" y="482.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">Відносна зміна ваги компоненти δ (інші ваги перенормовано)</text>
+<text x="16.0" y="232.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400" transform="rotate(-90 16.0 232.0)">τ Кендалла з базовим рейтингом</text>
+</svg>

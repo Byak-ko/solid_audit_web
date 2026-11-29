@@ -1,0 +1,14 @@
+file_path,loc,wmc,cbo,lcom4,dit,rfc,mi,halstead_bugs,debt_minutes,violations_count
+lib/generators/pundit/install/install_generator.rb,6,1,1,1,1,2,76.57,0.003,0,0
+lib/generators/pundit/policy/policy_generator.rb,7,1,1,1,1,5,72.63,0.006,0,0
+lib/generators/rspec/policy_generator.rb,6,1,1,1,1,5,74.88,0.005,0,0
+lib/generators/test_unit/policy_generator.rb,6,1,1,1,1,5,74.88,0.005,0,0
+lib/pundit/authorization.rb,80,1,4,8,0,39,39.46,0.166,94,2
+lib/pundit/cache_store/legacy_store.rb,9,2,0,1,0,3,68.86,0.01,0,0
+lib/pundit/cache_store/null_store.rb,9,1,0,2,0,1,74.31,0.002,0,0
+lib/pundit/context.rb,62,11,1,9,0,24,41.95,0.156,99,1
+lib/pundit/error.rb,19,8,1,1,3,10,57.01,0.045,0,0
+lib/pundit/helper.rb,5,1,0,1,0,2,82.51,0.001,0,0
+lib/pundit/policy_finder.rb,59,12,0,8,0,39,42.89,0.133,171,2
+lib/pundit/railtie.rb,13,1,1,1,1,0,61.97,0.029,0,0
+lib/pundit/rspec.rb,11,2,0,1,0,9,63.84,0.025,0,0

@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="917" height="454" viewBox="0 0 917 454" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="276.96" y1="20.0" x2="276.96" y2="404.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="276.96" y="420.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">0</text>
+<line x1="388.96" y1="20.0" x2="388.96" y2="404.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="388.96" y="420.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">20</text>
+<line x1="500.96" y1="20.0" x2="500.96" y2="404.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="500.96" y="420.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">40</text>
+<line x1="612.96" y1="20.0" x2="612.96" y2="404.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="612.96" y="420.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">60</text>
+<line x1="724.96" y1="20.0" x2="724.96" y2="404.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="724.96" y="420.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">80</text>
+<line x1="836.96" y1="20.0" x2="836.96" y2="404.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="836.96" y="420.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">100</text>
+<line x1="276.96" y1="404.0" x2="836.96" y2="404.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<text x="556.96" y="438.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">IQ проєкту, 0–100</text>
+<text x="262.96" y="48.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">B0: Базовий (як у системі)</text>
+<line x1="577.68" y1="44.0" x2="726.08" y2="44.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="577.68" cy="44.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>spree: 53,7</title></circle>
+<circle cx="583.84" cy="37.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>redmine: 54,8</title></circle>
+<circle cx="592.24" cy="44.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pry: 56,3</title></circle>
+<circle cx="602.32" cy="44.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>devise: 58,1</title></circle>
+<circle cx="604.28" cy="37.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>jekyll: 58,4</title></circle>
+<circle cx="623.6" cy="44.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sidekiq: 61,9</title></circle>
+<circle cx="626.96" cy="37.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rubygems.org: 62,5</title></circle>
+<circle cx="630.04" cy="51.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>paperclip: 63,0</title></circle>
+<circle cx="637.6" cy="44.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>huginn: 64,4</title></circle>
+<circle cx="638.72" cy="37.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>faker: 64,6</title></circle>
+<circle cx="642.08" cy="51.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sinatra: 65,2</title></circle>
+<circle cx="653.0" cy="44.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>errbit: 67,2</title></circle>
+<circle cx="657.76" cy="37.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rack: 68,0</title></circle>
+<circle cx="672.32" cy="44.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>solid_audit_web: 70,6</title></circle>
+<circle cx="674.0" cy="37.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>kaminari: 70,9</title></circle>
+<circle cx="726.08" cy="44.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pundit: 80,2</title></circle>
+<text x="848.96" y="48.0" font-size="11" fill="#898781" text-anchor="start" font-weight="400">54–80</text>
+<text x="262.96" y="96.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V1: C&amp;K: середнє по файлах</text>
+<line x1="655.24" y1="92.0" x2="770.88" y2="92.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="655.24" cy="92.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pry: 67,6</title></circle>
+<circle cx="661.12" cy="85.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>devise: 68,6</title></circle>
+<circle cx="665.04" cy="92.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>redmine: 69,3</title></circle>
+<circle cx="670.08" cy="99.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>spree: 70,2</title></circle>
+<circle cx="672.04" cy="85.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>paperclip: 70,6</title></circle>
+<circle cx="674.28" cy="78.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>jekyll: 71,0</title></circle>
+<circle cx="696.4" cy="92.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sidekiq: 74,9</title></circle>
+<circle cx="699.2" cy="85.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>huginn: 75,4</title></circle>
+<circle cx="700.88" cy="99.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sinatra: 75,7</title></circle>
+<circle cx="703.96" cy="78.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rack: 76,2</title></circle>
+<circle cx="709.0" cy="92.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>errbit: 77,2</title></circle>
+<circle cx="715.16" cy="85.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rubygems.org: 78,2</title></circle>
+<circle cx="717.12" cy="99.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>faker: 78,6</title></circle>
+<circle cx="724.4" cy="92.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>kaminari: 79,9</title></circle>
+<circle cx="745.12" cy="92.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>solid_audit_web: 83,6</title></circle>
+<circle cx="770.88" cy="92.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pundit: 88,2</title></circle>
+<text x="848.96" y="96.0" font-size="11" fill="#898781" text-anchor="start" font-weight="400">68–88</text>
+<text x="262.96" y="144.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V2: C&amp;K: 90-й перцентиль</text>
+<line x1="614.64" y1="140.0" x2="737.28" y2="140.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="614.64" cy="140.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pry: 60,3</title></circle>
+<circle cx="617.44" cy="133.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>redmine: 60,8</title></circle>
+<circle cx="624.72" cy="140.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>devise: 62,1</title></circle>
+<circle cx="630.04" cy="133.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>paperclip: 63,0</title></circle>
+<circle cx="633.68" cy="147.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>spree: 63,7</title></circle>
+<circle cx="637.88" cy="140.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>jekyll: 64,4</title></circle>
+<circle cx="657.2" cy="140.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sidekiq: 67,9</title></circle>
+<circle cx="660.0" cy="133.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>huginn: 68,4</title></circle>
+<circle cx="664.48" cy="147.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sinatra: 69,2</title></circle>
+<circle cx="668.96" cy="140.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rack: 70,0</title></circle>
+<circle cx="685.2" cy="140.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>kaminari: 72,9</title></circle>
+<circle cx="686.6" cy="133.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>errbit: 73,2</title></circle>
+<circle cx="694.16" cy="147.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rubygems.org: 74,5</title></circle>
+<circle cx="717.12" cy="140.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>faker: 78,6</title></circle>
+<circle cx="728.32" cy="140.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>solid_audit_web: 80,6</title></circle>
+<circle cx="737.28" cy="133.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pundit: 82,2</title></circle>
+<text x="848.96" y="144.0" font-size="11" fill="#898781" text-anchor="start" font-weight="400">60–82</text>
+<text x="262.96" y="192.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V3: Безпека: з поправкою на розмір</text>
+<line x1="583.84" y1="188.0" x2="726.08" y2="188.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="583.84" cy="188.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>redmine: 54,8</title></circle>
+<circle cx="587.2" cy="181.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>devise: 55,4</title></circle>
+<circle cx="588.04" cy="195.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pry: 55,6</title></circle>
+<circle cx="598.4" cy="188.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>kaminari: 57,4</title></circle>
+<circle cx="609.32" cy="188.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>jekyll: 59,4</title></circle>
+<circle cx="610.72" cy="181.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>paperclip: 59,6</title></circle>
+<circle cx="621.92" cy="188.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>errbit: 61,6</title></circle>
+<circle cx="622.2" cy="181.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>spree: 61,6</title></circle>
+<circle cx="624.44" cy="195.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sidekiq: 62,0</title></circle>
+<circle cx="628.64" cy="174.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sinatra: 62,8</title></circle>
+<circle cx="656.92" cy="188.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>huginn: 67,8</title></circle>
+<circle cx="657.2" cy="181.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>faker: 67,9</title></circle>
+<circle cx="657.76" cy="195.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rack: 68,0</title></circle>
+<circle cx="661.4" cy="174.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rubygems.org: 68,6</title></circle>
+<circle cx="672.32" cy="188.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>solid_audit_web: 70,6</title></circle>
+<circle cx="726.08" cy="188.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pundit: 80,2</title></circle>
+<text x="848.96" y="192.0" font-size="11" fill="#898781" text-anchor="start" font-weight="400">55–80</text>
+<text x="262.96" y="240.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V4: Мін–макс нормування</text>
+<line x1="391.01" y1="236.0" x2="724.96" y2="236.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="391.01" cy="236.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>jekyll: 20,4</title></circle>
+<circle cx="411.73" cy="236.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sidekiq: 24,1</title></circle>
+<circle cx="432.25" cy="236.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>spree: 27,7</title></circle>
+<circle cx="432.38" cy="229.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pry: 27,8</title></circle>
+<circle cx="442.3" cy="236.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>redmine: 29,5</title></circle>
+<circle cx="465.25" cy="236.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sinatra: 33,6</title></circle>
+<circle cx="474.79" cy="236.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>devise: 35,3</title></circle>
+<circle cx="479.15" cy="229.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>huginn: 36,1</title></circle>
+<circle cx="504.07" cy="236.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rack: 40,6</title></circle>
+<circle cx="532.29" cy="236.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rubygems.org: 45,6</title></circle>
+<circle cx="534.37" cy="229.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>kaminari: 46,0</title></circle>
+<circle cx="541.05" cy="243.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>paperclip: 47,2</title></circle>
+<circle cx="542.27" cy="236.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>errbit: 47,4</title></circle>
+<circle cx="560.52" cy="236.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>solid_audit_web: 50,6</title></circle>
+<circle cx="688.26" cy="236.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>faker: 73,4</title></circle>
+<circle cx="724.96" cy="236.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pundit: 80,0</title></circle>
+<text x="848.96" y="240.0" font-size="11" fill="#898781" text-anchor="start" font-weight="400">20–80</text>
+<text x="262.96" y="288.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V5: V1 + V3</text>
+<line x1="646.0" y1="284.0" x2="770.88" y2="284.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="646.0" cy="284.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>devise: 65,9</title></circle>
+<circle cx="648.8" cy="277.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>kaminari: 66,4</title></circle>
+<circle cx="651.04" cy="291.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pry: 66,8</title></circle>
+<circle cx="652.72" cy="270.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>paperclip: 67,1</title></circle>
+<circle cx="665.04" cy="284.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>redmine: 69,3</title></circle>
+<circle cx="677.92" cy="284.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>errbit: 71,6</title></circle>
+<circle cx="679.32" cy="277.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>jekyll: 71,8</title></circle>
+<circle cx="687.44" cy="284.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sinatra: 73,3</title></circle>
+<circle cx="697.24" cy="284.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sidekiq: 75,0</title></circle>
+<circle cx="703.96" cy="277.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rack: 76,2</title></circle>
+<circle cx="714.6" cy="284.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>spree: 78,2</title></circle>
+<circle cx="718.52" cy="277.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>huginn: 78,8</title></circle>
+<circle cx="735.6" cy="284.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>faker: 81,9</title></circle>
+<circle cx="745.12" cy="284.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>solid_audit_web: 83,6</title></circle>
+<circle cx="749.6" cy="277.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rubygems.org: 84,4</title></circle>
+<circle cx="770.88" cy="284.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pundit: 88,2</title></circle>
+<text x="848.96" y="288.0" font-size="11" fill="#898781" text-anchor="start" font-weight="400">66–88</text>
+<text x="262.96" y="336.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V6: C&amp;K: пороги вибірки</text>
+<line x1="660.84" y1="332.0" x2="776.48" y2="332.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="660.84" cy="332.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pry: 68,6</title></circle>
+<circle cx="672.04" cy="332.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>redmine: 70,6</title></circle>
+<circle cx="675.12" cy="325.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>devise: 71,1</title></circle>
+<circle cx="678.48" cy="339.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>spree: 71,7</title></circle>
+<circle cx="685.48" cy="332.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>jekyll: 73,0</title></circle>
+<circle cx="686.04" cy="325.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>paperclip: 73,0</title></circle>
+<circle cx="703.4" cy="332.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sidekiq: 76,2</title></circle>
+<circle cx="709.0" cy="325.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>huginn: 77,2</title></circle>
+<circle cx="713.48" cy="332.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sinatra: 78,0</title></circle>
+<circle cx="716.56" cy="339.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rack: 78,5</title></circle>
+<circle cx="717.12" cy="318.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>faker: 78,6</title></circle>
+<circle cx="720.76" cy="325.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rubygems.org: 79,2</title></circle>
+<circle cx="721.6" cy="346.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>errbit: 79,4</title></circle>
+<circle cx="738.4" cy="332.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>kaminari: 82,4</title></circle>
+<circle cx="757.72" cy="332.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>solid_audit_web: 85,8</title></circle>
+<circle cx="776.48" cy="332.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pundit: 89,2</title></circle>
+<text x="848.96" y="336.0" font-size="11" fill="#898781" text-anchor="start" font-weight="400">69–89</text>
+<text x="262.96" y="384.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V7: V6 + V3</text>
+<line x1="656.64" y1="380.0" x2="776.48" y2="380.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="656.64" cy="380.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pry: 67,8</title></circle>
+<circle cx="660.0" cy="373.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>devise: 68,4</title></circle>
+<circle cx="662.8" cy="387.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>kaminari: 68,9</title></circle>
+<circle cx="666.72" cy="380.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>paperclip: 69,6</title></circle>
+<circle cx="672.04" cy="373.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>redmine: 70,6</title></circle>
+<circle cx="690.52" cy="380.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>errbit: 73,8</title></circle>
+<circle cx="690.52" cy="373.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>jekyll: 73,8</title></circle>
+<circle cx="700.04" cy="380.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sinatra: 75,6</title></circle>
+<circle cx="704.24" cy="373.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sidekiq: 76,3</title></circle>
+<circle cx="716.56" cy="380.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rack: 78,5</title></circle>
+<circle cx="723.0" cy="373.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>spree: 79,6</title></circle>
+<circle cx="728.32" cy="380.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>huginn: 80,6</title></circle>
+<circle cx="735.6" cy="373.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>faker: 81,9</title></circle>
+<circle cx="755.2" cy="380.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rubygems.org: 85,4</title></circle>
+<circle cx="757.72" cy="373.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>solid_audit_web: 85,8</title></circle>
+<circle cx="776.48" cy="380.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pundit: 89,2</title></circle>
+<text x="848.96" y="384.0" font-size="11" fill="#898781" text-anchor="start" font-weight="400">68–89</text>
+</svg>

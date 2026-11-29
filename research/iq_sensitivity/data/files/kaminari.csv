@@ -1,0 +1,17 @@
+file_path,loc,wmc,cbo,lcom4,dit,rfc,mi,halstead_bugs,debt_minutes,violations_count
+kaminari-actionview/lib/kaminari/actionview/action_view_extension.rb,14,2,0,1,0,3,68.41,0.003,0,0
+kaminari-activerecord/lib/kaminari/activerecord/active_record_extension.rb,17,2,0,1,0,4,62.38,0.011,0,0
+kaminari-activerecord/lib/kaminari/activerecord/active_record_relation_methods.rb,86,29,0,3,0,50,38.13,0.183,0,0
+kaminari-core/lib/generators/kaminari/config_generator.rb,14,1,1,1,1,2,65.04,0.008,0,0
+kaminari-core/lib/generators/kaminari/views_generator.rb,110,10,2,7,1,64,32.82,0.522,106,1
+kaminari-core/lib/kaminari/config.rb,29,3,0,1,0,4,52.63,0.05,0,0
+kaminari-core/lib/kaminari/engine.rb,4,1,1,1,1,0,86.73,0.0,0,0
+kaminari-core/lib/kaminari/exceptions.rb,3,1,1,1,1,0,89.46,0.0,0,0
+kaminari-core/lib/kaminari/helpers/helper_methods.rb,82,24,2,5,0,51,36.63,0.367,67,2
+kaminari-core/lib/kaminari/helpers/paginator.rb,127,40,5,8,1,79,30.69,0.677,364,4
+kaminari-core/lib/kaminari/helpers/tags.rb,104,22,2,3,1,67,34.68,0.347,128,4
+kaminari-core/lib/kaminari/models/array_extension.rb,41,13,2,2,1,22,45.62,0.164,34,1
+kaminari-core/lib/kaminari/models/configuration_methods.rb,31,13,0,4,0,12,52.13,0.047,0,0
+kaminari-core/lib/kaminari/models/page_scope_methods.rb,64,36,0,8,0,43,40.32,0.227,169,2
+kaminari-core/lib/kaminari/railtie.rb,6,1,1,1,1,0,80.78,0.001,0,0
+misc/bug_report_template.rb,43,3,1,1,1,11,53.29,0.012,0,0

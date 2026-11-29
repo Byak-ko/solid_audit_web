@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="756" height="584" viewBox="0 0 756 584" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<circle cx="131.3" cy="18.0" r="4.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="142.3" y="22.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">Найгірший файл (як у системі)</text>
+<rect x="378.56" y="13.5" width="9.0" height="9.0" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="394.06" y="22.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">Середнє по файлах</text>
+<polygon points="545.54,12.15 551.39,18.0 545.54,23.85 539.69,18.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"/>
+<text x="556.54" y="22.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">90-й перцентиль</text>
+<line x1="126.3" y1="48.0" x2="126.3" y2="528.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="126.3" y="544.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">0</text>
+<line x1="246.3" y1="48.0" x2="246.3" y2="528.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="246.3" y="544.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">20</text>
+<line x1="366.3" y1="48.0" x2="366.3" y2="528.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="366.3" y="544.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">40</text>
+<line x1="486.3" y1="48.0" x2="486.3" y2="528.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="486.3" y="544.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">60</text>
+<line x1="606.3" y1="48.0" x2="606.3" y2="528.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="606.3" y="544.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">80</text>
+<line x1="726.3" y1="48.0" x2="726.3" y2="528.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="726.3" y="544.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">100</text>
+<line x1="126.3" y1="528.0" x2="726.3" y2="528.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<text x="426.3" y="562.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">Оцінка C&amp;K проєкту, 0–100</text>
+<text x="114.3" y="67.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">pundit</text>
+<line x1="486.3" y1="63.0" x2="678.3" y2="63.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="486.3" cy="56.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pundit — Найгірший файл (як у системі): 60,0</title></circle>
+<rect x="674.3" y="59.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>pundit — Середнє по файлах: 92,0</title></rect>
+<polygon points="534.3,64.8 539.5,70.0 534.3,75.2 529.1,70.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>pundit — 90-й перцентиль: 68,0</title></polygon>
+<text x="114.3" y="97.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">kaminari</text>
+<line x1="390.3" y1="93.0" x2="606.3" y2="93.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="390.3" cy="86.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>kaminari — Найгірший файл (як у системі): 44,0</title></circle>
+<rect x="602.3" y="89.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>kaminari — Середнє по файлах: 80,0</title></rect>
+<polygon points="438.3,94.8 443.5,100.0 438.3,105.2 433.1,100.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>kaminari — 90-й перцентиль: 52,0</title></polygon>
+<text x="114.3" y="127.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">solid_audit_web</text>
+<line x1="342.3" y1="123.0" x2="654.3" y2="123.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="342.3" cy="116.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>solid_audit_web — Найгірший файл (як у системі): 36,0</title></circle>
+<rect x="650.3" y="119.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>solid_audit_web — Середнє по файлах: 88,0</title></rect>
+<polygon points="582.3,124.8 587.5,130.0 582.3,135.2 577.1,130.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>solid_audit_web — 90-й перцентиль: 76,0</title></polygon>
+<text x="114.3" y="157.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">rack</text>
+<line x1="390.3" y1="153.0" x2="588.3" y2="153.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="390.3" cy="146.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rack — Найгірший файл (як у системі): 44,0</title></circle>
+<rect x="584.3" y="149.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>rack — Середнє по файлах: 77,0</title></rect>
+<polygon points="438.3,154.8 443.5,160.0 438.3,165.2 433.1,160.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>rack — 90-й перцентиль: 52,0</title></polygon>
+<text x="114.3" y="187.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">errbit</text>
+<line x1="390.3" y1="183.0" x2="630.3" y2="183.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="390.3" cy="176.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>errbit — Найгірший файл (як у системі): 44,0</title></circle>
+<rect x="626.3" y="179.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>errbit — Середнє по файлах: 84,0</title></rect>
+<polygon points="534.3,184.8 539.5,190.0 534.3,195.2 529.1,190.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>errbit — 90-й перцентиль: 68,0</title></polygon>
+<text x="114.3" y="217.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">sinatra</text>
+<line x1="342.3" y1="213.0" x2="594.3" y2="213.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="342.3" cy="206.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sinatra — Найгірший файл (як у системі): 36,0</title></circle>
+<rect x="590.3" y="209.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>sinatra — Середнє по файлах: 78,0</title></rect>
+<polygon points="438.3,214.8 443.5,220.0 438.3,225.2 433.1,220.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>sinatra — 90-й перцентиль: 52,0</title></polygon>
+<text x="114.3" y="247.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">faker</text>
+<line x1="390.3" y1="243.0" x2="726.3" y2="243.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="390.3" cy="236.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>faker — Найгірший файл (як у системі): 44,0</title></circle>
+<rect x="722.3" y="239.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>faker — Середнє по файлах: 100,0</title></rect>
+<polygon points="726.3,244.8 731.5,250.0 726.3,255.2 721.1,250.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>faker — 90-й перцентиль: 100,0</title></polygon>
+<text x="114.3" y="277.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">huginn</text>
+<line x1="342.3" y1="273.0" x2="606.3" y2="273.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="342.3" cy="266.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>huginn — Найгірший файл (як у системі): 36,0</title></circle>
+<rect x="602.3" y="269.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>huginn — Середнє по файлах: 80,0</title></rect>
+<polygon points="438.3,274.8 443.5,280.0 438.3,285.2 433.1,280.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>huginn — 90-й перцентиль: 52,0</title></polygon>
+<text x="114.3" y="307.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">paperclip</text>
+<line x1="438.3" y1="303.0" x2="618.3" y2="303.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="438.3" cy="296.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>paperclip — Найгірший файл (як у системі): 52,0</title></circle>
+<rect x="614.3" y="299.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>paperclip — Середнє по файлах: 82,0</title></rect>
+<polygon points="438.3,304.8 443.5,310.0 438.3,315.2 433.1,310.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>paperclip — 90-й перцентиль: 52,0</title></polygon>
+<text x="114.3" y="337.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">rubygems.org</text>
+<line x1="294.3" y1="333.0" x2="672.3" y2="333.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="294.3" cy="326.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>rubygems.org — Найгірший файл (як у системі): 28,0</title></circle>
+<rect x="668.3" y="329.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>rubygems.org — Середнє по файлах: 91,0</title></rect>
+<polygon points="582.3,334.8 587.5,340.0 582.3,345.2 577.1,340.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>rubygems.org — 90-й перцентиль: 76,0</title></polygon>
+<text x="114.3" y="367.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">sidekiq</text>
+<line x1="294.3" y1="363.0" x2="606.3" y2="363.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="294.3" cy="356.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>sidekiq — Найгірший файл (як у системі): 28,0</title></circle>
+<rect x="602.3" y="359.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>sidekiq — Середнє по файлах: 80,0</title></rect>
+<polygon points="438.3,364.8 443.5,370.0 438.3,375.2 433.1,370.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>sidekiq — 90-й перцентиль: 52,0</title></polygon>
+<text x="114.3" y="397.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">jekyll</text>
+<line x1="294.3" y1="393.0" x2="594.3" y2="393.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="294.3" cy="386.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>jekyll — Найгірший файл (як у системі): 28,0</title></circle>
+<rect x="590.3" y="389.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>jekyll — Середнє по файлах: 78,0</title></rect>
+<polygon points="438.3,394.8 443.5,400.0 438.3,405.2 433.1,400.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>jekyll — 90-й перцентиль: 52,0</title></polygon>
+<text x="114.3" y="427.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">devise</text>
+<line x1="342.3" y1="423.0" x2="594.3" y2="423.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="342.3" cy="416.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>devise — Найгірший файл (як у системі): 36,0</title></circle>
+<rect x="590.3" y="419.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>devise — Середнє по файлах: 78,0</title></rect>
+<polygon points="438.3,424.8 443.5,430.0 438.3,435.2 433.1,430.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>devise — 90-й перцентиль: 52,0</title></polygon>
+<text x="114.3" y="457.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">pry</text>
+<line x1="342.3" y1="453.0" x2="612.3" y2="453.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="342.3" cy="446.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>pry — Найгірший файл (як у системі): 36,0</title></circle>
+<rect x="608.3" y="449.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>pry — Середнє по файлах: 81,0</title></rect>
+<polygon points="438.3,454.8 443.5,460.0 438.3,465.2 433.1,460.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>pry — 90-й перцентиль: 52,0</title></polygon>
+<text x="114.3" y="487.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">redmine</text>
+<line x1="294.3" y1="483.0" x2="642.3" y2="483.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="294.3" cy="476.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>redmine — Найгірший файл (як у системі): 28,0</title></circle>
+<rect x="638.3" y="479.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>redmine — Середнє по файлах: 86,0</title></rect>
+<polygon points="438.3,484.8 443.5,490.0 438.3,495.2 433.1,490.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>redmine — 90-й перцентиль: 52,0</title></polygon>
+<text x="114.3" y="517.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="400">spree</text>
+<line x1="246.3" y1="513.0" x2="642.3" y2="513.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<circle cx="246.3" cy="506.0" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"><title>spree — Найгірший файл (як у системі): 20,0</title></circle>
+<rect x="638.3" y="509.0" width="8" height="8" fill="#eb6834" stroke="#ffffff" stroke-width="2"><title>spree — Середнє по файлах: 86,0</title></rect>
+<polygon points="486.3,514.8 491.5,520.0 486.3,525.2 481.1,520.0" fill="#1baf7a" stroke="#ffffff" stroke-width="2"><title>spree — 90-й перцентиль: 60,0</title></polygon>
+</svg>

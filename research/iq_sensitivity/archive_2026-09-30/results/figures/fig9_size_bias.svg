@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="857" height="342" viewBox="0 0 857 342" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="276.96" y1="20.0" x2="276.96" y2="292.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="276.96" y="308.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">-1,0</text>
+<line x1="406.96" y1="20.0" x2="406.96" y2="292.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="406.96" y="308.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">-0,5</text>
+<line x1="536.96" y1="20.0" x2="536.96" y2="292.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="536.96" y="308.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">0</text>
+<line x1="666.96" y1="20.0" x2="666.96" y2="292.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="666.96" y="308.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">0,5</text>
+<line x1="796.96" y1="20.0" x2="796.96" y2="292.0" stroke="#e1e0d9" stroke-width="1" stroke-linecap="round"/>
+<text x="796.96" y="308.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">1,0</text>
+<line x1="276.96" y1="292.0" x2="796.96" y2="292.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+<text x="536.96" y="326.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">ρ Спірмена між обсягом проєкту (LOC) та IQ</text>
+<text x="262.96" y="41.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">B0: Базовий (як у системі)</text>
+<rect x="344.25" y="29.0" width="192.71" height="16.0" fill="#2a78d6" rx="2"><title>B0: Базовий (як у системі): -0,74</title></rect>
+<text x="338.25" y="41.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="400">-0,74</text>
+<text x="262.96" y="75.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V1: C&amp;K: середнє по файлах</text>
+<rect x="407.72" y="63.0" width="129.24" height="16.0" fill="#2a78d6" rx="2"><title>V1: C&amp;K: середнє по файлах: -0,50</title></rect>
+<text x="401.72" y="75.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="400">-0,50</text>
+<text x="262.96" y="109.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V2: C&amp;K: 90-й перцентиль</text>
+<rect x="428.37" y="97.0" width="108.59" height="16.0" fill="#2a78d6" rx="2"><title>V2: C&amp;K: 90-й перцентиль: -0,42</title></rect>
+<text x="422.37" y="109.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="400">-0,42</text>
+<text x="262.96" y="143.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V3: Безпека: з поправкою на розмір</text>
+<rect x="494.14" y="131.0" width="42.82" height="16.0" fill="#2a78d6" rx="2"><title>V3: Безпека: з поправкою на розмір: -0,16</title></rect>
+<text x="488.14" y="143.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="400">-0,16</text>
+<text x="262.96" y="177.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V4: Мін–макс нормування</text>
+<rect x="389.37" y="165.0" width="147.59" height="16.0" fill="#2a78d6" rx="2"><title>V4: Мін–макс нормування: -0,57</title></rect>
+<text x="383.37" y="177.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="400">-0,57</text>
+<text x="262.96" y="211.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V5: V1 + V3</text>
+<rect x="536.96" y="199.0" width="35.18" height="16.0" fill="#2a78d6" rx="2"><title>V5: V1 + V3: 0,14</title></rect>
+<text x="578.14" y="211.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">0,14</text>
+<text x="262.96" y="245.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V6: C&amp;K: пороги вибірки</text>
+<rect x="387.84" y="233.0" width="149.12" height="16.0" fill="#2a78d6" rx="2"><title>V6: C&amp;K: пороги вибірки: -0,57</title></rect>
+<text x="381.84" y="245.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="400">-0,57</text>
+<text x="262.96" y="279.0" font-size="12" fill="#0b0b0b" text-anchor="end" font-weight="400">V7: V6 + V3</text>
+<rect x="536.96" y="267.0" width="12.24" height="16.0" fill="#2a78d6" rx="2"><title>V7: V6 + V3: 0,05</title></rect>
+<text x="555.2" y="279.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">0,05</text>
+<line x1="536.96" y1="20.0" x2="536.96" y2="292.0" stroke="#c3c2b7" stroke-width="1" stroke-linecap="round"/>
+</svg>

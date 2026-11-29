@@ -1,0 +1,17 @@
+name,kind,source,ref,commit_sha,analysis_id,files,loc,violations,debt_minutes,tdr_percent,rating,security_critical,security_high,security_medium,score_sqale,score_ck,score_mi,score_security,score_halstead,uqi,duration_s
+pundit,library,https://github.com/varvet/pundit,v2.5.2,2d665d67a26f794987df926e49676948fe115289,63,13,292,5,364,4.33,A,0,0,0,96,60,64,100,86,80,3.31
+kaminari,library,https://github.com/kaminari/kaminari,v1.2.2,508caf4653b2ea7f4264680c9af28aa5105551ff,64,16,478,14,870,6.32,B,1,0,0,94,44,60,90,62,71,2.82
+sinatra,library,https://github.com/sinatra/sinatra,v4.2.1,599a007a779dc9940e49f34e9077220f4c209f4b,65,42,3112,45,4123,4.6,A,0,4,0,95,36,49,80,59,65,5.55
+rack,library,https://github.com/rack/rack,v3.2.7,70d2e1046789a70e240e01b9ac0b3ffc9b26d33f,66,44,5273,66,6478,4.27,A,1,0,0,96,44,41,90,65,68,7.27
+devise,library,https://github.com/heartcombo/devise,v5.0.4,9ea459de9aec5f1217ad738c58e0d23fb9f5beaa,67,53,2868,40,3695,4.47,A,0,16,1,96,36,49,18,78,58,6.79
+paperclip,library,https://github.com/thoughtbot/paperclip,v6.1.0,acbb03f76da032d9d5eca0adcc32c8bee9f5ab60,68,55,2850,40,3569,4.35,A,1,13,1,96,52,51,23,76,63,5.59
+sidekiq,library,https://github.com/sidekiq/sidekiq,v8.1.7,1bb4aa06e5aa178a114a5e855f9f3d5c24f6c61b,69,82,5795,115,9780,5.86,B,0,6,0,94,28,51,70,60,62,10.39
+pry,library,https://github.com/pry/pry,v0.16.0,5a267df08ad6a69dcb890733a2765b47585439c8,70,133,9141,125,12166,4.62,A,12,7,1,95,36,48,10,77,56,10.19
+jekyll,library,https://github.com/jekyll/jekyll,v4.4.1,1f319fb273b6cdf876bc6edd38d7477935cdda8c,71,90,6233,102,9940,5.54,B,0,11,0,94,28,46,45,73,58,10.23
+faker,library,https://github.com/faker-ruby/faker,v3.8.0,e48d35f4fa0d4bda8257975d9549e4d9422a0ba4,72,249,7586,4,343,0.16,A,5,6,0,100,44,62,20,82,65,14.63
+errbit,application,https://github.com/errbit/errbit,v0.11.5,fa7ae712a89b115c0229675642bbe4eb2b9cfc9b,73,75,2908,46,4596,5.49,B,0,7,3,95,44,55,59,78,67,7.86
+huginn,application,https://github.com/huginn/huginn,v2026.09.22,07163d4fbc3e8667dd68d711530e838677f88cf4,74,264,17802,260,24984,4.87,A,0,6,2,95,36,49,66,72,64,30.44
+rubygems.org,application,https://github.com/rubygems/rubygems.org,36e040d0c8a3282959bff078894a5d458f991472,36e040d0c8a3282959bff078894a5d458f991472,75,777,21174,264,22556,3.7,A,0,10,3,96,28,62,44,77,63,40.23
+redmine,application,https://github.com/redmine/redmine,7.0.1,752772866745192659850a632cd2c7a159856994,76,642,40473,473,46280,3.97,A,3,116,24,96,28,56,10,63,55,31.63
+spree,application,https://github.com/spree/spree,v5.6.1,95739365949b0c78dd3a8bde4d59f642b84f68e5,77,1256,49974,794,61999,4.31,A,0,58,24,96,20,55,10,74,54,33.82
+solid_audit_web,application,https://github.com/Byak-ko/solid_audit_web,e2f3f91ba8149ba96af9a99176e23ca2403358be,e2f3f91ba8149ba96af9a99176e23ca2403358be,78,41,1546,18,1708,3.84,A,0,0,0,96,36,56,100,66,71,1.56
