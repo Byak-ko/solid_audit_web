@@ -28,4 +28,4 @@ projects:
   - { name: rubygems.org,    git: https://github.com/rubygems/rubygems.org,  ref: 36e040d0c8a3282959bff078894a5d458f991472, kind: application }
   - { name: redmine,         git: https://github.com/redmine/redmine,        ref: 7.0.1,        kind: application }
   - { name: spree,           git: https://github.com/spree/spree,            ref: v5.6.1,       kind: application }
-  - { name: solid_audit_web, git: https://github.com/Byak-ko/solid_audit_web, ref: e2f3f91ba8149ba96af9a99176e23ca2403358be, kind: application }
+  - { name: solid_audit_web, git: https://github.com/Byak-ko/solid_audit_web, ref: a187b71bde628a5f1776ad3477cf2b77235a00e7, kind: application }
