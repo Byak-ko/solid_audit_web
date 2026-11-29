@@ -19,6 +19,23 @@ export default class extends Controller {
     this._activate(event.currentTarget)
   }
 
+  navigate(event) {
+    const keys = { ArrowRight: 1, ArrowLeft: -1, Home: "first", End: "last" }
+    const step = keys[event.key]
+    if (step === undefined) return
+
+    event.preventDefault()
+    const tabs = this.tabTargets
+    const current = tabs.indexOf(event.currentTarget)
+    let next
+    if (step === "first") next = tabs[0]
+    else if (step === "last") next = tabs[tabs.length - 1]
+    else next = tabs[(current + step + tabs.length) % tabs.length]
+
+    this._activate(next)
+    next.focus()
+  }
+
   _activate(tab) {
     if (!tab) return
     const value = tab.dataset.tabsValue
@@ -27,13 +44,14 @@ export default class extends Controller {
       const active = t === tab
       t.classList.toggle("tabs-tab--active", active)
       t.setAttribute("aria-selected", String(active))
+      t.tabIndex = active ? 0 : -1
     })
 
     this.panelTargets.forEach(p => {
       p.classList.toggle("hidden", p.dataset.tabsPanelValue !== value)
     })
 
-    history.replaceState(null, "", `#${value}`)
+    history.replaceState(history.state, "", `#${value}`)
 
     // Resize all charts in the newly visible panel so they re-render at correct size
     requestAnimationFrame(() => {

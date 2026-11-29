@@ -49,7 +49,8 @@ export default class extends Controller {
 
     if (this.hasMaxBytesValue && file.size > this.maxBytesValue) {
       const mb = (file.size / 1024 / 1024).toFixed(1)
-      this.showError(`File is ${mb} MB — maximum allowed is 50 MB.`)
+      const limit = Math.round(this.maxBytesValue / 1024 / 1024)
+      this.showError(`File is ${mb} MB — maximum allowed is ${limit} MB.`)
       this.inputTarget.value = ""
       return
     }

@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["tab", "pane", "kindInput", "urlInput"]
+  static targets = ["tab", "pane", "kindInput", "urlInput", "fileInput"]
 
   connect() {
     this.activate("git")
@@ -30,6 +30,10 @@ export default class extends Controller {
 
     if (this.hasUrlInputTarget) {
       this.urlInputTarget.required = kind === "git"
+    }
+
+    if (this.hasFileInputTarget) {
+      this.fileInputTarget.required = kind === "zip"
     }
   }
 }

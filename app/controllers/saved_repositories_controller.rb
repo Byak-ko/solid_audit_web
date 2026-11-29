@@ -2,7 +2,7 @@ class SavedRepositoriesController < ApplicationController
   before_action :authenticate_user!
 
   def create
-    analysis = Analysis.find(params[:analysis_id])
+    analysis = current_user.analyses.find(params[:analysis_id])
     repo_name = analysis.project_name
 
     saved = current_user.saved_repositories.find_or_initialize_by(github_url: analysis.github_url)

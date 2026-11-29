@@ -1,11 +1,13 @@
-/* Data tables (history, dashboard) */
+/* ───────────────────────────────────────────────────────────────────────────
+   Data tables (analysis history) and the dashboard list panels.
+   ─────────────────────────────────────────────────────────────────────────── */
 
 .data-table-wrap {
-  @apply bg-white rounded-xl shadow-sm border overflow-hidden;
+  @apply bg-white border border-gray-200 rounded-panel overflow-hidden;
 }
 
 .data-table {
-  @apply min-w-full divide-y divide-gray-200;
+  @apply min-w-full text-sm;
 }
 
 .data-table thead {
@@ -13,23 +15,29 @@
 }
 
 .data-table th {
-  @apply px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider;
+  @apply px-5 py-2.5 text-left text-[0.6875rem] font-semibold uppercase
+         tracking-[0.1em] text-gray-500 border-b border-gray-200 whitespace-nowrap;
 }
 
 .data-table th.center {
   @apply text-center;
 }
 
-.data-table tbody {
-  @apply divide-y divide-gray-200;
+.data-table th.right {
+  @apply text-right;
 }
 
 .data-table tbody tr {
-  @apply hover:bg-gray-50;
+  @apply border-b border-gray-100 last:border-b-0;
+  transition: background-color 120ms ease;
+}
+
+.data-table tbody tr:hover {
+  @apply bg-gray-25;
 }
 
 .data-table td {
-  @apply px-6 py-4 text-sm;
+  @apply px-5 py-3.5 align-middle;
 }
 
 .data-table td.primary {
@@ -37,62 +45,116 @@
 }
 
 .data-table td.muted {
-  @apply text-gray-500;
+  @apply text-gray-500 num whitespace-nowrap;
 }
 
 .data-table td.center {
-  @apply text-center text-gray-600;
+  @apply text-center text-gray-700 num;
 }
 
 .data-table td.right {
   @apply text-right;
 }
 
-.page-title {
-  @apply text-3xl font-bold text-gray-900;
+.table-null {
+  @apply text-gray-300;
 }
 
-.page-subtitle {
-  @apply mt-1 text-gray-500;
-}
+/* Empty states ---------------------------------------------------------- */
 
 .empty-state {
-  @apply text-center py-16 bg-white rounded-xl shadow-sm border;
+  @apply flex flex-col items-center text-center px-6 py-14
+         bg-white border border-dashed border-gray-300 rounded-panel;
+}
+
+.empty-state-icon {
+  @apply flex items-center justify-center w-11 h-11 rounded-panel
+         bg-gray-50 text-gray-400 mb-4;
+}
+
+.empty-state-title {
+  @apply text-[0.9375rem] font-semibold text-gray-900;
 }
 
 .empty-state-text {
-  @apply text-gray-500;
+  @apply mt-1.5 max-w-[42ch] text-[0.8125rem] leading-relaxed text-gray-500;
 }
 
-/* List panels (dashboard saved repos, recent analyses) */
+/* List panels ----------------------------------------------------------- */
+
 .list-panel {
-  @apply bg-white rounded-xl shadow-sm border;
+  @apply bg-white border border-gray-200 rounded-panel overflow-hidden flex flex-col;
 }
 
 .list-panel-header {
-  @apply px-6 py-4 border-b;
+  @apply flex items-baseline justify-between gap-3 px-5 py-4 border-b border-gray-200;
 }
 
 .list-panel-title {
-  @apply text-lg font-semibold text-gray-900;
+  @apply text-[0.9375rem] font-semibold tracking-[-0.01em] text-gray-900;
+}
+
+.list-panel-count {
+  @apply text-xs text-gray-500 num;
 }
 
 .list-panel-empty {
-  @apply px-6 py-8 text-center text-gray-400;
+  @apply px-5 py-10 text-center text-[0.8125rem] text-gray-500;
 }
 
 .list-panel-row {
-  @apply px-6 py-4 flex items-center justify-between;
+  @apply flex items-center justify-between gap-4 px-5 py-3.5
+         border-b border-gray-100 last:border-b-0;
+  transition: background-color 120ms ease;
+}
+
+.list-panel-row:hover {
+  @apply bg-gray-25;
 }
 
 .list-panel-name {
-  @apply font-medium text-gray-900;
+  @apply text-sm font-medium text-gray-900 truncate;
 }
 
 .list-panel-meta {
-  @apply text-xs text-gray-400;
+  @apply mt-0.5 text-xs text-gray-500 num;
 }
 
 .list-panel-actions {
-  @apply flex items-center gap-2;
+  @apply flex items-center gap-1.5 shrink-0;
+}
+
+/* ── Sortable per-file metrics table ─────────────────────────────────────── */
+
+.file-metrics-table th {
+  @apply px-3;
+}
+
+.file-metrics-table td {
+  @apply px-3 py-2.5 text-[0.8125rem];
+}
+
+.file-metrics-path {
+  @apply font-mono text-xs text-gray-800 whitespace-nowrap;
+}
+
+.file-metrics-table td .method-chip {
+  @apply mr-1;
+}
+
+.file-metrics-bad {
+  @apply text-brick-600 font-medium;
+}
+
+.sort-btn {
+  @apply inline-flex items-center gap-1 uppercase tracking-[0.1em] text-inherit
+         hover:text-gray-900 cursor-pointer;
+}
+
+.sort-btn[aria-sort="descending"]::after {
+  content: "↓";
+}
+
+.sort-btn[aria-sort="ascending"]::after {
+  content: "↑";
 }

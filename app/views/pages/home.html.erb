@@ -1,112 +1,165 @@
-<div class="max-w-4xl mx-auto">
-  <div class="hero-section">
-    <h1 class="hero-title">Analyze your Ruby code quality</h1>
+<% content_for :title, "SolidAudit — SOLID and technical debt analysis for Ruby" %>
+<div class="home">
+  <section class="hero-section">
+    <p class="hero-eyebrow">Static analysis for Ruby</p>
+    <h1 class="hero-title">
+      Find out what your Ruby code<br class="hidden sm:block">
+      really <em>costs to maintain</em>.
+    </h1>
     <p class="hero-subtitle">
-      SolidAudit checks your code against SOLID principles, scans for security issues, and calculates technical debt using industry-standard metrics (Chidamber & Kemerer suite).
+      Point SolidAudit at a repository and it grades every class against the SOLID principles,
+      scans the AST for security issues, and prices the remaining technical debt in hours
+      using Chidamber &amp; Kemerer metrics and the SQALE model.
     </p>
-  </div>
+  </section>
 
-  <div class="analyze-form-card" data-controller="source-tabs">
-    <div class="source-tabs" role="tablist">
-      <button type="button"
-              class="source-tab source-tab--active"
-              role="tab"
-              data-source-tabs-target="tab"
-              data-action="click->source-tabs#select"
-              data-kind="git">
-        GitHub URL
-      </button>
-      <button type="button"
-              class="source-tab"
-              role="tab"
-              data-source-tabs-target="tab"
-              data-action="click->source-tabs#select"
-              data-kind="zip">
-        Upload ZIP
-      </button>
+  <div class="analyze-panel" data-controller="source-tabs">
+    <div class="analyze-panel-head">
+      <div class="source-tabs" role="tablist" aria-label="Source of the code to analyse">
+        <button type="button"
+                class="source-tab source-tab--active"
+                role="tab"
+                aria-selected="true"
+                data-source-tabs-target="tab"
+                data-action="click->source-tabs#select"
+                data-kind="git">
+          <svg class="source-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="6" r="2.4" /><circle cx="6.5" cy="18" r="2.4" /><circle cx="17.5" cy="18" r="2.4" />
+            <path d="M12 8.4v2.1a2.5 2.5 0 0 1-2.5 2.5h-.6a2.4 2.4 0 0 0-2.4 2.4v.2M17.5 15.6v-.2a2.4 2.4 0 0 0-2.4-2.4h-.6A2.5 2.5 0 0 1 12 10.5" />
+          </svg>
+          Git repository
+        </button>
+        <button type="button"
+                class="source-tab"
+                role="tab"
+                aria-selected="false"
+                data-source-tabs-target="tab"
+                data-action="click->source-tabs#select"
+                data-kind="zip">
+          <svg class="source-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h3l2 2.3h6A2.5 2.5 0 0 1 20 9.8v7.2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5Z" />
+          </svg>
+          ZIP archive
+        </button>
+      </div>
+
+      <p class="text-xs text-gray-500">Public repositories · no credentials required</p>
     </div>
 
-    <%= form_with url: analyses_path, method: :post, multipart: true, class: "analyze-form-stack" do |f| %>
-      <%= f.hidden_field :source_kind, value: "git", data: { source_tabs_target: "kindInput" } %>
+    <div class="analyze-panel-body">
+      <%= form_with url: analyses_path, method: :post, multipart: true, class: "analyze-form-stack" do |f| %>
+        <%= f.hidden_field :source_kind, value: "git", data: { source_tabs_target: "kindInput" } %>
 
-      <div class="source-pane" data-source-tabs-target="pane" data-kind="git">
-        <div class="flex-1">
+        <div class="source-pane" data-source-tabs-target="pane" data-kind="git">
+          <%= f.label :github_url, "Repository URL", class: "form-label" %>
           <%= f.text_field :github_url,
             placeholder: "https://github.com/owner/repository",
-            pattern: "https://github\\.com/.+/.+",
+            pattern: "\\s*(https?://)?(www\\.)?github\\.com/[\\w.\\-]+/[\\w.\\-]+.*",
+            title: "A GitHub repository address, for example https://github.com/owner/repository",
+            "aria-describedby": "github-url-hint",
             data: { source_tabs_target: "urlInput" },
             class: "form-input-lg" %>
-        </div>
-      </div>
-
-      <div class="source-pane source-pane--hidden"
-           data-source-tabs-target="pane"
-           data-kind="zip"
-           data-controller="upload"
-           data-upload-max-bytes-value="<%= AnalysesController::MAX_UPLOAD_BYTES %>">
-        <label class="upload-dropzone"
-               data-upload-target="zone"
-               data-action="dragover->upload#dragover dragleave->upload#dragleave drop->upload#drop click->upload#openPicker">
-          <input type="file"
-                 name="zip_file"
-                 accept=".zip,application/zip,application/x-zip-compressed"
-                 class="upload-input"
-                 data-upload-target="input"
-                 data-action="change->upload#fileSelected">
-          <div class="upload-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" class="upload-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-          </div>
-          <p class="upload-text" data-upload-target="text">
-            Drag & drop your ZIP archive here or <span class="upload-text-link">browse</span>
+          <p class="form-hint" id="github-url-hint">
+            Any public GitHub repository. Only <code class="font-mono">.rb</code> files are parsed;
+            vendored and generated directories are skipped.
           </p>
-          <p class="upload-hint">Maximum size: 50 MB. The archive should contain your Ruby project files.</p>
-          <p class="upload-error upload-error--hidden" data-upload-target="error"></p>
-        </label>
-      </div>
+        </div>
 
-      <%= f.submit "Analyze", class: "btn-primary-lg btn-block" %>
-    <% end %>
+        <div class="source-pane source-pane--hidden"
+             data-source-tabs-target="pane"
+             data-kind="zip"
+             data-controller="upload"
+             data-upload-max-bytes-value="<%= AnalysesController::MAX_UPLOAD_BYTES %>">
+          <span class="form-label">Project archive</span>
+          <label class="upload-dropzone"
+                 data-upload-target="zone"
+                 data-action="dragover->upload#dragover dragleave->upload#dragleave drop->upload#drop click->upload#openPicker">
+            <input type="file"
+                   name="zip_file"
+                   accept=".zip,application/zip,application/x-zip-compressed"
+                   class="upload-input"
+                   data-upload-target="input"
+                   data-source-tabs-target="fileInput"
+                   data-action="change->upload#fileSelected">
+            <span class="upload-icon-wrap">
+              <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16V4.5M12 4.5 8.2 8.3M12 4.5l3.8 3.8" /><path d="M4.5 15v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" />
+              </svg>
+            </span>
+            <p class="upload-text" data-upload-target="text">
+              Drop a <span class="upload-text-link">.zip</span> here, or click to choose one
+            </p>
+            <p class="upload-hint">Up to <%= number_to_human_size(AnalysesController::MAX_UPLOAD_BYTES) %>, containing the Ruby project as-is</p>
+            <p class="upload-error upload-error--hidden" data-upload-target="error" role="alert"></p>
+          </label>
+        </div>
+
+        <div class="analyze-actions">
+          <p class="analyze-actions-note">
+            A medium-sized project takes about 30&ndash;60 seconds. You can watch it run step by step.
+          </p>
+          <%= f.submit "Run analysis", class: "btn-primary-lg" %>
+        </div>
+      <% end %>
+    </div>
   </div>
 
-  <% unless user_signed_in? %>
+  <% if user_signed_in? %>
+    <div class="mb-14"></div>
+  <% else %>
     <div class="guest-banner">
+      <svg class="guest-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" /><path d="M12 11v5.5" /><path d="M12 7.8h.01" />
+      </svg>
       <p class="guest-banner-text">
-        <%= link_to "Sign up", new_user_registration_path, class: "guest-banner-link" %> to save your analysis history, track progress, and bookmark repositories.
+        You can run an analysis without an account.
+        <%= link_to "Create one", new_user_registration_path, class: "guest-banner-link" %>
+        to keep your history, compare a repository against its previous run, and bookmark projects.
       </p>
     </div>
   <% end %>
 
-  <div class="features-grid">
+  <section class="features-grid">
     <div class="feature-card">
-      <div class="feature-icon-circle feature-icon-circle--indigo">
-        <svg xmlns="http://www.w3.org/2000/svg" class="feature-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+      <span class="feature-icon-circle feature-icon-circle--indigo">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5V13m5 6.5V8.5m5 11V5m5 14.5v-7.5" />
         </svg>
-      </div>
-      <h3 class="feature-title">C&K Metrics</h3>
-      <p class="feature-text">LOC, WMC, CBO, LCOM4, DIT, RFC calculated for every class</p>
+      </span>
+      <h3 class="feature-title">Object-oriented metrics</h3>
+      <p class="feature-text">
+        Every class is measured for size, complexity, coupling, cohesion and inheritance depth,
+        then scored against published thresholds.
+      </p>
+      <p class="feature-meta">LOC · WMC · CBO · LCOM4 · DIT · RFC</p>
     </div>
 
     <div class="feature-card">
-      <div class="feature-icon-circle feature-icon-circle--green">
-        <svg xmlns="http://www.w3.org/2000/svg" class="feature-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      <span class="feature-icon-circle feature-icon-circle--green">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 4 6.5v5c0 4.6 3.2 8.6 8 9.5 4.8-.9 8-4.9 8-9.5v-5L12 3Z" /><path d="m9 11.5 2.2 2.2L15.5 9.5" />
         </svg>
-      </div>
-      <h3 class="feature-title">SOLID + Security</h3>
-      <p class="feature-text">Detects SRP/OCP/LSP/ISP/DIP violations and AST-based security issues</p>
+      </span>
+      <h3 class="feature-title">SOLID &amp; security findings</h3>
+      <p class="feature-text">
+        Each violation names the class, the file and the reason, with an estimated fix cost —
+        so the report is a work queue, not a wall of warnings.
+      </p>
+      <p class="feature-meta">SRP · OCP · LSP · ISP · DIP</p>
     </div>
 
     <div class="feature-card">
-      <div class="feature-icon-circle feature-icon-circle--amber">
-        <svg xmlns="http://www.w3.org/2000/svg" class="feature-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+      <span class="feature-icon-circle feature-icon-circle--amber">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8.5" /><path d="M12 7v5.2l3.2 1.9" />
         </svg>
-      </div>
-      <h3 class="feature-title">ISO/IEC 25010</h3>
-      <p class="feature-text">Quality profile across 5 characteristics with technical-debt cost in dollars</p>
+      </span>
+      <h3 class="feature-title">Debt priced in hours</h3>
+      <p class="feature-text">
+        An ISO/IEC 25010 quality profile plus a ranked action plan showing which refactor
+        removes the most debt for the least effort.
+      </p>
+      <p class="feature-meta">ISO/IEC 25010 · SQALE · Halstead · MI</p>
     </div>
-  </div>
+  </section>
 </div>

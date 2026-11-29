@@ -1,7 +1,11 @@
 class AnalysesController < ApplicationController
-  MAX_UPLOAD_BYTES = 50 * 1024 * 1024
+  MAX_UPLOAD_BYTES = SourceFetcher::ZipStrategy::MAX_BYTES
+  MAX_GUEST_ANALYSES = 20
 
   before_action :authenticate_user!, only: :index
+
+  rate_limit to: 10, within: 1.minute, only: :create,
+             with: -> { redirect_to root_path, alert: "Too many analyses started in a short time. Please wait a minute and try again." }
 
   def index
     @analyses = current_user.analyses.order(created_at: :desc)
@@ -11,25 +15,28 @@ class AnalysesController < ApplicationController
     @analysis = find_analysis
     return redirect_to root_path, alert: "Analysis not found" unless @analysis
 
-    if @analysis.completed?
-      @file_reports = @analysis.file_reports.order(debt_score: :desc)
-      @violations = @analysis.violations.includes(:file_report).order(severity: :desc)
-      @security_findings = @analysis.security_findings.includes(:file_report).order(severity: :desc, line: :asc)
-      @consensus_files = @analysis.file_reports
-                                  .where("consensus_count >= 2")
-                                  .order(consensus_count: :desc, debt_minutes: :desc)
-                                  .limit(10)
-      @methodology_scores = {
-        sqale: [ 100 - @analysis.tdr_percent.to_f, 0 ].max.round,
-        ck: @analysis.ck_score.to_i,
-        mi: @analysis.maintainability_index.to_i,
-        halstead: @analysis.halstead_health.to_i
-      }
-      @uqi_breakdown = Quality::UnifiedQualityScore.breakdown(@analysis)
-
-      @previous_analysis = @analysis.previous_analysis
-      @comparison = build_comparison(@analysis, @previous_analysis) if @previous_analysis
+    respond_to do |format|
+      format.html { load_report }
+      format.json { render json: { status: @analysis.status, progress: @analysis.progress_percent } }
+      format.csv do
+        send_data FileMetricsCsv.generate(@analysis),
+                  type: "text/csv",
+                  filename: "#{@analysis.project_name.parameterize}-#{@analysis.id}-files.csv"
+      end
     end
+  end
+
+  # Linear, print-ready version of the report: every section in order, no tabs,
+  # charts at a fixed size. The browser's "Save as PDF" turns it into the export.
+  def report
+    @analysis = find_analysis
+    return redirect_to root_path, alert: "Analysis not found" unless @analysis
+    return redirect_to analysis_path(@analysis) unless @analysis.completed?
+
+    load_report
+    @all_violations = params[:violations] == "all"
+    @auto_print = params[:print].present?
+    render layout: "report"
   end
 
   def create
@@ -55,14 +62,41 @@ class AnalysesController < ApplicationController
 
   private
 
+  def load_report
+    if @analysis.completed?
+      @file_reports = @analysis.file_reports.order(debt_score: :desc)
+      @violations = @analysis.violations.includes(:file_report).order(severity: :desc)
+      @security_findings = @analysis.security_findings.includes(:file_report).order(severity: :desc, line: :asc)
+      @consensus_files = @analysis.file_reports
+                                  .where("consensus_count >= 2")
+                                  .order(consensus_count: :desc, debt_minutes: :desc)
+                                  .limit(10)
+      @methodology_scores = {
+        sqale: Quality::ComponentScores.sqale(@analysis.tdr_percent),
+        ck: @analysis.ck_score.to_i,
+        mi: @analysis.maintainability_index.to_i,
+        halstead: @analysis.halstead_health.to_i
+      }
+      @uqi_breakdown = Quality::UnifiedQualityScore.breakdown(@analysis)
+
+      @previous_analysis = @analysis.previous_analysis
+      @comparison = build_comparison(@analysis, @previous_analysis) if @previous_analysis
+    end
+  end
+
   def build_git_analysis
-    github_url = params[:github_url].to_s.strip
-    if github_url.blank?
+    if params[:github_url].blank?
       redirect_to root_path, alert: "Please provide a GitHub URL"
       return nil
     end
 
-    project_name = github_url.split("/").last(2).join("/")
+    github_url = SourceFetcher::GitStrategy.normalize_url(params[:github_url])
+    unless SourceFetcher::GitStrategy.valid_url?(github_url)
+      redirect_to root_path, alert: "Enter a public GitHub repository URL like https://github.com/owner/repository"
+      return nil
+    end
+
+    project_name = github_url.delete_prefix("https://github.com/")
     Analysis.new(
       source_kind: "git",
       github_url: github_url,
@@ -85,14 +119,13 @@ class AnalysesController < ApplicationController
     end
 
     if upload.size > MAX_UPLOAD_BYTES
-      redirect_to root_path, alert: "Archive exceeds 50 MB limit"
+      redirect_to root_path, alert: "Archive exceeds the #{ActiveSupport::NumberHelper.number_to_human_size(MAX_UPLOAD_BYTES)} limit"
       return nil
     end
 
     stored_name = "#{SecureRandom.uuid}.zip"
-    uploads_dir = Rails.root.join("tmp", "analyses", "uploads")
-    FileUtils.mkdir_p(uploads_dir)
-    target = uploads_dir.join(stored_name)
+    FileUtils.mkdir_p(SourceFetcher::ZipStrategy.upload_dir)
+    target = SourceFetcher::ZipStrategy.upload_path(stored_name)
 
     File.open(target, "wb") do |f|
       upload.rewind
@@ -111,8 +144,14 @@ class AnalysesController < ApplicationController
     )
   end
 
+  # Owned analyses are visible to their owner only; guest runs only to the
+  # browser session that started them. Anything else is reported as not found.
   def find_analysis
-    Analysis.find_by(id: params[:id])
+    analysis = Analysis.find_by(id: params[:id])
+    return nil unless analysis
+
+    visible = analysis.user_id ? analysis.user_id == current_user&.id : guest_analysis?(analysis)
+    visible ? analysis : nil
   end
 
   # Per-metric deltas between this analysis and the previous run of the same
@@ -128,13 +167,13 @@ class AnalysesController < ApplicationController
       delta = row[:current].to_f - row[:previous].to_f
       improved = row[:lower_is_better] ? delta < 0 : delta > 0
       direction = delta.zero? ? :flat : (improved ? :up : :down)
-      row.merge(delta: delta.round(1), direction: direction)
+      row.merge(delta: delta.round(1), direction: direction, arrow: delta.positive? ? "↑" : "↓")
     end
   end
 
   def track_guest_analysis(analysis)
-    session[:guest_analysis_ids] ||= []
-    session[:guest_analysis_ids] << analysis.id
+    ids = Array(session[:guest_analysis_ids]) + [ analysis.id ]
+    session[:guest_analysis_ids] = ids.last(MAX_GUEST_ANALYSES)
   end
 
   def guest_analysis?(analysis)

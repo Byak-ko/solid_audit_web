@@ -1,0 +1,203 @@
+/* ── Printable report (/analyses/:id/report) ─────────────────────────────
+   One linear document sized to an A4 page, so what is on screen is what the
+   browser's "Save as PDF" produces. */
+
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+
+.report-page {
+  @apply bg-gray-100 text-gray-900 font-sans antialiased;
+}
+
+.report-toolbar {
+  @apply sticky top-0 z-10 flex items-center justify-between gap-3 px-4 py-2.5
+         bg-white border-b border-gray-200;
+}
+
+.report-toolbar-actions {
+  @apply flex items-center gap-2;
+}
+
+.report-doc {
+  @apply mx-auto my-6 bg-white border border-gray-200;
+  width: 210mm;
+  max-width: 100%;
+  padding: 14mm 12mm;
+  font-size: 10pt;
+  line-height: 1.45;
+}
+
+.report-head {
+  @apply pb-3 mb-4 border-b border-gray-300;
+}
+
+.report-eyebrow {
+  @apply text-[8pt] font-semibold uppercase tracking-[0.12em] text-petrol-700;
+}
+
+.report-title {
+  @apply mt-1 text-[20pt] font-semibold leading-tight tracking-[-0.02em];
+}
+
+.report-meta {
+  @apply mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[9pt] text-gray-600;
+}
+
+.report-meta div {
+  @apply flex gap-1.5;
+}
+
+.report-meta dt {
+  @apply text-gray-500;
+}
+
+.report-meta dd {
+  @apply font-mono text-gray-800 break-all;
+}
+
+.report-kpis {
+  @apply w-full mb-2 border-collapse;
+}
+
+.report-kpis td {
+  @apply w-1/4 px-3 py-2 align-top border border-gray-300;
+}
+
+.report-kpis span {
+  @apply block text-[7.5pt] font-semibold uppercase tracking-[0.1em] text-gray-500;
+}
+
+.report-kpis strong {
+  @apply block text-[16pt] font-semibold leading-tight num;
+}
+
+.report-kpis em {
+  @apply block not-italic text-[8.5pt] text-gray-600;
+}
+
+.report-section h2 {
+  @apply mt-6 mb-2 pb-1 text-[13pt] font-semibold border-b border-gray-300;
+  break-after: avoid;
+}
+
+.report-section h3 {
+  @apply mt-4 mb-1.5 text-[10.5pt] font-semibold;
+  break-after: avoid;
+}
+
+.report-note {
+  @apply my-1.5 text-[9pt] text-gray-600;
+}
+
+.report-prose p {
+  @apply mb-2;
+}
+
+.report-muted {
+  @apply text-[8.5pt] text-gray-600;
+}
+
+.report-table {
+  @apply w-full border-collapse text-[9pt];
+}
+
+.report-table th,
+.report-table td {
+  @apply px-2 py-1 text-left align-top border border-gray-300;
+}
+
+.report-table th {
+  @apply bg-gray-50 text-[8pt] font-semibold uppercase tracking-[0.06em] text-gray-600;
+}
+
+.report-table .num {
+  @apply text-right whitespace-nowrap num;
+}
+
+.report-table .path {
+  @apply font-mono text-[8pt];
+  word-break: break-all;
+}
+
+.report-table--dense {
+  @apply text-[8.5pt];
+}
+
+.report-table--dense th,
+.report-table--dense td {
+  @apply py-0.5 px-1.5;
+}
+
+.report-total td {
+  @apply font-semibold bg-gray-50;
+}
+
+.report-bad {
+  @apply text-brick-600 font-semibold;
+}
+
+.report-sev {
+  @apply text-[7.5pt] font-semibold uppercase tracking-[0.06em];
+}
+
+.report-sev--critical { @apply text-brick-700; }
+.report-sev--high     { @apply text-clay-700; }
+.report-sev--medium   { @apply text-ochre-700; }
+.report-sev--low      { @apply text-gray-600; }
+
+.report-split {
+  @apply grid gap-4 items-start;
+  grid-template-columns: 1fr 1fr;
+}
+
+.report-chart {
+  @apply relative;
+}
+
+.report-chart--square {
+  max-width: 80mm;
+}
+
+.report-foot {
+  @apply mt-8 pt-2 text-[8pt] text-gray-500 border-t border-gray-200;
+}
+
+@media print {
+  .report-page {
+    background: #fff !important;
+  }
+
+  .report-toolbar {
+    display: none !important;
+  }
+
+  .report-doc {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .report-section--break {
+    break-before: page;
+  }
+
+  .report-table thead {
+    display: table-header-group;
+  }
+
+  .report-table tr,
+  .report-kpis,
+  .report-split,
+  .report-chart {
+    break-inside: avoid;
+  }
+
+  .report-table th,
+  .report-total td {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

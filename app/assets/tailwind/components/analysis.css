@@ -1,358 +1,395 @@
-/* Analysis results page */
+/* ───────────────────────────────────────────────────────────────────────────
+   Analysis results.
+
+   Colour contract (values come from the Analysis model, don't rename):
+     green → moss · lime → olive · yellow → ochre · orange → clay · red → brick
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
 
 .results-header {
-  @apply flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4;
+  @apply flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-6;
 }
 
-/* ─── KPI strip ─────────────────────────────────────────────────────────── */
+.results-title {
+  @apply text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.025em] text-gray-900 break-all;
+}
+
+.results-subtitle {
+  @apply mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem] text-gray-500;
+}
+
+.results-source {
+  @apply inline-flex items-center gap-1.5 font-mono text-gray-600;
+}
+
+.results-dot::before {
+  content: "·";
+  @apply text-gray-300;
+}
+
+.results-actions {
+  @apply flex flex-wrap items-center gap-2 shrink-0;
+}
+
+/* ── KPI strip — the instrument panel ────────────────────────────────────── */
 
 .kpi-bar {
-  @apply flex flex-wrap items-center gap-x-0 gap-y-2 bg-white rounded-xl
-         border shadow-sm px-5 py-3 mb-6 overflow-x-auto;
+  @apply grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 mb-8
+         bg-white border border-gray-200 rounded-panel overflow-hidden;
 }
 
 .kpi-item {
-  @apply flex items-center gap-2 px-3;
+  @apply flex flex-col gap-1.5 px-4 py-3 -ml-px -mt-px
+         border-l border-t border-gray-200;
 }
 
 .kpi-label {
-  @apply text-xs font-medium text-gray-400 uppercase tracking-wide;
+  @apply text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-gray-500;
 }
 
 .kpi-value {
-  @apply text-sm font-bold text-gray-900;
+  @apply flex items-baseline gap-1.5 text-[1.0625rem] font-semibold
+         tracking-[-0.02em] text-gray-900 num;
+}
+
+.kpi-unit {
+  @apply text-xs font-medium text-gray-400;
 }
 
 .kpi-grade {
-  @apply ml-1.5 text-xs font-semibold text-gray-500;
+  @apply text-[0.6875rem] font-medium text-gray-500;
 }
 
-.kpi-value--green  { @apply text-green-600; }
-.kpi-value--lime   { @apply text-lime-600; }
-.kpi-value--yellow { @apply text-yellow-600; }
-.kpi-value--orange { @apply text-orange-600; }
-.kpi-value--red    { @apply text-red-600; }
+.kpi-value--green  { @apply text-moss-600; }
+.kpi-value--lime   { @apply text-olive-600; }
+.kpi-value--yellow { @apply text-ochre-600; }
+.kpi-value--orange { @apply text-clay-600; }
+.kpi-value--red    { @apply text-brick-600; }
 .kpi-value--gray   { @apply text-gray-600; }
 
-.kpi-divider {
-  @apply h-6 w-px bg-gray-200;
-}
-
-/* ─── Tab navigation ─────────────────────────────────────────────────────── */
+/* ── Tabs — sticky so the section switcher survives long scrolls ─────────── */
 
 .tabs-wrapper {
   @apply mb-8;
 }
 
 .tabs-nav {
-  @apply flex items-end gap-0 border-b-2 border-gray-200 mb-6 overflow-x-auto;
+  @apply sticky top-16 z-20 flex items-stretch gap-1 mb-7
+         -mx-5 px-5 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8
+         bg-gray-25/95 border-b border-gray-200 backdrop-blur-sm overflow-x-auto;
+  isolation: isolate;
 }
 
 .tabs-tab {
-  @apply flex items-center gap-2 px-5 py-3 text-sm font-medium text-gray-500
-         cursor-pointer whitespace-nowrap border-b-2 border-transparent -mb-0.5
-         hover:text-gray-800 hover:border-gray-300
-         transition-colors duration-150 focus:outline-none;
+  @apply relative inline-flex items-center gap-2 px-3 py-3.5
+         text-[0.8125rem] font-medium text-gray-500 whitespace-nowrap
+         bg-transparent border-0 cursor-pointer hover:text-gray-900;
+  transition: color 140ms ease;
+}
+
+.tabs-tab::after {
+  content: "";
+  @apply absolute left-3 right-3 bottom-0 h-0.5 bg-petrol-600 opacity-0;
+  transition: opacity 140ms ease;
 }
 
 .tabs-tab--active {
-  @apply text-indigo-600 border-indigo-600 hover:text-indigo-700 hover:border-indigo-600;
+  @apply text-gray-900;
+}
+
+.tabs-tab--active::after {
+  @apply opacity-100;
 }
 
 .tabs-badge {
-  @apply inline-flex items-center justify-center min-w-[1.375rem] h-[1.375rem]
-         text-xs font-bold rounded-full bg-gray-100 text-gray-600 px-1.5;
+  @apply inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5
+         rounded-full text-[0.6875rem] font-semibold
+         bg-gray-100 text-gray-600 num;
 }
 
-.tabs-badge--red    { @apply bg-red-100 text-red-700; }
-.tabs-badge--orange { @apply bg-orange-100 text-orange-700; }
+.tabs-badge--red    { @apply bg-brick-100 text-brick-700; }
+.tabs-badge--orange { @apply bg-clay-100 text-clay-700; }
 
-/* ─── Collapsible <details> groups ──────────────────────────────────────── */
+/* ── Collapsible groups ──────────────────────────────────────────────────── */
 
 .collapsible {
-  @apply border-b last:border-b-0;
+  @apply border-b border-gray-200 last:border-b-0;
 }
 
 .collapsible-summary {
-  @apply px-6 py-3 bg-gray-50 cursor-pointer
-         list-none flex items-center justify-between gap-4
-         hover:bg-gray-100 transition-colors duration-100 select-none;
+  @apply flex items-center justify-between gap-4 px-5 py-3
+         bg-gray-25 cursor-pointer select-none list-none hover:bg-gray-50;
+  transition: background-color 120ms ease;
 }
 
-/* Remove default browser triangle */
 .collapsible-summary::-webkit-details-marker { display: none; }
-.collapsible-summary::marker                 { display: none; }
+.collapsible-summary::marker                 { content: ""; }
 
 .collapsible-summary-left {
   @apply flex items-center gap-3 min-w-0 flex-1;
 }
 
 .collapsible-summary-count {
-  @apply text-sm text-gray-500;
+  @apply text-[0.8125rem] text-gray-500 num;
 }
 
 .collapsible-chevron {
-  @apply w-4 h-4 text-gray-400 flex-shrink-0 transition-transform duration-200;
+  @apply w-4 h-4 shrink-0 text-gray-400;
+  transition: transform 180ms ease;
 }
 
 details[open] > .collapsible-summary .collapsible-chevron {
-  @apply rotate-180;
+  transform: rotate(180deg);
 }
 
-/* ─── Principle badge (coloured pill beside collapse header) ─────────────── */
+/* ── Principle pills ─────────────────────────────────────────────────────── */
 
 .principle-badge {
-  @apply inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold
-         border flex-shrink-0;
+  @apply inline-flex items-center shrink-0 px-2 py-0.5 rounded-[4px]
+         text-[0.6875rem] font-semibold tracking-[0.04em] border;
 }
 
-.principle-badge--srp { @apply bg-indigo-50 text-indigo-700 border-indigo-200; }
-.principle-badge--ocp { @apply bg-blue-50   text-blue-700   border-blue-200; }
-.principle-badge--lsp { @apply bg-violet-50 text-violet-700 border-violet-200; }
-.principle-badge--isp { @apply bg-cyan-50   text-cyan-700   border-cyan-200; }
-.principle-badge--dip { @apply bg-rose-50   text-rose-700   border-rose-200; }
+.principle-badge--srp { @apply bg-petrol-50 text-petrol-700 border-petrol-100; }
+.principle-badge--ocp { @apply bg-moss-50   text-moss-700   border-moss-100; }
+.principle-badge--lsp { @apply bg-olive-50  text-olive-700  border-olive-100; }
+.principle-badge--isp { @apply bg-ochre-50  text-ochre-700  border-ochre-100; }
+.principle-badge--dip { @apply bg-clay-50   text-clay-700   border-clay-100; }
 
-/* ─── Violations table header hint text ─────────────────────────────────── */
+/* ── Grade badges ────────────────────────────────────────────────────────── */
 
-.violations-table-hint {
-  @apply text-sm text-gray-400 mt-0.5;
-}
-
-.results-title {
-  @apply text-3xl font-bold text-gray-900;
-}
-
-.results-subtitle {
-  @apply text-sm text-gray-500 mt-1;
-}
-
-.results-actions {
-  @apply flex items-center gap-3 mt-4 sm:mt-0;
-}
-
-/* Rating badges */
 .rating-badge {
-  @apply mt-2 inline-flex items-center px-6 py-3 rounded-full text-4xl font-extrabold border-2;
+  @apply mt-2.5 inline-flex items-center justify-center w-14 h-14 rounded-panel
+         text-[2rem] font-semibold tracking-[-0.03em] border;
 }
 
-.rating-badge--green {
-  @apply bg-green-100 text-green-800 border-green-300;
-}
+.rating-badge--green  { @apply bg-moss-50  text-moss-700  border-moss-200; }
+.rating-badge--lime   { @apply bg-olive-50 text-olive-700 border-olive-200; }
+.rating-badge--yellow { @apply bg-ochre-50 text-ochre-700 border-ochre-200; }
+.rating-badge--orange { @apply bg-clay-50  text-clay-700  border-clay-200; }
+.rating-badge--red    { @apply bg-brick-50 text-brick-700 border-brick-200; }
+.rating-badge--gray   { @apply bg-gray-50  text-gray-600  border-gray-200; }
 
-.rating-badge--lime {
-  @apply bg-lime-100 text-lime-800 border-lime-300;
-}
-
-.rating-badge--yellow {
-  @apply bg-yellow-100 text-yellow-800 border-yellow-300;
-}
-
-.rating-badge--orange {
-  @apply bg-orange-100 text-orange-800 border-orange-300;
-}
-
-.rating-badge--red {
-  @apply bg-red-100 text-red-800 border-red-300;
-}
-
-.rating-badge--gray {
-  @apply bg-gray-100 text-gray-800 border-gray-300;
-}
-
-/* Small rating badges for tables */
 .rating-badge-sm {
-  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold;
+  @apply inline-flex items-center justify-center min-w-[1.375rem] h-[1.375rem]
+         px-1.5 rounded-[4px] text-[0.75rem] font-semibold border;
 }
 
-.rating-badge-sm--A { @apply bg-green-100 text-green-800; }
-.rating-badge-sm--B { @apply bg-lime-100 text-lime-800; }
-.rating-badge-sm--C { @apply bg-yellow-100 text-yellow-800; }
-.rating-badge-sm--D { @apply bg-orange-100 text-orange-800; }
-.rating-badge-sm--E { @apply bg-red-100 text-red-800; }
+.rating-badge-sm--A { @apply bg-moss-50  text-moss-700  border-moss-200; }
+.rating-badge-sm--B { @apply bg-olive-50 text-olive-700 border-olive-200; }
+.rating-badge-sm--C { @apply bg-ochre-50 text-ochre-700 border-ochre-200; }
+.rating-badge-sm--D { @apply bg-clay-50  text-clay-700  border-clay-200; }
+.rating-badge-sm--E { @apply bg-brick-50 text-brick-700 border-brick-200; }
 
-/* SOLID principle cards */
+/* ── SOLID breakdown ─────────────────────────────────────────────────────── */
+
 .principle-grid {
-  @apply grid grid-cols-2 sm:grid-cols-5 gap-4 mb-8;
+  @apply grid grid-cols-2 sm:grid-cols-5 mb-8
+         bg-white border border-gray-200 rounded-panel overflow-hidden;
 }
 
 .principle-card {
-  @apply bg-white rounded-xl shadow-sm border p-4 text-center;
+  @apply relative px-4 py-4 -ml-px -mt-px border-l border-t border-gray-200;
 }
+
+/* A 2px hue rail identifies the principle without another coloured pill. */
+.principle-card::before {
+  content: "";
+  @apply absolute left-0 top-0 bottom-0 w-0.5;
+}
+
+.principle-card--srp::before { @apply bg-petrol-400; }
+.principle-card--ocp::before { @apply bg-moss-500; }
+.principle-card--lsp::before { @apply bg-olive-500; }
+.principle-card--isp::before { @apply bg-ochre-500; }
+.principle-card--dip::before { @apply bg-clay-500; }
 
 .principle-name {
-  @apply text-xs font-bold uppercase;
+  @apply text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-gray-500;
 }
 
-.principle-card--srp .principle-name { @apply text-indigo-600; }
-.principle-card--ocp .principle-name { @apply text-blue-600; }
-.principle-card--lsp .principle-name { @apply text-violet-600; }
-.principle-card--isp .principle-name { @apply text-cyan-600; }
-.principle-card--dip .principle-name { @apply text-rose-600; }
-
 .principle-count {
-  @apply text-2xl font-bold text-gray-900 mt-1;
+  @apply mt-2 text-[1.5rem] leading-none font-semibold tracking-[-0.03em] text-gray-900 num;
 }
 
 .principle-debt {
-  @apply text-xs text-gray-400;
+  @apply mt-1.5 text-xs text-gray-500 num;
 }
 
-/* AI summary */
-.ai-summary-box {
-  @apply bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl border border-purple-200 p-6 mb-8;
-}
+/* ── Findings list (SOLID violations + security) ─────────────────────────── */
 
-.ai-summary-header {
-  @apply flex items-center gap-2 mb-3;
-}
-
-.ai-sparkle {
-  @apply text-lg;
-}
-
-.ai-summary-title {
-  @apply text-lg font-semibold text-purple-900;
-}
-
-.ai-summary-body {
-  @apply text-sm text-purple-800 leading-relaxed;
-}
-
-/* Violations table */
 .violations-table-container {
-  @apply bg-white rounded-xl shadow-sm border overflow-hidden;
+  @apply bg-white border border-gray-200 rounded-panel overflow-hidden;
 }
 
 .violations-table-header {
-  @apply px-6 py-4 border-b;
+  @apply flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1
+         px-5 py-4 border-b border-gray-200;
 }
 
 .violations-table-title {
-  @apply text-lg font-semibold text-gray-900;
+  @apply text-[0.9375rem] font-semibold tracking-[-0.01em] text-gray-900;
+}
+
+.violations-table-hint {
+  @apply text-[0.8125rem] text-gray-500;
 }
 
 .violation-group {
-  @apply border-b last:border-b-0;
-}
-
-.violation-group-header {
-  @apply px-6 py-3 bg-gray-50;
+  @apply border-b border-gray-200 last:border-b-0;
 }
 
 .violation-group-title {
-  @apply font-semibold text-gray-700 uppercase text-sm;
+  @apply text-[0.8125rem] font-semibold text-gray-800;
 }
 
+/* Left rail carries severity, so the row itself stays quiet. */
 .violation-row {
-  @apply px-6 py-4 flex items-start justify-between;
+  @apply relative flex items-start justify-between gap-4 pl-6 pr-5 py-3.5
+         border-b border-gray-100 last:border-b-0;
+  transition: background-color 120ms ease;
 }
+
+.violation-row:hover {
+  @apply bg-gray-25;
+}
+
+.violation-row::before {
+  content: "";
+  @apply absolute left-0 top-0 bottom-0 w-[3px] bg-gray-200;
+}
+
+.violation-row--critical::before { @apply bg-brick-500; }
+.violation-row--high::before     { @apply bg-clay-500; }
+.violation-row--medium::before   { @apply bg-ochre-500; }
+.violation-row--low::before      { @apply bg-petrol-300; }
 
 .violation-content {
-  @apply flex-1;
+  @apply flex-1 min-w-0;
 }
 
 .violation-meta {
-  @apply flex items-center gap-2 mb-1;
+  @apply flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-1.5;
 }
 
 .violation-class {
-  @apply text-sm font-medium text-gray-900;
+  @apply text-sm font-semibold text-gray-900;
 }
 
 .violation-file {
-  @apply text-xs text-gray-400;
+  @apply text-xs font-mono text-gray-500 break-all;
 }
 
 .violation-description {
-  @apply text-sm text-gray-600;
+  @apply max-w-[80ch] text-[0.8125rem] leading-relaxed text-gray-600;
 }
 
 .violation-cost {
-  @apply text-xs text-gray-400 mt-1;
+  @apply mt-1.5 text-xs text-gray-500;
 }
 
-/* Severity badges */
+.violation-cost strong {
+  @apply font-semibold text-gray-700 num;
+}
+
+/* ── Severity chips ──────────────────────────────────────────────────────── */
+
 .severity-badge {
-  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  @apply inline-flex items-center h-5 px-1.5 rounded-[4px] border
+         text-[0.6875rem] font-semibold uppercase tracking-[0.04em];
 }
 
-.severity-badge--critical { @apply bg-red-100 text-red-800; }
-.severity-badge--high     { @apply bg-orange-100 text-orange-800; }
-.severity-badge--medium   { @apply bg-yellow-100 text-yellow-800; }
-.severity-badge--low      { @apply bg-blue-100 text-blue-800; }
+.severity-badge--critical { @apply bg-brick-50 text-brick-700 border-brick-200; }
+.severity-badge--high     { @apply bg-clay-50  text-clay-700  border-clay-200; }
+.severity-badge--medium   { @apply bg-ochre-50 text-ochre-700 border-ochre-200; }
+.severity-badge--low      { @apply bg-petrol-50 text-petrol-700 border-petrol-100; }
 
-/* Security rating badge (S:A through S:E) */
+/* ── Security ────────────────────────────────────────────────────────────── */
+
 .security-badge {
-  @apply mt-2 inline-flex items-center px-5 py-2 rounded-full text-2xl font-extrabold border-2;
+  @apply mt-2.5 inline-flex items-center justify-center px-3 h-14 rounded-panel
+         text-[1.5rem] font-semibold tracking-[-0.02em] border;
 }
 
-.security-badge--green  { @apply bg-green-100 text-green-800 border-green-300; }
-.security-badge--lime   { @apply bg-lime-100 text-lime-800 border-lime-300; }
-.security-badge--yellow { @apply bg-yellow-100 text-yellow-800 border-yellow-300; }
-.security-badge--orange { @apply bg-orange-100 text-orange-800 border-orange-300; }
-.security-badge--red    { @apply bg-red-100 text-red-800 border-red-300; }
-.security-badge--gray   { @apply bg-gray-100 text-gray-800 border-gray-300; }
-
-.security-table-header {
-  @apply flex items-center justify-between;
-}
+.security-badge--green  { @apply bg-moss-50  text-moss-700  border-moss-200; }
+.security-badge--lime   { @apply bg-olive-50 text-olive-700 border-olive-200; }
+.security-badge--yellow { @apply bg-ochre-50 text-ochre-700 border-ochre-200; }
+.security-badge--orange { @apply bg-clay-50  text-clay-700  border-clay-200; }
+.security-badge--red    { @apply bg-brick-50 text-brick-700 border-brick-200; }
+.security-badge--gray   { @apply bg-gray-50  text-gray-600  border-gray-200; }
 
 .security-rating-pill {
-  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border;
+  @apply inline-flex items-center h-6 px-2 rounded-[4px] border
+         text-[0.75rem] font-semibold num;
 }
 
 .security-summary {
-  @apply px-5 py-4 bg-slate-50 border-b border-slate-200 space-y-2;
+  @apply px-5 py-4 bg-gray-25 border-b border-gray-200 space-y-2.5;
 }
 
 .security-summary__counts {
-  @apply flex flex-wrap gap-2;
+  @apply flex flex-wrap gap-1.5;
 }
 
 .security-summary__formula {
-  @apply text-sm text-slate-700 font-mono;
+  @apply text-[0.8125rem] font-mono text-gray-700;
+}
+
+.security-summary__formula strong {
+  @apply font-semibold text-gray-900;
 }
 
 .security-summary__floor {
-  @apply ml-1 text-xs text-slate-500 italic;
+  @apply ml-1 text-xs text-gray-500 italic;
 }
 
 .security-summary__hint {
-  @apply text-xs text-slate-500;
+  @apply text-xs text-gray-500;
 }
 
-/* Tech-debt money widget */
+/* ── Remediation cost widget ─────────────────────────────────────────────── */
+
 .money-widget {
-  @apply bg-white rounded-xl shadow-sm border p-5 mb-8 flex items-center gap-4;
+  @apply flex flex-wrap items-center justify-between gap-x-8 gap-y-4
+         bg-white border border-gray-200 rounded-panel px-5 py-4 mb-8;
 }
 
 .money-widget-text {
-  @apply flex-1;
+  @apply min-w-0;
 }
 
 .money-widget-line {
-  @apply text-sm text-gray-600;
+  @apply flex flex-wrap items-center gap-1.5 text-[0.8125rem] text-gray-600;
 }
 
 .money-widget-rate-wrap {
-  @apply inline-flex items-center bg-gray-50 border border-gray-200 rounded-md px-2 py-0.5 text-gray-800 font-semibold;
+  @apply inline-flex items-center h-7 px-2 rounded-field
+         bg-white border border-gray-300 text-gray-900 font-medium;
+  transition: border-color 140ms ease;
+}
+
+.money-widget-rate-wrap:focus-within {
+  @apply border-petrol-500;
 }
 
 .money-widget-rate {
-  @apply w-16 bg-transparent text-gray-900 font-semibold focus:outline-none ml-0.5;
+  @apply w-12 ml-0.5 bg-transparent text-gray-900 font-semibold
+         focus:outline-none num;
 }
 
 .money-widget-cost {
-  @apply text-3xl font-extrabold text-indigo-700 mt-1;
+  @apply text-[2rem] leading-none font-semibold tracking-[-0.03em]
+         text-gray-900 num shrink-0;
 }
 
 .money-widget-hint {
-  @apply text-xs text-gray-400 mt-0.5;
+  @apply mt-1.5 text-xs text-gray-500;
 }
 
-/* ISO/IEC 25010 quality profile */
+/* ── ISO/IEC 25010 profile ───────────────────────────────────────────────── */
+
 .quality-profile-grid {
-  @apply grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8;
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-5 mb-9;
 }
 
 .quality-summary {
@@ -360,68 +397,78 @@ details[open] > .collapsible-summary .collapsible-chevron {
 }
 
 .quality-score-list {
-  @apply flex flex-col gap-3 mt-2;
+  @apply flex flex-col gap-2.5 mt-4;
 }
 
 .quality-score-item {
-  @apply flex items-center gap-3 text-sm;
+  @apply flex items-center gap-3 text-[0.8125rem];
 }
 
 .quality-score-label {
-  @apply w-32 text-gray-700 font-medium;
+  @apply w-32 shrink-0 text-gray-700;
 }
 
 .quality-score-bar {
-  @apply flex-1 h-2 rounded-full bg-gray-100 overflow-hidden;
+  @apply flex-1 h-1.5 rounded-full bg-gray-100 overflow-hidden;
 }
 
 .quality-score-fill {
-  @apply h-full rounded-full bg-indigo-500;
+  @apply h-full rounded-full bg-petrol-500;
 }
 
 .quality-score-value {
-  @apply w-10 text-right font-semibold text-gray-900;
+  @apply w-8 shrink-0 text-right font-semibold text-gray-900 num;
 }
 
 .quality-weakest {
-  @apply mt-4 p-3 rounded-lg bg-amber-50 border border-amber-200;
+  @apply mt-auto pt-4;
+}
+
+.quality-weakest-inner {
+  @apply px-3.5 py-3 rounded-panel bg-ochre-50 border border-ochre-100;
 }
 
 .quality-weakest-label {
-  @apply text-sm text-amber-900;
+  @apply text-[0.8125rem] text-ochre-700;
+}
+
+.quality-weakest-label strong {
+  @apply font-semibold;
 }
 
 .quality-weakest-explain {
-  @apply text-xs text-amber-800 mt-1;
+  @apply mt-1 text-xs leading-relaxed text-ochre-700/90;
 }
 
-/* Improvement report */
+/* ── Action plan ─────────────────────────────────────────────────────────── */
+
 .improvement-report-card {
-  @apply bg-white rounded-xl shadow-sm border p-6 mb-8;
+  @apply bg-white border border-gray-200 rounded-panel p-5 mb-8;
 }
 
 .improvement-report-title {
-  @apply text-lg font-semibold text-gray-900 mb-4;
+  @apply text-[0.9375rem] font-semibold tracking-[-0.01em] text-gray-900 mb-5 max-w-[68ch];
 }
 
 .improvement-report-list {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col;
 }
 
 .improvement-report-list--more {
-  @apply mt-4;
+  @apply mt-2;
 }
 
 .improvement-action {
-  @apply flex gap-4;
+  @apply flex gap-4 py-4 border-t border-gray-100 first:border-t-0 first:pt-0;
 }
 
 .improvement-action-rank {
-  @apply flex-shrink-0 w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm;
+  @apply flex items-center justify-center shrink-0 w-6 h-6 rounded-[5px]
+         bg-petrol-600 text-white text-xs font-semibold num;
 }
 
 .improvement-action-body {
-  @apply flex-1;
+  @apply flex-1 min-w-0;
 }
 
 .improvement-action-title {
@@ -429,40 +476,51 @@ details[open] > .collapsible-summary .collapsible-chevron {
 }
 
 .improvement-action-desc {
-  @apply text-xs text-gray-600 mt-1;
+  @apply mt-1 max-w-[80ch] text-[0.8125rem] leading-relaxed text-gray-600;
 }
 
 .improvement-action-meta {
-  @apply text-xs text-gray-500 mt-1.5;
+  @apply mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500;
+}
+
+.improvement-action-meta strong {
+  @apply font-semibold text-gray-800 num;
 }
 
 .improvement-more {
-  @apply mt-4 text-sm text-indigo-600 cursor-pointer;
+  @apply mt-4 pt-4 border-t border-gray-200;
 }
 
-/* Multi-methodology assessment */
+.improvement-more > summary {
+  @apply inline-flex items-center gap-1.5 text-[0.8125rem] font-medium
+         text-petrol-600 cursor-pointer list-none hover:text-petrol-800;
+  transition: color 140ms ease;
+}
+
+.improvement-more > summary::-webkit-details-marker { display: none; }
+.improvement-more > summary::marker                 { content: ""; }
+
+/* ── Multi-methodology ───────────────────────────────────────────────────── */
+
 .methodology-card {
-  @apply bg-white rounded-xl shadow-sm border p-6 mb-8;
+  @apply bg-white border border-gray-200 rounded-panel p-5 mb-9;
 }
 
 .methodology-header {
-  @apply mb-4;
+  @apply mb-5;
 }
 
 .methodology-subtitle {
-  @apply text-sm text-gray-500 mt-1;
-}
-
-.methodology-grid {
-  @apply grid grid-cols-1 lg:grid-cols-2 gap-6;
+  @apply mt-1 text-[0.8125rem] leading-relaxed text-gray-500 max-w-[72ch];
 }
 
 .methodology-table {
-  @apply w-full text-sm border-collapse;
+  @apply w-full min-w-[34rem] text-[0.8125rem] border-collapse;
 }
 
 .methodology-table thead th {
-  @apply px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide border-b;
+  @apply px-3 py-2 text-left text-[0.625rem] font-semibold uppercase
+         tracking-[0.1em] text-gray-500 border-b border-gray-200;
 }
 
 .methodology-table thead th.center {
@@ -473,70 +531,70 @@ details[open] > .collapsible-summary .collapsible-chevron {
   @apply px-3 py-3 align-middle border-b border-gray-100;
 }
 
-.methodology-row--good { @apply bg-green-50/40; }
-.methodology-row--warning { @apply bg-amber-50/40; }
-.methodology-row--critical { @apply bg-red-50/40; }
+.methodology-table tbody tr:last-child td {
+  @apply border-b-0;
+}
 
 .methodology-label {
-  @apply font-semibold text-gray-800;
+  @apply font-medium text-gray-900;
 }
 
 .methodology-score {
-  @apply flex items-center gap-2 min-w-[160px];
+  @apply flex items-center gap-3 min-w-[11rem] max-w-[16rem];
 }
 
 .methodology-score-value {
-  @apply w-10 text-right font-bold text-gray-900;
+  @apply w-8 shrink-0 text-right font-semibold text-gray-900 num;
 }
 
-.methodology-fill--good { @apply bg-green-500; }
-.methodology-fill--warning { @apply bg-amber-500; }
-.methodology-fill--critical { @apply bg-red-500; }
+.methodology-fill--good     { @apply bg-moss-500; }
+.methodology-fill--warning  { @apply bg-ochre-500; }
+.methodology-fill--critical { @apply bg-brick-500; }
 
 .methodology-interp {
-  @apply text-xs text-gray-500;
-}
-
-.methodology-chart-card {
-  @apply flex flex-col;
+  @apply text-xs leading-relaxed text-gray-500;
 }
 
 .methodology-chart-title {
-  @apply text-sm font-semibold text-gray-700 mb-3;
+  @apply text-[0.8125rem] font-semibold text-gray-800;
 }
 
-/* MOOD secondary list */
+/* MOOD ------------------------------------------------------------------- */
+
 .mood-row {
-  @apply mt-6 border-t pt-4;
+  @apply mt-7 pt-5 border-t border-gray-200;
 }
 
 .mood-row-title {
-  @apply text-sm font-semibold text-gray-700 mb-2;
+  @apply text-[0.8125rem] font-semibold text-gray-800 mb-3;
 }
 
 .mood-list {
-  @apply grid grid-cols-2 sm:grid-cols-4 gap-3;
+  @apply grid grid-cols-2 sm:grid-cols-4 bg-white
+         border border-gray-200 rounded-panel overflow-hidden;
 }
 
 .mood-list li {
-  @apply flex flex-col gap-0.5 px-3 py-2 bg-gray-50 rounded-md;
+  @apply flex flex-col gap-1 px-3.5 py-3 -ml-px -mt-px
+         border-l border-t border-gray-200;
 }
 
 .mood-key {
-  @apply text-xs font-bold uppercase text-indigo-700;
+  @apply text-[0.625rem] font-mono font-semibold uppercase tracking-[0.1em] text-petrol-600;
 }
 
 .mood-val {
-  @apply text-lg font-extrabold text-gray-900;
+  @apply text-lg font-semibold tracking-[-0.02em] text-gray-900 num;
 }
 
 .mood-hint {
-  @apply text-xs text-gray-500;
+  @apply text-xs leading-snug text-gray-500;
 }
 
-/* Consensus panel */
+/* Consensus -------------------------------------------------------------- */
+
 .consensus-panel {
-  @apply mt-6 border-t pt-4;
+  @apply mt-7 pt-5 border-t border-gray-200;
 }
 
 .consensus-header {
@@ -544,134 +602,153 @@ details[open] > .collapsible-summary .collapsible-chevron {
 }
 
 .consensus-title {
-  @apply text-sm font-semibold text-gray-700;
+  @apply text-[0.8125rem] font-semibold text-gray-800;
 }
 
 .consensus-subtitle {
-  @apply text-xs text-gray-500 mt-0.5;
+  @apply mt-1 text-xs leading-relaxed text-gray-500 max-w-[72ch];
 }
 
 .consensus-list {
-  @apply flex flex-col gap-2;
+  @apply flex flex-col gap-1.5;
 }
 
 .consensus-row {
-  @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 py-2 rounded-lg border;
+  @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2
+         px-3 py-2.5 rounded-panel border;
 }
 
 .consensus-row--warn {
-  @apply bg-amber-50 border-amber-200;
+  @apply bg-ochre-50 border-ochre-100;
 }
 
 .consensus-row--critical {
-  @apply bg-red-50 border-red-300;
+  @apply bg-brick-50 border-brick-200;
 }
 
 .consensus-row-main {
-  @apply flex items-center gap-3 min-w-0 flex-1;
+  @apply flex items-center gap-2.5 min-w-0 flex-1;
 }
 
 .consensus-count {
-  @apply text-sm font-extrabold text-gray-700 bg-white px-2 py-0.5 rounded-md border;
+  @apply inline-flex items-center justify-center shrink-0 h-5 px-1.5
+         rounded-[4px] bg-white border border-gray-200
+         text-[0.6875rem] font-semibold text-gray-700 num;
 }
 
 .consensus-path {
-  @apply text-sm text-gray-800 truncate;
+  @apply text-[0.8125rem] font-mono text-gray-800 truncate;
 }
 
 .consensus-row-chips {
-  @apply flex flex-wrap gap-1.5;
+  @apply flex flex-wrap gap-1 shrink-0;
 }
 
 .method-chip {
-  @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border;
+  @apply inline-flex items-center h-5 px-1.5 rounded-[4px] border
+         text-[0.625rem] font-semibold tracking-[0.04em];
 }
 
-.method-chip--sqale    { @apply bg-blue-50 text-blue-700 border-blue-200; }
-.method-chip--ck       { @apply bg-violet-50 text-violet-700 border-violet-200; }
-.method-chip--mi       { @apply bg-emerald-50 text-emerald-700 border-emerald-200; }
-.method-chip--halstead { @apply bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200; }
+.method-chip--sqale    { @apply bg-petrol-50 text-petrol-700 border-petrol-100; }
+.method-chip--ck       { @apply bg-olive-50  text-olive-700  border-olive-100; }
+.method-chip--mi       { @apply bg-moss-50   text-moss-700   border-moss-100; }
+.method-chip--halstead { @apply bg-clay-50   text-clay-700   border-clay-100; }
 
 .quick-win-pill {
-  @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold;
+  @apply inline-flex items-center shrink-0 h-5 px-1.5 rounded-[4px]
+         text-[0.625rem] font-semibold uppercase tracking-[0.06em];
 }
 
 .quick-win-pill--critical {
-  @apply bg-red-600 text-white;
+  @apply bg-brick-600 text-white;
 }
 
-/* Improvement priority matrix */
+/* ── Priority matrix ─────────────────────────────────────────────────────── */
+
 .priority-matrix-card {
   @apply mb-8;
 }
 
 .priority-matrix-hint {
-  @apply text-xs text-gray-500 -mt-2 mb-3;
+  @apply text-[0.8125rem] leading-relaxed text-gray-500 max-w-[72ch];
 }
 
 .chart-canvas--tall {
   @apply max-h-80;
 }
 
-/* Unified Quality Index hero */
+/* ── Unified Quality Index — the one element allowed to be loud ──────────── */
+
 .uqi-hero {
-  @apply grid grid-cols-1 lg:grid-cols-3 gap-6 bg-white rounded-xl shadow-sm border p-6 mb-8;
+  @apply grid grid-cols-1 lg:grid-cols-[minmax(0,15rem)_1fr] mb-8
+         bg-white border border-gray-200 rounded-panel overflow-hidden;
 }
 
 .uqi-hero-score {
-  @apply flex flex-col items-center justify-center text-center lg:border-r lg:pr-6;
+  @apply flex flex-col px-6 py-6 -ml-px -mt-px border-l border-t border-gray-200;
 }
 
 .uqi-value {
-  @apply mt-2 text-6xl font-extrabold leading-none;
+  @apply mt-3 flex items-baseline text-[4rem] leading-[0.9]
+         font-semibold tracking-[-0.045em] num;
 }
 
 .uqi-value-max {
-  @apply text-2xl text-gray-400 font-bold;
+  @apply text-lg font-medium tracking-normal text-gray-400;
 }
 
-.uqi-value--green  { @apply text-green-600; }
-.uqi-value--lime   { @apply text-lime-600; }
-.uqi-value--yellow { @apply text-yellow-600; }
-.uqi-value--orange { @apply text-orange-600; }
-.uqi-value--red    { @apply text-red-600; }
+.uqi-value--green  { @apply text-moss-600; }
+.uqi-value--lime   { @apply text-olive-600; }
+.uqi-value--yellow { @apply text-ochre-600; }
+.uqi-value--orange { @apply text-clay-600; }
+.uqi-value--red    { @apply text-brick-600; }
 .uqi-value--gray   { @apply text-gray-600; }
 
-.uqi-value + .rating-badge-sm {
-  @apply mt-3;
+.uqi-grade-row {
+  @apply flex items-center gap-2 mt-4;
 }
 
 .uqi-hint {
-  @apply text-xs text-gray-500 mt-3 leading-relaxed;
+  @apply mt-4 text-xs leading-relaxed text-gray-500;
 }
 
 .uqi-hero-chart {
-  @apply lg:col-span-2;
+  @apply px-5 py-5 -ml-px -mt-px border-l border-t border-gray-200;
+}
+
+.table-scroll {
+  @apply -mx-1 px-1 overflow-x-auto;
 }
 
 .uqi-breakdown-table {
-  @apply w-full text-sm mt-4 border-collapse;
+  @apply w-full min-w-[22rem] mt-5 text-[0.8125rem] border-collapse;
 }
 
 .uqi-breakdown-table th {
-  @apply px-3 py-1.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide border-b;
+  @apply px-3 py-2 text-left text-[0.625rem] font-semibold uppercase
+         tracking-[0.1em] text-gray-500 border-b border-gray-200;
 }
 
 .uqi-breakdown-table td {
-  @apply px-3 py-1.5 border-b border-gray-100 text-gray-700;
+  @apply px-3 py-2 text-gray-700 border-b border-gray-100;
 }
 
 .uqi-breakdown-table .num {
-  @apply text-right tabular-nums;
+  @apply text-right;
+}
+
+.uqi-breakdown-table th.num {
+  @apply text-right;
 }
 
 .uqi-breakdown-total td {
-  @apply border-t-2 border-gray-300 font-semibold text-gray-900;
+  @apply border-b-0 border-t border-gray-300 font-semibold text-gray-900;
 }
 
-/* Comparison with previous run */
+/* ── Run-over-run comparison ─────────────────────────────────────────────── */
+
 .comparison-panel {
-  @apply bg-white rounded-xl shadow-sm border p-6 mb-8;
+  @apply bg-white border border-gray-200 rounded-panel p-5 mb-8;
 }
 
 .comparison-header {
@@ -679,44 +756,70 @@ details[open] > .collapsible-summary .collapsible-chevron {
 }
 
 .comparison-subtitle {
-  @apply text-sm text-gray-500 -mt-3;
+  @apply mt-1 text-[0.8125rem] text-gray-500;
 }
 
 .comparison-grid {
-  @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4;
+  @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3;
 }
 
 .comparison-metric {
-  @apply rounded-lg border p-3 text-center bg-gray-50;
+  @apply relative rounded-panel border border-gray-200 bg-gray-25 pl-4 pr-3 py-3 overflow-hidden;
+}
+
+.comparison-metric::before {
+  content: "";
+  @apply absolute left-0 top-0 bottom-0 w-0.5 bg-gray-300;
 }
 
 .comparison-metric-label {
-  @apply text-xs font-medium text-gray-500;
+  @apply text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-gray-500;
 }
 
 .comparison-metric-value {
-  @apply text-xl font-extrabold text-gray-900 mt-1;
+  @apply mt-2 text-xl font-semibold tracking-[-0.02em] text-gray-900 num;
 }
 
 .comparison-metric-delta {
-  @apply text-xs font-semibold mt-1;
+  @apply mt-1.5 text-xs font-medium num;
 }
 
 .comparison-metric-prev {
-  @apply block text-gray-400 font-normal;
+  @apply block mt-0.5 font-normal text-gray-400;
 }
 
-.comparison-metric--up    { @apply border-green-200 bg-green-50; }
-.comparison-metric--up    .comparison-metric-delta { @apply text-green-700; }
-.comparison-metric--down  { @apply border-red-200 bg-red-50; }
-.comparison-metric--down  .comparison-metric-delta { @apply text-red-700; }
-.comparison-metric--flat  .comparison-metric-delta { @apply text-gray-500; }
+.comparison-metric--up::before { @apply bg-moss-500; }
+.comparison-metric--up .comparison-metric-delta { @apply text-moss-600; }
 
-/* Print stylesheet — clean PDF output via window.print() */
+.comparison-metric--down::before { @apply bg-brick-500; }
+.comparison-metric--down .comparison-metric-delta { @apply text-brick-600; }
+
+.comparison-metric--flat .comparison-metric-delta { @apply text-gray-500; }
+
+/* ── Status badges ───────────────────────────────────────────────────────── */
+
+.status-badge {
+  @apply inline-flex items-center gap-1.5 h-[1.375rem] px-2 rounded-[4px] border
+         text-[0.6875rem] font-medium capitalize;
+}
+
+.status-badge::before {
+  content: "";
+  @apply w-1.5 h-1.5 rounded-full bg-current;
+}
+
+.status-badge--pending   { @apply bg-gray-50    text-gray-600    border-gray-200; }
+.status-badge--running   { @apply bg-petrol-50  text-petrol-700  border-petrol-100; }
+.status-badge--completed { @apply bg-moss-50    text-moss-700    border-moss-200; }
+.status-badge--failed    { @apply bg-brick-50   text-brick-700   border-brick-200; }
+
+/* ── Print: a clean document, not a screenshot of an app ─────────────────── */
+
 @media print {
   .nav-bar,
   .print-hidden,
   .flash-container,
+  .tabs-nav,
   details > summary {
     display: none !important;
   }
@@ -727,29 +830,33 @@ details[open] > .collapsible-summary .collapsible-chevron {
 
   .main-content {
     padding: 0 !important;
+    max-width: none !important;
   }
 
   .card,
   .money-widget,
   .improvement-report-card,
   .violations-table-container,
-  .principle-card,
+  .methodology-card,
+  .comparison-panel,
   .uqi-hero,
-  .comparison-panel {
-    box-shadow: none !important;
-    border-color: #d1d5db !important;
+  .kpi-bar,
+  .principle-grid {
+    border-color: #c6bfb4 !important;
     break-inside: avoid;
   }
 
-  details {
-    open: open;
+  /* Every tab panel prints, in order. */
+  [data-tabs-target="panel"] {
+    display: block !important;
+    break-before: page;
+  }
+
+  [data-tabs-target="panel"]:first-of-type {
+    break-before: auto;
   }
 
   details > * {
-    display: block !important;
-  }
-
-  .ai-hint-box.hidden {
     display: block !important;
   }
 
@@ -758,23 +865,4 @@ details[open] > .collapsible-summary .collapsible-chevron {
   .summary-grid {
     break-inside: avoid;
   }
-}
-
-/* Status badges */
-.status-badge {
-  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
-}
-
-.status-badge--pending   { @apply bg-gray-100 text-gray-700; }
-.status-badge--running   { @apply bg-blue-100 text-blue-700; }
-.status-badge--completed { @apply bg-green-100 text-green-700; }
-.status-badge--failed    { @apply bg-red-100 text-red-700; }
-
-/* AI hint */
-.ai-hint-toggle {
-  @apply ml-4 text-sm text-purple-600 hover:text-purple-800 font-medium whitespace-nowrap;
-}
-
-.ai-hint-box {
-  @apply mx-6 mb-4 bg-purple-50 rounded-lg p-4 text-sm text-purple-800 border border-purple-200;
 }

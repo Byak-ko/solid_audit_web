@@ -1,30 +1,39 @@
 <div id="analysis_progress">
-  <% if analysis.completed? %>
-    <script>window.location.reload()</script>
-  <% elsif analysis.failed? %>
+  <% if analysis.failed? %>
     <div class="analysis-failed-container">
       <div class="failed-icon-circle">
-        <svg xmlns="http://www.w3.org/2000/svg" class="failed-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z" />
+        <svg class="failed-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 8.5v4.2" /><path d="M12 16.4h.01" />
+          <path d="M10.3 4.4 3 17.1a2 2 0 0 0 1.7 3h14.6a2 2 0 0 0 1.7-3L13.7 4.4a2 2 0 0 0-3.4 0Z" />
         </svg>
       </div>
-      <h2 class="failed-title">Analysis Failed</h2>
-      <p class="failed-message"><%= analysis.error_message %></p>
-      <%= link_to "Try again", root_path, class: "btn-primary mt-6" %>
+      <h1 class="failed-title">This analysis could not finish</h1>
+      <p class="failed-message">
+        Nothing was saved. The most common causes are a private or missing repository,
+        an archive without Ruby files, or a project too large to parse.
+      </p>
+      <% if analysis.error_message.present? %>
+        <p class="failed-detail"><%= analysis.error_message %></p>
+      <% end %>
+      <%= link_to "Try another repository", root_path, class: "btn-primary mt-6" %>
     </div>
   <% else %>
     <div class="progress-container">
-      <h2 class="progress-title">Analyzing <%= analysis.project_name %></h2>
+      <div class="progress-head">
+        <p class="page-eyebrow">Analysis in progress</p>
+        <h1 class="progress-title"><%= analysis.project_name %></h1>
+        <p class="progress-lede">This page updates itself &mdash; you don't need to refresh.</p>
+      </div>
 
       <%# Step indicator %>
-      <div class="stepper">
+      <ol class="stepper">
         <% Analysis::STEP_ORDER.each do |step| %>
           <% status = analysis.step_status(step) %>
-          <div class="stepper-item">
+          <li class="stepper-item stepper-item--<%= status %>">
             <div class="stepper-icon-col">
               <% if status == :done %>
                 <div class="step-icon step-icon--done">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="step-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <svg class="step-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg>
                 </div>
               <% elsif status == :active %>
                 <div class="step-icon step-icon--active">
@@ -37,26 +46,38 @@
               <% end %>
             </div>
             <span class="step-label step-label--<%= status %>"><%= Analysis::STEP_LABELS[step] %></span>
-          </div>
+          </li>
         <% end %>
-      </div>
+      </ol>
 
       <%# Progress bar %>
       <div class="progress-section">
-        <div class="progress-bar-track">
+        <div class="progress-meta">
+          <span class="progress-meta-label">Progress</span>
+          <span class="progress-percent-text" data-progress-percent><%= analysis.progress_percent %>%</span>
+        </div>
+        <div class="progress-bar-track"
+             role="progressbar"
+             aria-valuenow="<%= analysis.progress_percent %>"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-label="Analysis progress">
           <div class="progress-bar-fill" style="width: <%= analysis.progress_percent %>%"></div>
         </div>
-        <p class="progress-percent-text" data-progress-percent><%= analysis.progress_percent %>% complete</p>
       </div>
 
       <%# Current file (updated via Turbo Streams while the analysis job runs) %>
       <div class="current-file-box" data-current-file-box <%= "hidden" unless analysis.current_file.present? %>>
-        <p class="current-file-label">Currently analyzing:</p>
-        <p class="current-file-path" data-current-file-path><%= analysis.current_file %></p>
-        <p class="current-file-count" data-files-processed>(<%= analysis.files_processed || 0 %> files processed)</p>
+        <span class="current-file-label">Reading</span>
+        <span class="current-file-path" data-current-file-path><%= analysis.current_file %></span>
+        <span class="current-file-count" data-files-processed><%= analysis.files_processed || 0 %> done</span>
       </div>
 
       <%# Live stats %>
+      <%
+        step_number = (Analysis::STEP_ORDER.index(analysis.current_step) || 0) + 1
+        elapsed = (Time.current - analysis.created_at).to_i
+      %>
       <div class="live-stats-grid">
         <div class="live-stat-card">
           <p class="live-stat-value" data-live-stat="files_processed"><%= analysis.files_processed || 0 %></p>
@@ -67,12 +88,12 @@
           <p class="live-stat-label">Violations found</p>
         </div>
         <div class="live-stat-card">
-          <p class="live-stat-value"><%= analysis.debt_hours %></p>
-          <p class="live-stat-label">Current debt (hrs)</p>
+          <p class="live-stat-value"><%= step_number %><span class="text-sm font-normal text-gray-500"> / <%= Analysis::STEP_ORDER.size %></span></p>
+          <p class="live-stat-label">Pipeline step</p>
         </div>
         <div class="live-stat-card">
-          <p class="live-stat-value"><%= analysis.rating || "—" %></p>
-          <p class="live-stat-label">Estimated rating</p>
+          <p class="live-stat-value"><%= elapsed / 60 %>:<%= format("%02d", elapsed % 60) %></p>
+          <p class="live-stat-label">Elapsed (min:sec)</p>
         </div>
       </div>
     </div>

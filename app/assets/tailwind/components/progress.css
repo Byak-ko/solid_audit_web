@@ -1,52 +1,74 @@
-/* Analysis progress / loading states */
+/* ───────────────────────────────────────────────────────────────────────────
+   Live analysis screen: stepper, progress bar, running counters, failure.
+   ─────────────────────────────────────────────────────────────────────────── */
 
 .progress-container {
-  @apply max-w-2xl mx-auto py-12;
+  @apply max-w-[38rem] mx-auto py-6;
+}
+
+.progress-head {
+  @apply mb-7;
 }
 
 .progress-title {
-  @apply text-2xl font-bold text-gray-900 text-center mb-8;
+  @apply text-[1.375rem] font-semibold tracking-[-0.02em] text-gray-900;
 }
 
-/* Vertical stepper */
+.progress-lede {
+  @apply mt-1.5 text-[0.8125rem] text-gray-500;
+}
+
+/* Vertical stepper with a continuous rail ------------------------------- */
+
 .stepper {
-  @apply space-y-3 mb-8;
+  @apply relative flex flex-col gap-0 mb-7 pl-0;
 }
 
 .stepper-item {
-  @apply flex items-center gap-3;
+  @apply relative flex items-center gap-3 py-2;
+}
+
+/* Rail segment drawn between consecutive step icons. */
+.stepper-item:not(:last-child)::before {
+  content: "";
+  @apply absolute left-[0.6875rem] top-[2.125rem] bottom-[-0.375rem] w-px bg-gray-200;
+}
+
+.stepper-item--done:not(:last-child)::before {
+  @apply bg-moss-200;
 }
 
 .stepper-icon-col {
-  @apply flex-shrink-0;
+  @apply relative z-[1] shrink-0;
 }
 
 .step-icon {
-  @apply w-8 h-8 rounded-full flex items-center justify-center;
+  @apply flex items-center justify-center w-[1.375rem] h-[1.375rem] rounded-full
+         border bg-white;
 }
 
 .step-icon--done {
-  @apply bg-green-100 text-green-600;
+  @apply bg-moss-600 border-moss-600 text-white;
 }
 
 .step-icon--active {
-  @apply bg-indigo-100 text-indigo-600;
+  @apply border-petrol-200 bg-petrol-50 text-petrol-600;
 }
 
 .step-icon--pending {
-  @apply bg-gray-100 text-gray-400;
+  @apply border-gray-200 bg-white text-gray-300;
 }
 
 .step-svg {
-  @apply w-4 h-4;
+  @apply w-3 h-3;
 }
 
 .step-spinner {
-  @apply w-4 h-4 border-2 border-indigo-200 border-t-indigo-600 rounded-full animate-spin;
+  @apply w-3 h-3 rounded-full border-2 border-petrol-200 border-t-petrol-600 animate-spin;
 }
 
 .step-dot {
-  @apply w-2 h-2 bg-gray-300 rounded-full;
+  @apply w-1.5 h-1.5 rounded-full bg-gray-300;
 }
 
 .step-label {
@@ -54,85 +76,106 @@
 }
 
 .step-label--done {
-  @apply text-green-700 font-medium;
+  @apply text-gray-600;
 }
 
 .step-label--active {
-  @apply text-indigo-700 font-semibold;
+  @apply font-semibold text-gray-900;
 }
 
 .step-label--pending {
   @apply text-gray-400;
 }
 
-/* Progress bar */
+/* Progress bar ---------------------------------------------------------- */
+
 .progress-section {
-  @apply mb-6;
+  @apply mb-5;
 }
 
-.progress-bar-track {
-  @apply w-full bg-gray-200 rounded-full h-3 overflow-hidden;
+.progress-meta {
+  @apply flex items-baseline justify-between mb-2;
 }
 
-.progress-bar-fill {
-  @apply bg-indigo-600 h-3 rounded-full transition-all duration-500 ease-out;
+.progress-meta-label {
+  @apply text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-gray-500;
 }
 
 .progress-percent-text {
-  @apply text-sm text-gray-500 mt-2 text-center;
+  @apply text-sm font-semibold text-gray-900 num;
 }
 
-/* Current file indicator */
+.progress-bar-track {
+  @apply w-full h-1.5 rounded-full bg-gray-200 overflow-hidden;
+}
+
+.progress-bar-fill {
+  @apply h-full rounded-full bg-petrol-600;
+  transition: width 500ms ease-out;
+}
+
+/* Current file ---------------------------------------------------------- */
+
 .current-file-box {
-  @apply bg-gray-50 rounded-lg p-4 mb-6 text-center;
+  @apply flex items-baseline gap-3 px-4 py-3 mb-5
+         bg-gray-50 border border-gray-200 rounded-panel;
 }
 
 .current-file-label {
-  @apply text-xs text-gray-500 uppercase tracking-wide;
+  @apply shrink-0 text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-gray-500;
 }
 
 .current-file-path {
-  @apply text-sm font-mono text-gray-800 mt-1 break-all;
+  @apply flex-1 min-w-0 truncate text-[0.8125rem] font-mono text-gray-800;
 }
 
 .current-file-count {
-  @apply text-xs text-gray-400 mt-1;
+  @apply shrink-0 text-xs text-gray-500 num;
 }
 
-/* Live stats during analysis */
+/* Running counters ------------------------------------------------------ */
+
 .live-stats-grid {
-  @apply grid grid-cols-2 sm:grid-cols-4 gap-4;
+  @apply grid grid-cols-2 sm:grid-cols-4 bg-white
+         border border-gray-200 rounded-panel overflow-hidden;
 }
 
 .live-stat-card {
-  @apply bg-white rounded-lg border p-4 text-center;
+  @apply px-4 py-3.5 -ml-px -mt-px border-l border-t border-gray-200;
 }
 
 .live-stat-value {
-  @apply text-2xl font-bold text-gray-900;
+  @apply text-xl font-semibold tracking-[-0.02em] text-gray-900 num;
 }
 
 .live-stat-label {
-  @apply text-xs text-gray-500 mt-1;
+  @apply mt-1 text-xs text-gray-500;
 }
 
-/* Failed state */
+/* Failure --------------------------------------------------------------- */
+
 .analysis-failed-container {
-  @apply text-center py-20;
+  @apply max-w-[34rem] mx-auto text-center py-16;
 }
 
 .failed-icon-circle {
-  @apply inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-100 text-red-600 mb-6;
+  @apply inline-flex items-center justify-center w-12 h-12 rounded-panel
+         bg-brick-50 border border-brick-200 text-brick-600 mb-5;
 }
 
 .failed-icon {
-  @apply h-8 w-8;
+  @apply w-6 h-6;
 }
 
 .failed-title {
-  @apply text-2xl font-bold text-gray-900;
+  @apply text-xl font-semibold tracking-[-0.02em] text-gray-900;
 }
 
 .failed-message {
-  @apply mt-2 text-red-600;
+  @apply mt-2 text-sm leading-relaxed text-gray-600;
+}
+
+.failed-detail {
+  @apply mt-4 px-4 py-3 text-left text-[0.8125rem] font-mono text-brick-700
+         bg-brick-50 border border-brick-200 rounded-panel break-words;
 }

@@ -1,6 +1,14 @@
-<div class="mb-8">
-  <h1 class="page-title">Analysis History</h1>
-  <p class="page-subtitle">All your past code analyses</p>
+<% content_for :title, "Analysis history — SolidAudit" %>
+<div class="page-head">
+  <div>
+    <p class="page-eyebrow">Archive</p>
+    <h1 class="page-title">Analysis history</h1>
+    <p class="page-subtitle">
+      Every run you have started, newest first. Open one to see the full report, or
+      re-run a repository to measure progress against it.
+    </p>
+  </div>
+  <%= link_to "New analysis", root_path, class: "btn-primary" %>
 </div>
 
 <% if @analyses.any? %>
@@ -8,34 +16,55 @@
     <table class="data-table">
       <thead>
         <tr>
-          <th>Repository</th>
-          <th>Date</th>
-          <th class="center">Rating</th>
-          <th class="center">TDR%</th>
-          <th class="center">Violations</th>
-          <th class="center">Status</th>
-          <th></th>
+          <th scope="col">Project</th>
+          <th scope="col">Run</th>
+          <th scope="col" class="center">Quality index</th>
+          <th scope="col" class="center">SQALE</th>
+          <th scope="col" class="center">Debt ratio</th>
+          <th scope="col" class="center">Violations</th>
+          <th scope="col" class="center">Status</th>
+          <th scope="col" class="right"><span class="sr-only">Actions</span></th>
         </tr>
       </thead>
       <tbody>
         <% @analyses.each do |analysis| %>
           <tr>
             <td class="primary"><%= analysis.project_name %></td>
-            <td class="muted"><%= analysis.created_at.strftime("%b %d, %Y %H:%M") %></td>
+            <td class="muted"><%= analysis.created_at.strftime("%d %b %Y, %H:%M") %></td>
+            <td class="center">
+              <% if analysis.completed? && analysis.unified_quality_score %>
+                <span class="rating-badge-sm rating-badge-sm--<%= analysis.unified_grade %>"
+                      title="Grade <%= analysis.unified_grade %>"><%= analysis.unified_quality_score %></span>
+              <% else %>
+                <span class="table-null">&mdash;</span>
+              <% end %>
+            </td>
             <td class="center">
               <% if analysis.completed? && analysis.rating %>
                 <span class="rating-badge-sm rating-badge-sm--<%= analysis.rating %>"><%= analysis.rating %></span>
               <% else %>
-                <span class="text-gray-400">&mdash;</span>
+                <span class="table-null">&mdash;</span>
               <% end %>
             </td>
-            <td class="center"><%= analysis.completed? ? "#{analysis.tdr_percent&.round(1)}%" : "&mdash;".html_safe %></td>
-            <td class="center"><%= analysis.completed? ? analysis.total_violations : "&mdash;".html_safe %></td>
+            <td class="center">
+              <% if analysis.completed? %>
+                <%= "#{analysis.tdr_percent&.round(1)}%" %>
+              <% else %>
+                <span class="table-null">&mdash;</span>
+              <% end %>
+            </td>
+            <td class="center">
+              <% if analysis.completed? %>
+                <%= analysis.total_violations %>
+              <% else %>
+                <span class="table-null">&mdash;</span>
+              <% end %>
+            </td>
             <td class="center">
               <span class="status-badge status-badge--<%= analysis.status %>"><%= analysis.status %></span>
             </td>
             <td class="right">
-              <%= link_to "Details", analysis_path(analysis), class: "btn-link" %>
+              <%= link_to (analysis.completed? ? "Open report" : "View"), analysis_path(analysis), class: "btn-row" %>
             </td>
           </tr>
         <% end %>
@@ -44,6 +73,17 @@
   </div>
 <% else %>
   <div class="empty-state">
-    <p class="empty-state-text">No analyses yet. Start by analyzing a repository from the <%= link_to "home page", root_path, class: "auth-link" %>.</p>
+    <span class="empty-state-icon">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 4.5h9l5 5v10a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15Z" />
+        <path d="M13.5 4.5v5.5H19" />
+      </svg>
+    </span>
+    <h2 class="empty-state-title">No analyses yet</h2>
+    <p class="empty-state-text">
+      Once you analyse a repository it lands here, so you can come back to the report
+      or compare a project against its previous run.
+    </p>
+    <%= link_to "Analyse a repository", root_path, class: "btn-primary mt-5" %>
   </div>
 <% end %>

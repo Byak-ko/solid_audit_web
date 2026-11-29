@@ -10,6 +10,7 @@ class Analysis < ApplicationRecord
 
   validates :source_kind, inclusion: { in: SOURCE_KINDS }
   validates :github_url, presence: true, if: -> { source_kind == "git" }
+  validate :github_url_points_to_repository, if: -> { source_kind == "git" && github_url.present? }
 
   STEP_LABELS = {
     "cloning"        => "Acquiring source",
@@ -18,26 +19,19 @@ class Analysis < ApplicationRecord
     "violations"     => "Detecting violations",
     "security"       => "Scanning for security issues",
     "debt"           => "Calculating debt",
-    "quality"        => "Building ISO/IEC 25010 profile",
-    "ai_suggestions" => "Generating AI suggestions",
-    "ai_summary"     => "Generating AI summary"
+    "quality"        => "Building ISO/IEC 25010 profile"
   }.freeze
 
   STEP_ORDER = STEP_LABELS.keys.freeze
+
+  GRADE_COLORS = { "A" => "green", "B" => "lime", "C" => "yellow", "D" => "orange", "E" => "red" }.freeze
 
   def debt_hours
     (total_debt_minutes.to_i / 60.0).round(1)
   end
 
   def rating_color
-    case rating
-    when "A" then "green"
-    when "B" then "lime"
-    when "C" then "yellow"
-    when "D" then "orange"
-    when "E" then "red"
-    else "gray"
-    end
+    GRADE_COLORS.fetch(rating, "gray")
   end
 
   def violations_by_principle
@@ -72,22 +66,8 @@ class Analysis < ApplicationRecord
     end
   end
 
-  def estimated_rating
-    return rating if completed?
-    return nil unless total_debt_minutes && total_debt_minutes > 0
-
-    rating
-  end
-
   def security_rating_color
-    case security_rating
-    when "S:A" then "green"
-    when "S:B" then "lime"
-    when "S:C" then "yellow"
-    when "S:D" then "orange"
-    when "S:E" then "red"
-    else "gray"
-    end
+    GRADE_COLORS.fetch(security_rating.to_s.delete_prefix("S:"), "gray")
   end
 
   def display_source
@@ -101,14 +81,7 @@ class Analysis < ApplicationRecord
   end
 
   def unified_grade_color
-    case unified_grade
-    when "A" then "green"
-    when "B" then "lime"
-    when "C" then "yellow"
-    when "D" then "orange"
-    when "E" then "red"
-    else "gray"
-    end
+    GRADE_COLORS.fetch(unified_grade, "gray")
   end
 
   # --- Same-repo history / comparison ------------------------------------
@@ -133,5 +106,13 @@ class Analysis < ApplicationRecord
 
     scope = source_kind == "git" ? scope.where(github_url: github_url) : scope.where(project_name: project_name)
     scope.first
+  end
+
+  private
+
+  def github_url_points_to_repository
+    return if SourceFetcher::GitStrategy.valid_url?(github_url)
+
+    errors.add(:github_url, "must be a GitHub repository URL like https://github.com/owner/repository")
   end
 end

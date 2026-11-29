@@ -1,29 +1,69 @@
-/* Buttons and interactive elements */
+/* ───────────────────────────────────────────────────────────────────────────
+   Buttons — two weights (solid / outline) plus text links.
+   Every control declares hover, active and disabled explicitly.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.btn-primary,
+.btn-primary-lg,
+.btn-outline,
+.btn-signup {
+  @apply inline-flex items-center justify-center gap-2 font-medium
+         rounded-field cursor-pointer select-none whitespace-nowrap
+         disabled:opacity-50 disabled:pointer-events-none;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 90ms ease;
+}
+
+.btn-primary:active,
+.btn-primary-lg:active,
+.btn-outline:active,
+.btn-signup:active {
+  transform: translateY(1px);
+}
+
+/* Solid ---------------------------------------------------------------- */
 
 .btn-primary {
-  @apply inline-flex items-center justify-center px-6 py-2.5 border border-transparent text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 cursor-pointer transition;
+  @apply h-9 px-4 text-sm text-white bg-petrol-700 border border-petrol-700
+         hover:bg-petrol-800 hover:border-petrol-800;
 }
 
 .btn-primary-lg {
-  @apply inline-flex items-center justify-center px-8 py-3 border border-transparent text-lg font-semibold rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 cursor-pointer transition;
-}
-
-.btn-outline {
-  @apply inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 cursor-pointer;
+  @apply h-12 px-7 text-[0.9375rem] font-semibold text-white
+         bg-petrol-700 border border-petrol-700
+         hover:bg-petrol-800 hover:border-petrol-800;
 }
 
 .btn-signup {
-  @apply inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700;
+  @apply h-8 px-3.5 text-sm text-white bg-petrol-700 border border-petrol-700
+         hover:bg-petrol-800 hover:border-petrol-800;
 }
+
+/* Outline -------------------------------------------------------------- */
+
+.btn-outline {
+  @apply h-9 px-3.5 text-sm text-gray-700 bg-white border border-gray-300
+         hover:bg-gray-50 hover:border-gray-400 hover:text-gray-900;
+}
+
+/* Text links ------------------------------------------------------------ */
 
 .btn-link {
-  @apply text-sm text-indigo-600 hover:text-indigo-800 font-medium;
+  @apply inline-flex items-center text-sm font-medium text-petrol-600
+         cursor-pointer bg-transparent border-0 p-0
+         hover:text-petrol-800;
+  transition: color 140ms ease;
 }
 
-.btn-link-red {
-  @apply text-sm text-red-600 hover:text-red-800;
-}
+/* Row action — small square icon-ish affordance used in tables ---------- */
 
-.btn-link-transparent {
-  @apply text-sm text-indigo-600 hover:text-indigo-800 font-medium cursor-pointer bg-transparent border-0;
+.btn-row {
+  @apply inline-flex items-center gap-1.5 h-7 px-2.5 rounded-field
+         text-[0.8125rem] font-medium text-gray-600
+         border border-transparent cursor-pointer
+         hover:text-petrol-700 hover:border-gray-200 hover:bg-white;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }

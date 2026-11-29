@@ -12,11 +12,26 @@ export default class extends Controller {
   static values = { hours: Number }
 
   connect() {
-    const stored = parseFloat(window.localStorage.getItem(STORAGE_KEY))
+    const stored = parseFloat(this.readStoredRate())
     if (!Number.isNaN(stored) && stored > 0 && this.hasRateTarget) {
       this.rateTarget.value = stored
     }
     this.update()
+  }
+
+  readStoredRate() {
+    try {
+      return window.localStorage.getItem(STORAGE_KEY)
+    } catch {
+      return null
+    }
+  }
+
+  storeRate(rate) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, rate.toString())
+    } catch {
+    }
   }
 
   update() {
@@ -25,8 +40,6 @@ export default class extends Controller {
     const hours = this.hasHoursValue ? this.hoursValue : 0
     const cost = rate * hours
     this.costTarget.textContent = formatter.format(cost)
-    if (rate > 0) {
-      window.localStorage.setItem(STORAGE_KEY, rate.toString())
-    }
+    if (rate > 0) this.storeRate(rate)
   }
 }

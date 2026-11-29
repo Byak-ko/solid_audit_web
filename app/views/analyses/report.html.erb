@@ -1,0 +1,269 @@
+<% content_for :title, "#{@analysis.project_name} — quality audit report" %>
+<%
+  principles   = %w[srp ocp lsp isp dip]
+  p_counts     = @analysis.violations.group(:principle).count
+  p_minutes    = @analysis.violations.group(:principle).sum(:remediation_minutes)
+  iso          = @analysis.iso25010.presence
+  plan         = @analysis.improvement_report.is_a?(Hash) ? @analysis.improvement_report : {}
+  actions      = Array(plan["actions"])
+  mi_low       = Metrics::MaintainabilityIndexMetric::MEDIUM_BAND
+  top_files    = @file_reports.first(25)
+  per_principle = 15
+  severity_rank = { "critical" => 3, "high" => 2, "medium" => 1, "low" => 0 }
+  violations_by_principle = principles.to_h do |pr|
+    rows = @violations.select { |v| v.principle == pr }.sort_by { |v| [ -severity_rank[v.severity].to_i, -v.remediation_minutes.to_i ] }
+    [ pr, @all_violations ? rows : rows.first(per_principle) ]
+  end
+  hidden_count = @violations.size - violations_by_principle.values.sum(&:size)
+  flags = ->(fr) { { "SQALE" => fr.flagged_by_sqale, "C&K" => fr.flagged_by_ck, "MI" => fr.flagged_by_mi, "Halstead" => fr.flagged_by_halstead }.select { |_, v| v }.keys }
+  hours = ->(minutes) { (minutes.to_i / 60.0).round(1) }
+%>
+
+<div class="report-toolbar" data-controller="print" data-print-auto-value="<%= @auto_print %>">
+  <%= link_to "← Back to the report", analysis_path(@analysis), class: "btn-row" %>
+  <div class="report-toolbar-actions">
+    <% if @all_violations %>
+      <%= link_to "Only the most severe violations", report_analysis_path(@analysis), class: "btn-row" %>
+    <% elsif hidden_count.positive? %>
+      <%= link_to "Include all #{@violations.size} violations", report_analysis_path(@analysis, violations: "all"), class: "btn-row" %>
+    <% end %>
+    <button type="button" class="btn-primary" data-action="print#print">Print / Save as PDF</button>
+  </div>
+</div>
+
+<main class="report-doc">
+  <header class="report-head">
+    <p class="report-eyebrow">SolidAudit · code quality audit report</p>
+    <h1 class="report-title"><%= @analysis.project_name %></h1>
+    <dl class="report-meta">
+      <div><dt>Source</dt><dd><%= @analysis.display_source %><%= " @ #{@analysis.commit_sha.first(10)}" if @analysis.commit_sha %></dd></div>
+      <div><dt>Analysed</dt><dd><%= @analysis.created_at.strftime("%d %b %Y, %H:%M") %></dd></div>
+      <div><dt>Files</dt><dd><%= @analysis.total_files %></dd></div>
+    </dl>
+  </header>
+
+  <table class="report-kpis">
+    <tr>
+      <td><span>Quality index</span><strong><%= @analysis.unified_quality_score || "—" %></strong><em>Grade <%= @analysis.unified_grade || "—" %></em></td>
+      <td><span>SQALE rating</span><strong><%= @analysis.rating || "—" %></strong><em>TDR <%= @analysis.tdr_percent&.round(1) %>%</em></td>
+      <td><span>Security</span><strong><%= @analysis.security_score || "—" %></strong><em><%= @analysis.security_rating %></em></td>
+      <td><span>Violations</span><strong><%= @analysis.total_violations %></strong><em><%= @analysis.debt_hours %> hrs to fix</em></td>
+    </tr>
+  </table>
+
+  <%# ── 1. Summary ─────────────────────────────────────────────────── %>
+  <section class="report-section">
+    <h2>1. Summary</h2>
+
+    <h3>Unified quality index</h3>
+    <table class="report-table">
+      <thead><tr><th>Methodology</th><th class="num">Score</th><th class="num">Weight</th><th class="num">Contribution</th></tr></thead>
+      <tbody>
+        <% @uqi_breakdown.each do |seg| %>
+          <tr><td><%= seg[:label] %></td><td class="num"><%= seg[:raw] %></td><td class="num"><%= (seg[:weight] * 100).round %>%</td><td class="num"><%= seg[:contribution] %></td></tr>
+        <% end %>
+        <tr class="report-total"><td>Unified quality index</td><td></td><td class="num">100%</td><td class="num"><%= @analysis.unified_quality_score %></td></tr>
+      </tbody>
+    </table>
+
+    <h3>SOLID violations by principle</h3>
+    <table class="report-table">
+      <thead><tr><th>Principle</th><th class="num">Violations</th><th class="num">Remediation, hrs</th></tr></thead>
+      <tbody>
+        <% principles.each do |pr| %>
+          <tr><td><%= pr.upcase %></td><td class="num"><%= p_counts[pr].to_i %></td><td class="num"><%= hours.(p_minutes[pr]) %></td></tr>
+        <% end %>
+        <tr class="report-total"><td>Total</td><td class="num"><%= @analysis.total_violations %></td><td class="num"><%= @analysis.debt_hours %></td></tr>
+      </tbody>
+    </table>
+
+    <% if @comparison %>
+      <h3>Change since the previous run (<%= @previous_analysis.created_at.strftime("%d %b %Y") %>)</h3>
+      <table class="report-table">
+        <thead><tr><th>Metric</th><th class="num">Previous</th><th class="num">Current</th><th class="num">Change</th></tr></thead>
+        <tbody>
+          <% @comparison.each do |row| %>
+            <tr>
+              <td><%= row[:label] %></td>
+              <td class="num"><%= row[:previous] %><%= row[:unit] %></td>
+              <td class="num"><%= row[:current] %><%= row[:unit] %></td>
+              <td class="num"><%= row[:direction] == :flat ? "—" : "#{row[:delta].positive? ? '+' : ''}#{row[:delta]}#{row[:unit]} (#{row[:direction] == :up ? 'better' : 'worse'})" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+
+  </section>
+
+  <%# ── 2. Quality model ──────────────────────────────────────────── %>
+  <section class="report-section">
+    <h2>2. Quality model</h2>
+
+    <% if iso.is_a?(Hash) && iso["scores"].present? %>
+      <h3>ISO/IEC 25010 quality profile</h3>
+      <div class="report-split">
+        <div class="report-chart report-chart--square"
+             data-controller="chart" data-chart-type-value="radar"
+             data-chart-data-value="<%= { labels: iso["scores"].keys.map { |k| iso.dig("labels", k) || k.humanize }, values: iso["scores"].values }.to_json %>">
+          <canvas data-chart-target="canvas"></canvas>
+        </div>
+        <table class="report-table">
+          <thead><tr><th>Characteristic</th><th class="num">Score</th></tr></thead>
+          <tbody>
+            <% iso["scores"].each do |key, score| %>
+              <tr><td><%= iso.dig("labels", key) || key.humanize %></td><td class="num"><%= score %></td></tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <% if iso["weakest"] %>
+        <p class="report-note">Weakest characteristic: <strong><%= iso.dig("labels", iso["weakest"]) || iso["weakest"].humanize %></strong> (<%= iso["weakest_score"] %>/100). <%= iso["explanation"] %></p>
+      <% end %>
+    <% end %>
+
+    <h3>Methodology scores</h3>
+    <table class="report-table">
+      <thead><tr><th>Methodology</th><th class="num">Score, 0–100</th></tr></thead>
+      <tbody>
+        <tr><td>SQALE (technical debt ratio)</td><td class="num"><%= @methodology_scores[:sqale] %></td></tr>
+        <tr><td>C&amp;K thresholds</td><td class="num"><%= @methodology_scores[:ck] %></td></tr>
+        <tr><td>Maintainability Index</td><td class="num"><%= @methodology_scores[:mi] %></td></tr>
+        <tr><td>Halstead health</td><td class="num"><%= @methodology_scores[:halstead] %></td></tr>
+      </tbody>
+    </table>
+
+    <% if @analysis.mood_mhf || @analysis.mood_mif || @analysis.mood_cof %>
+      <p class="report-note">
+        MOOD: method hiding factor <%= @analysis.mood_mhf ? "#{(@analysis.mood_mhf * 100).round}%" : "—" %>,
+        method inheritance factor <%= @analysis.mood_mif ? "#{(@analysis.mood_mif * 100).round}%" : "—" %>,
+        coupling factor <%= @analysis.mood_cof ? "#{(@analysis.mood_cof * 100).round}%" : "—" %>.
+      </p>
+    <% end %>
+
+    <% if @consensus_files.any? %>
+      <h3>Files flagged by more than one methodology</h3>
+      <table class="report-table">
+        <thead><tr><th>File</th><th class="num">Methods</th><th>Flagged by</th></tr></thead>
+        <tbody>
+          <% @consensus_files.each do |fr| %>
+            <tr><td class="path"><%= fr.file_path %></td><td class="num"><%= fr.consensus_count %></td><td><%= flags.(fr).join(", ") %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+
+    <h3>Ten most expensive files, hours of remediation</h3>
+    <div class="report-chart" data-controller="chart" data-chart-type-value="bar"
+         data-chart-data-value="<%= @file_reports.first(10).map { |f| { label: f.file_path.split('/').last(2).join('/'), value: hours.(f.debt_minutes) } }.to_json %>">
+      <canvas data-chart-target="canvas"></canvas>
+    </div>
+  </section>
+
+  <%# ── 3. Files ───────────────────────────────────────────────────── %>
+  <section class="report-section report-section--break">
+    <h2>3. Files with the most technical debt</h2>
+    <p class="report-note">
+      <%= top_files.size %> of <%= @file_reports.size %> files, ordered by estimated remediation time.
+      MI below <%= mi_low %> marks a file that is hard to maintain.
+    </p>
+    <table class="report-table report-table--dense">
+      <thead>
+        <tr><th>File</th><th class="num">LOC</th><th class="num">WMC</th><th class="num">CBO</th><th class="num">LCOM4</th><th class="num">DIT</th><th class="num">RFC</th><th class="num">MI</th><th class="num">Debt, h</th></tr>
+      </thead>
+      <tbody>
+        <% top_files.each do |fr| %>
+          <tr>
+            <td class="path"><%= fr.file_path %></td>
+            <td class="num"><%= fr.loc %></td><td class="num"><%= fr.wmc %></td><td class="num"><%= fr.cbo %></td>
+            <td class="num"><%= fr.lcom4 %></td><td class="num"><%= fr.dit %></td><td class="num"><%= fr.rfc %></td>
+            <td class="num <%= 'report-bad' if fr.mi.to_f.positive? && fr.mi.to_f < mi_low %>"><%= fr.mi&.round(1) %></td>
+            <td class="num"><%= hours.(fr.debt_minutes) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+
+  <%# ── 4. Violations ──────────────────────────────────────────────── %>
+  <section class="report-section report-section--break">
+    <h2>4. SOLID violations</h2>
+    <p class="report-note">
+      <% if hidden_count.positive? %>
+        Up to <%= per_principle %> most severe violations per principle (<%= @violations.size - hidden_count %> of <%= @violations.size %>); the remaining <%= hidden_count %> are less severe or cheaper to fix.
+      <% else %>
+        All <%= @violations.size %> violations.
+      <% end %>
+    </p>
+    <% principles.each do |pr| %>
+      <% rows = violations_by_principle[pr] %>
+      <% next if rows.empty? %>
+      <% total = p_counts[pr].to_i %>
+      <h3><%= pr.upcase %> — <%= total %> violation<%= "s" if total != 1 %><%= ", #{rows.size} most severe shown" if rows.size < total %></h3>
+      <table class="report-table report-table--dense">
+        <thead><tr><th>Severity</th><th>Class</th><th>File</th><th>Finding</th><th class="num">Fix, h</th></tr></thead>
+        <tbody>
+          <% rows.each do |v| %>
+            <tr>
+              <td><span class="report-sev report-sev--<%= v.severity %>"><%= v.severity %></span></td>
+              <td class="path"><%= v.class_name %></td>
+              <td class="path"><%= v.file_report.file_path %></td>
+              <td><%= v.description %></td>
+              <td class="num"><%= v.remediation_hours %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </section>
+
+  <%# ── 5. Security ────────────────────────────────────────────────── %>
+  <section class="report-section">
+    <h2>5. Security findings</h2>
+    <% if @security_findings.empty? %>
+      <p class="report-note">No security findings.</p>
+    <% else %>
+      <% penalties = Quality::ComponentScores::SECURITY_PENALTIES %>
+      <p class="report-note">Security score <%= @analysis.security_score %>/100 (<%= @analysis.security_rating %>): −<%= penalties[:critical] %> per critical, −<%= penalties[:high] %> per high, −<%= penalties[:medium] %> per medium finding, floored at <%= Quality::ComponentScores::SECURITY_FLOOR %>.</p>
+      <table class="report-table report-table--dense">
+        <thead><tr><th>Severity</th><th>Kind</th><th>Location</th><th>Finding</th></tr></thead>
+        <tbody>
+          <% @security_findings.each do |f| %>
+            <tr>
+              <td><span class="report-sev report-sev--<%= f.severity %>"><%= f.severity %></span></td>
+              <td><%= f.kind_label %></td>
+              <td class="path"><%= f.file_report.file_path %><%= ":#{f.line}" if f.line %></td>
+              <td><%= f.description %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </section>
+
+  <%# ── 6. Action plan ─────────────────────────────────────────────── %>
+  <% if actions.any? %>
+    <section class="report-section">
+      <h2>6. Action plan</h2>
+      <% if plan["projected_rating"] && plan["current_rating"] && plan["projected_rating"] != plan["current_rating"] %>
+        <p class="report-note">The first three actions move the SQALE rating from <%= plan["current_rating"] %> to <%= plan["projected_rating"] %>.</p>
+      <% end %>
+      <table class="report-table">
+        <thead><tr><th class="num">#</th><th>Action</th><th class="num">Findings</th><th class="num">Effort, h</th><th class="num">Debt removed</th></tr></thead>
+        <tbody>
+          <% actions.each_with_index do |a, i| %>
+            <tr>
+              <td class="num"><%= i + 1 %></td>
+              <td><strong><%= a["title"] %></strong><br><span class="report-muted"><%= a["description"] %></span></td>
+              <td class="num"><%= a["count"] %></td>
+              <td class="num"><%= a["effort_hours"] %></td>
+              <td class="num"><%= a["impact_pct"] || a["rating_points"] %>%</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </section>
+  <% end %>
+
+  <footer class="report-foot">Generated by SolidAudit on <%= Time.current.strftime("%d %b %Y, %H:%M") %>.</footer>
+</main>

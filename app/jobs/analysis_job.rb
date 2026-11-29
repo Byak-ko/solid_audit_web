@@ -3,7 +3,7 @@ class AnalysisJob < ApplicationJob
 
   def perform(analysis_id)
     analysis = Analysis.find(analysis_id)
-    Rails.logger.info "[AnalysisJob] Starting analysis ##{analysis.id} for #{analysis.github_url} | pid=#{Process.pid} thread=#{Thread.current.object_id}"
+    Rails.logger.info "[AnalysisJob] Starting analysis ##{analysis.id} for #{analysis.display_source} | pid=#{Process.pid} thread=#{Thread.current.object_id}"
     started_at = Time.current
 
     analysis.update!(status: :running, current_step: "cloning", files_processed: 0)
@@ -17,25 +17,25 @@ class AnalysisJob < ApplicationJob
     broadcast_completion(analysis)
   rescue SourceFetcher::FetchError => e
     Rails.logger.error "[AnalysisJob] FETCH FAILED for analysis ##{analysis_id}: #{e.message}"
-    analysis&.update!(status: :failed, error_message: e.message, current_step: nil)
-    broadcast_completion(analysis) if analysis
+    mark_failed(analysis, e.message)
   rescue StandardError, SystemStackError, NoMemoryError, ScriptError => e
     elapsed = analysis ? (Time.current - started_at rescue "?") : "?"
     Rails.logger.error "[AnalysisJob] FAILED analysis ##{analysis_id} after #{elapsed}s: #{e.class}: #{e.message}"
     Rails.logger.error "[AnalysisJob] Backtrace:\n#{e.backtrace&.first(20)&.join("\n")}"
-    analysis&.update!(status: :failed, error_message: "Analysis failed: #{e.class}: #{e.message}", current_step: nil)
-    broadcast_completion(analysis) if analysis
+    mark_failed(analysis, "Analysis failed: #{e.class}: #{e.message}")
   end
 
   private
 
+  def mark_failed(analysis, message)
+    return unless analysis
+
+    analysis.update_columns(status: Analysis.statuses[:failed], error_message: message, current_step: nil, updated_at: Time.current)
+    broadcast_completion(analysis)
+  end
+
   def broadcast_completion(analysis)
-    Turbo::StreamsChannel.broadcast_replace_to(
-      "analysis_#{analysis.id}",
-      target: "analysis_progress",
-      partial: "analyses/progress",
-      locals: { analysis: analysis }
-    )
+    Turbo::StreamsChannel.broadcast_refresh_to("analysis_#{analysis.id}")
   rescue => e
     Rails.logger.warn "[AnalysisJob] Final broadcast failed: #{e.message}"
   end

@@ -1,28 +1,29 @@
 <div class="auth-container">
   <div class="auth-card">
-    <h2 class="auth-title">Create an account</h2>
+    <h1 class="auth-title">Create an account</h1>
+    <p class="auth-lede">Keep your reports, compare runs over time, and bookmark repositories.</p>
 
-    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), class: "space-y-5") do |f| %>
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-4" }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
 
       <div>
-        <%= f.label :email, class: "form-label" %>
+        <%= f.label :email, "Email", class: "form-label" %>
         <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-input" %>
       </div>
 
       <div>
-        <%= f.label :password, class: "form-label" %>
-        <%= f.password_field :password, autocomplete: "new-password", class: "form-input" %>
-        <p class="form-hint"><%= @minimum_password_length %> characters minimum</p>
+        <%= f.label :password, "Password", class: "form-label" %>
+        <%= f.password_field :password, autocomplete: "new-password", "aria-describedby": "password-hint", class: "form-input" %>
+        <p class="form-hint" id="password-hint">At least <%= @minimum_password_length %> characters.</p>
       </div>
 
       <div>
-        <%= f.label :password_confirmation, class: "form-label" %>
+        <%= f.label :password_confirmation, "Confirm password", class: "form-label" %>
         <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-input" %>
       </div>
 
-      <div>
-        <%= f.submit "Sign up", class: "form-submit" %>
+      <div class="pt-1">
+        <%= f.submit "Create account", class: "form-submit" %>
       </div>
     <% end %>
 

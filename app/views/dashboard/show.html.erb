@@ -1,99 +1,148 @@
-<div class="mb-8">
-  <h1 class="page-title">Dashboard</h1>
-  <p class="page-subtitle">Your code quality overview</p>
+<% content_for :title, "Dashboard — SolidAudit" %>
+<div class="page-head">
+  <div>
+    <p class="page-eyebrow">Overview</p>
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">
+      How the projects you have analysed are trending, and what to pick up next.
+    </p>
+  </div>
+  <%= link_to "New analysis", root_path, class: "btn-primary" %>
 </div>
 
-<div class="stats-grid">
-  <div class="stat-card">
-    <p class="stat-label">Total Analyses</p>
-    <p class="stat-value"><%= @total_analyses %></p>
+<% if @total_analyses.zero? %>
+  <div class="empty-state">
+    <span class="empty-state-icon">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5V13m5 6.5V8.5m5 11V5m5 14.5v-7.5" />
+      </svg>
+    </span>
+    <h2 class="empty-state-title">Nothing measured yet</h2>
+    <p class="empty-state-text">
+      Run your first analysis and this page will start tracking quality, technical debt
+      and security across every project you audit.
+    </p>
+    <%= link_to "Analyse a repository", root_path, class: "btn-primary mt-5" %>
   </div>
-  <div class="stat-card">
-    <p class="stat-label">Average Rating</p>
-    <p class="stat-value"><%= @average_rating %></p>
-  </div>
-  <div class="stat-card">
-    <p class="stat-label">Average Quality Index</p>
-    <p class="stat-value"><%= @average_uqi %><% if @average_uqi != "N/A" %><span class="text-lg text-gray-400 font-bold">/100</span><% end %></p>
-  </div>
-  <div class="stat-card">
-    <p class="stat-label">Most Problematic Principle</p>
-    <p class="stat-value"><%= @most_problematic %></p>
-  </div>
-</div>
-
-<% if @uqi_history.any? %>
-  <div class="card mb-8">
-    <h3 class="chart-title">Unified Quality Index Trend (Last 10 Analyses)</h3>
-    <div data-controller="chart" data-chart-type-value="line" data-chart-data-value="<%= @uqi_history.reverse.map { |name, uqi| { label: name, value: uqi } }.to_json %>">
-      <canvas data-chart-target="canvas" class="max-h-72"></canvas>
+<% else %>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <p class="stat-label">Analyses run</p>
+      <p class="stat-value"><%= @total_analyses %></p>
+      <p class="stat-hint">Completed successfully</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Average quality index</p>
+      <p class="stat-value">
+        <%= @average_uqi %><% if @average_uqi != "N/A" %><span class="stat-unit">/100</span><% end %>
+      </p>
+      <p class="stat-hint">All methodologies combined</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Average SQALE rating</p>
+      <p class="stat-value stat-value--text"><%= @average_rating %></p>
+      <p class="stat-hint">Debt ratio grade, A&ndash;E</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Most broken principle</p>
+      <p class="stat-value stat-value--text"><%= @most_problematic %></p>
+      <p class="stat-hint">Most frequent violation type</p>
     </div>
   </div>
-<% end %>
 
-<% if @tdr_history.any? %>
-  <div class="card mb-8">
-    <h3 class="chart-title">TDR% Trend (Last 10 Analyses)</h3>
-    <div data-controller="chart" data-chart-type-value="line" data-chart-data-value="<%= @tdr_history.reverse.map { |name, tdr| { label: name, value: tdr } }.to_json %>">
-      <canvas data-chart-target="canvas" class="max-h-72"></canvas>
-    </div>
-  </div>
-<% end %>
+  <% if @uqi_history.any? || @tdr_history.any? %>
+    <div class="charts-grid">
+      <% if @uqi_history.any? %>
+        <div class="card">
+          <h2 class="chart-title">Quality index over time</h2>
+          <p class="chart-note">Last <%= @uqi_history.size %> analyses, oldest first. Higher is better.</p>
+          <div data-controller="chart"
+               data-chart-type-value="line"
+               data-chart-series-value="uqi"
+               data-chart-data-value="<%= @uqi_history.reverse.map { |name, uqi| { label: name, value: uqi } }.to_json %>">
+            <canvas data-chart-target="canvas" class="chart-canvas"></canvas>
+          </div>
+        </div>
+      <% end %>
 
-<div class="two-col-grid">
-  <div class="list-panel">
-    <div class="list-panel-header">
-      <h3 class="list-panel-title">Saved Repositories</h3>
+      <% if @tdr_history.any? %>
+        <div class="card">
+          <h2 class="chart-title">Technical debt ratio over time</h2>
+          <p class="chart-note">Share of the rebuild cost that is debt. Lower is better.</p>
+          <div data-controller="chart"
+               data-chart-type-value="line"
+               data-chart-series-value="tdr"
+               data-chart-data-value="<%= @tdr_history.reverse.map { |name, tdr| { label: name, value: tdr } }.to_json %>">
+            <canvas data-chart-target="canvas" class="chart-canvas"></canvas>
+          </div>
+        </div>
+      <% end %>
     </div>
-    <% if @saved_repositories.any? %>
-      <div class="divide-y">
+  <% end %>
+
+  <div class="two-col-grid">
+    <div class="list-panel">
+      <div class="list-panel-header">
+        <h2 class="list-panel-title">Saved repositories</h2>
+        <% if @saved_repositories.any? %>
+          <span class="list-panel-count"><%= @saved_repositories.size %></span>
+        <% end %>
+      </div>
+      <% if @saved_repositories.any? %>
         <% @saved_repositories.each do |repo| %>
           <div class="list-panel-row">
-            <div>
+            <div class="min-w-0">
               <p class="list-panel-name"><%= repo.name %></p>
-              <p class="list-panel-meta">Last analyzed: <%= repo.last_analyzed_at&.strftime("%b %d, %Y") || "Never" %></p>
+              <p class="list-panel-meta">
+                <%= repo.last_analyzed_at ? "Last run #{repo.last_analyzed_at.strftime('%d %b %Y')}" : "Never analysed" %>
+              </p>
             </div>
             <div class="list-panel-actions">
               <%= form_with url: analyses_path, method: :post, class: "inline" do |f| %>
                 <%= f.hidden_field :github_url, value: repo.github_url %>
-                <%= f.submit "Re-analyze", class: "btn-link-transparent" %>
+                <%= f.submit "Re-run", class: "btn-row" %>
               <% end %>
-              <%= link_to "Remove", saved_repository_path(repo), data: { turbo_method: :delete, turbo_confirm: "Remove this repository?" }, class: "btn-link-red" %>
+              <%= link_to "Remove", saved_repository_path(repo),
+                    data: { turbo_method: :delete, turbo_confirm: "Remove #{repo.name} from your saved repositories?" },
+                    class: "btn-row hover:text-brick-600" %>
             </div>
           </div>
         <% end %>
-      </div>
-    <% else %>
-      <div class="list-panel-empty">No saved repositories yet</div>
-    <% end %>
-  </div>
-
-  <div class="list-panel">
-    <div class="list-panel-header">
-      <h3 class="list-panel-title">Recent Analyses</h3>
+      <% else %>
+        <p class="list-panel-empty">
+          Save a repository from any results page to re-run it in one click.
+        </p>
+      <% end %>
     </div>
-    <% if @recent_analyses.any? %>
-      <div class="divide-y">
+
+    <div class="list-panel">
+      <div class="list-panel-header">
+        <h2 class="list-panel-title">Recent analyses</h2>
+        <%= link_to "View all", analyses_path, class: "btn-link text-[0.8125rem]" %>
+      </div>
+      <% if @recent_analyses.any? %>
         <% @recent_analyses.each do |analysis| %>
           <div class="list-panel-row">
-            <div>
+            <div class="min-w-0">
               <p class="list-panel-name"><%= analysis.project_name %></p>
-              <p class="list-panel-meta"><%= analysis.created_at.strftime("%b %d, %Y %H:%M") %></p>
+              <p class="list-panel-meta"><%= analysis.created_at.strftime("%d %b %Y, %H:%M") %></p>
             </div>
             <div class="list-panel-actions">
               <% if analysis.completed? && analysis.unified_quality_score %>
-                <span class="rating-badge-sm rating-badge-sm--<%= analysis.unified_grade %>" title="Unified Quality Index"><%= analysis.unified_quality_score %></span>
+                <span class="rating-badge-sm rating-badge-sm--<%= analysis.unified_grade %>"
+                      title="Unified Quality Index"><%= analysis.unified_quality_score %></span>
               <% end %>
               <% if analysis.completed? && analysis.rating %>
-                <span class="rating-badge-sm rating-badge-sm--<%= analysis.rating %>"><%= analysis.rating %></span>
+                <span class="rating-badge-sm rating-badge-sm--<%= analysis.rating %>"
+                      title="SQALE rating"><%= analysis.rating %></span>
               <% end %>
-              <%= link_to "Details", analysis_path(analysis), class: "btn-link" %>
+              <%= link_to "Open", analysis_path(analysis), class: "btn-row" %>
             </div>
           </div>
         <% end %>
-      </div>
-    <% else %>
-      <div class="list-panel-empty">No analyses yet</div>
-    <% end %>
+      <% else %>
+        <p class="list-panel-empty">No analyses yet.</p>
+      <% end %>
+    </div>
   </div>
-</div>
+<% end %>

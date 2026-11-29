@@ -1,57 +1,92 @@
-/* Form elements */
+/* ───────────────────────────────────────────────────────────────────────────
+   Form controls and the authentication screens.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.form-input,
+.form-input-lg {
+  @apply w-full bg-white text-gray-900 border border-gray-300 rounded-field
+         placeholder:text-gray-400
+         hover:border-gray-400
+         focus:border-petrol-500 focus:outline-none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.form-input:focus,
+.form-input-lg:focus {
+  box-shadow: inset 0 0 0 1px var(--color-petrol-500);
+}
 
 .form-input {
-  @apply w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 px-4 py-2.5 border;
+  @apply h-10 px-3 text-sm;
 }
 
 .form-input-lg {
-  @apply w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-lg px-4 py-3 border;
+  @apply h-12 px-3.5 text-[0.9375rem] font-mono;
 }
 
 .form-label {
-  @apply block text-sm font-medium text-gray-700 mb-1;
+  @apply block text-[0.8125rem] font-medium text-gray-700 mb-1.5;
 }
 
 .form-hint {
-  @apply mt-1 text-xs text-gray-400;
+  @apply mt-1.5 text-xs text-gray-500;
 }
 
 .form-checkbox {
-  @apply rounded border-gray-300 text-indigo-600 focus:ring-indigo-500;
+  @apply w-4 h-4 rounded-[3px] border-gray-300 text-petrol-600
+         focus:ring-petrol-500 focus:ring-offset-0;
 }
 
 .form-submit {
-  @apply w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 cursor-pointer;
+  @apply w-full inline-flex items-center justify-center h-10 px-4
+         text-sm font-medium text-white bg-petrol-700 border border-petrol-700
+         rounded-field cursor-pointer
+         hover:bg-petrol-800 hover:border-petrol-800
+         disabled:opacity-50 disabled:pointer-events-none;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
 }
 
+.form-submit:active {
+  transform: translateY(1px);
+}
+
+/* Validation ------------------------------------------------------------ */
+
 .form-errors {
-  @apply rounded-md bg-red-50 p-4 border border-red-200 mb-4;
+  @apply rounded-panel bg-brick-50 border border-brick-200 px-4 py-3 mb-5;
 }
 
 .form-errors-title {
-  @apply text-sm font-medium text-red-800;
+  @apply text-[0.8125rem] font-semibold text-brick-700;
 }
 
 .form-errors-list {
-  @apply mt-2 text-sm text-red-700 list-disc list-inside;
+  @apply mt-1.5 text-[0.8125rem] text-brick-700 list-disc list-inside space-y-0.5;
 }
 
+/* Auth screens ---------------------------------------------------------- */
+
 .auth-container {
-  @apply max-w-md mx-auto;
+  @apply max-w-[25rem] mx-auto py-6;
 }
 
 .auth-card {
-  @apply bg-white rounded-2xl shadow-lg p-8;
+  @apply bg-white border border-gray-200 rounded-panel p-7;
 }
 
 .auth-title {
-  @apply text-2xl font-bold text-gray-900 text-center mb-6;
+  @apply text-xl font-semibold tracking-[-0.02em] text-gray-900;
+}
+
+.auth-lede {
+  @apply mt-1.5 mb-6 text-[0.8125rem] text-gray-500;
 }
 
 .auth-links {
-  @apply mt-6 text-center text-sm text-gray-500;
+  @apply mt-6 pt-5 border-t border-gray-200 text-center text-[0.8125rem] text-gray-500;
 }
 
 .auth-link {
-  @apply text-indigo-600 hover:text-indigo-800;
+  @apply font-medium text-petrol-600 hover:text-petrol-800;
+  transition: color 140ms ease;
 }
