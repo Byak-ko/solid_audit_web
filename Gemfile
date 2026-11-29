@@ -47,16 +47,13 @@ gem "devise"
 
 # Code analysis
 gem "parser"
-gem "rubocop-ast"
 
 # Git operations
 gem "git"
 
 # ZIP archive extraction for uploaded source bundles
-gem "rubyzip", "~> 2.4"
+gem "rubyzip", "~> 3.4"
 
-# HTTP client for AI API
-gem "faraday"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
