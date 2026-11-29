@@ -1,0 +1,65 @@
+<% content_for :title, "Research – SolidAudit" %>
+<div class="page-head">
+  <div>
+    <p class="page-eyebrow">Research</p>
+    <h1 class="page-title">Experiments</h1>
+    <p class="page-subtitle">
+      Run a set of repositories through the analyser and test how the quality index behaves:
+      which components drive it, how stable the ranking is, and how well the thresholds fit real code.
+    </p>
+  </div>
+  <div class="exp-head-actions">
+    <%= button_to "Open thesis results", import_thesis_experiments_path, class: "btn-outline", form_class: "inline",
+          title: "Recompute the experiment from the frozen dataset used in the thesis" %>
+    <%= link_to "New experiment", new_experiment_path, class: "btn-primary" %>
+  </div>
+</div>
+
+<% if @experiments.empty? %>
+  <div class="empty-state">
+    <span class="empty-state-icon">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 3.5h6M10 3.5v6L4.8 18a1.6 1.6 0 0 0 1.4 2.5h11.6a1.6 1.6 0 0 0 1.4-2.5L14 9.5v-6" /><path d="M7.5 14.5h9" />
+      </svg>
+    </span>
+    <h2 class="empty-state-title">No experiments yet</h2>
+    <p class="empty-state-text">
+      Open the thesis results to see the full experiment in seconds, or start a new one
+      with your own list of GitHub repositories.
+    </p>
+    <div class="exp-empty-actions">
+      <%= button_to "Open thesis results", import_thesis_experiments_path, class: "btn-outline", form_class: "inline" %>
+      <%= link_to "Repeat on the thesis sample", new_experiment_path(preset: "thesis"), class: "btn-primary" %>
+    </div>
+  </div>
+<% else %>
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Experiment</th>
+          <th>Status</th>
+          <th class="right">Repositories</th>
+          <th class="right">Files</th>
+          <th>Started</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @experiments.each do |experiment| %>
+          <tr>
+            <td class="primary">
+              <%= link_to experiment.name, experiment_path(experiment), class: "exp-link" %>
+              <% if experiment.source == "imported" %><span class="exp-tag">frozen dataset</span><% end %>
+            </td>
+            <td><%= experiment_status_badge(experiment) %></td>
+            <td class="right num"><%= experiment.projects.size %></td>
+            <td class="right num"><%= experiment.dataset ? number_with_delimiter(experiment.total_files, delimiter: ",") : "–" %></td>
+            <td class="muted"><%= experiment.created_at.strftime("%d %b %Y, %H:%M") %></td>
+            <td class="right"><%= link_to "Open", experiment_path(experiment), class: "btn-row" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

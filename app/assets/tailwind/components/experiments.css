@@ -1,0 +1,161 @@
+/* Research experiments: list, launch form and report. */
+
+.exp-head-actions,
+.exp-empty-actions {
+  @apply flex flex-wrap items-center gap-2.5;
+}
+
+.exp-empty-actions {
+  @apply justify-center mt-5;
+}
+
+.exp-link {
+  @apply text-gray-900 font-medium hover:text-petrol-600 underline-offset-2 hover:underline;
+}
+
+.exp-tag {
+  @apply ml-2 inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5
+         text-[0.6875rem] font-medium text-gray-500;
+}
+
+.exp-form {
+  @apply max-w-3xl;
+}
+
+.exp-form-card {
+  @apply flex flex-col gap-6;
+}
+
+.exp-label-row {
+  @apply flex items-baseline justify-between gap-3;
+}
+
+.exp-presets {
+  @apply text-[0.8125rem] text-gray-500;
+}
+
+.exp-textarea {
+  @apply font-mono text-[0.8125rem] leading-6 min-h-80;
+}
+
+.exp-advanced summary {
+  @apply cursor-pointer text-sm font-medium text-gray-700 select-none;
+}
+
+.exp-settings-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4;
+}
+
+.exp-form-actions {
+  @apply flex flex-wrap items-center gap-4 sm:col-span-2;
+}
+
+.exp-queue {
+  @apply mt-8 bg-white border border-gray-200 rounded-panel divide-y divide-gray-100;
+}
+
+.exp-queue-item {
+  @apply flex items-center gap-3 px-4 py-2.5 text-sm;
+}
+
+.exp-queue-dot {
+  @apply h-2 w-2 shrink-0 rounded-full bg-gray-300;
+}
+
+.exp-queue-name {
+  @apply font-medium text-gray-900;
+}
+
+.exp-queue-ref {
+  @apply font-mono text-xs text-gray-500 truncate;
+}
+
+.exp-queue-state {
+  @apply ml-auto text-xs text-gray-500;
+}
+
+.exp-queue-item--done .exp-queue-dot { @apply bg-moss-500; }
+.exp-queue-item--current .exp-queue-dot { @apply bg-petrol-500 animate-pulse; }
+.exp-queue-item--current .exp-queue-state { @apply text-petrol-600 font-medium; }
+.exp-queue-item--failed .exp-queue-dot { @apply bg-brick-500; }
+.exp-queue-item--failed .exp-queue-state { @apply text-brick-600; }
+.exp-queue-item--waiting .exp-queue-name { @apply text-gray-500; }
+
+.exp-failures {
+  @apply mt-4 text-left text-sm text-gray-600 list-disc pl-5;
+}
+
+.exp-note {
+  @apply mb-6 rounded-panel border px-4 py-3 text-sm;
+}
+
+.exp-note--ok   { @apply border-moss-200 bg-moss-50 text-moss-700; }
+.exp-note--warn { @apply border-ochre-200 bg-ochre-50 text-ochre-700; }
+
+.exp-explain {
+  @apply mb-5 max-w-3xl text-sm leading-6 text-gray-600;
+}
+
+.exp-hypotheses {
+  @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mb-9;
+}
+
+.exp-hypothesis {
+  @apply bg-white border border-gray-200 rounded-panel p-4 flex flex-col gap-2;
+}
+
+.exp-hypothesis-head {
+  @apply flex items-center justify-between;
+}
+
+.exp-hypothesis-code {
+  @apply font-mono text-sm font-semibold text-gray-900;
+}
+
+.exp-verdict {
+  @apply rounded-full border px-2.5 py-0.5 text-xs font-semibold;
+}
+
+.exp-verdict--yes { @apply border-moss-200 bg-moss-50 text-moss-700; }
+.exp-verdict--no  { @apply border-clay-200 bg-clay-50 text-clay-700; }
+
+.exp-hypothesis-title {
+  @apply text-[0.9375rem] font-semibold leading-snug text-gray-900;
+}
+
+.exp-hypothesis-evidence {
+  @apply text-sm leading-6 text-gray-700 num;
+}
+
+.exp-hypothesis-criterion {
+  @apply mt-auto pt-2 border-t border-gray-100 text-xs leading-5 text-gray-500;
+}
+
+.exp-chart {
+  @apply relative mt-2;
+}
+
+.exp-heatmap {
+  @apply w-full border-collapse text-xs num;
+}
+
+.exp-heatmap th {
+  @apply px-1.5 py-1.5 font-medium text-gray-600 whitespace-nowrap;
+}
+
+.exp-heatmap tbody th {
+  @apply text-right pr-3;
+}
+
+.exp-heatmap td {
+  @apply h-9 min-w-11 text-center border border-white;
+}
+
+.exp-danger {
+  @apply mt-5 pt-4 border-t border-gray-100;
+}
+
+.data-table td.num,
+.data-table td .num {
+  @apply whitespace-nowrap;
+}

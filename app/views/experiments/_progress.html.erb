@@ -1,0 +1,41 @@
+<div class="progress-container">
+  <div class="progress-head">
+    <p class="page-eyebrow">Experiment in progress</p>
+    <h1 class="progress-title"><%= experiment.name %></h1>
+    <p class="progress-lede">
+      <% if experiment.analyzing? %>
+        All repositories are collected. Computing the series of the experiment&hellip;
+      <% else %>
+        Each repository is analysed in turn. This page updates itself, and the finished reports already appear in your history.
+      <% end %>
+    </p>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-meta">
+      <span class="progress-meta-label">
+        <%= experiment.analyzing? ? "Analysing the dataset" : "#{experiment.projects_done} of #{experiment.projects.size} repositories collected" %>
+      </span>
+      <span class="progress-percent-text"><%= experiment.progress_percent %>%</span>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" style="width: <%= experiment.progress_percent %>%"></div>
+    </div>
+  </div>
+
+  <% if experiment.source == "collected" %>
+    <ol class="exp-queue">
+      <% experiment.projects.each_with_index do |project, i| %>
+        <% state = experiment.project_state(i) %>
+        <li class="exp-queue-item exp-queue-item--<%= state %>">
+          <span class="exp-queue-dot"></span>
+          <span class="exp-queue-name"><%= project["name"] %></span>
+          <span class="exp-queue-ref"><%= project["ref"].presence || "default branch" %></span>
+          <span class="exp-queue-state">
+            <%= { done: "done", current: "analysing…", waiting: "waiting", failed: "failed" }[state] %>
+          </span>
+        </li>
+      <% end %>
+    </ol>
+  <% end %>
+</div>

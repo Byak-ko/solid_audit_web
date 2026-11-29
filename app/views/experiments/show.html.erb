@@ -1,0 +1,353 @@
+<% content_for :title, "#{@experiment.name} – SolidAudit" %>
+<% if @experiment.running? %>
+  <%= turbo_stream_from "experiment_#{@experiment.id}" %>
+  <div data-controller="analysis-status" data-analysis-status-url-value="<%= experiment_path(@experiment, format: :json) %>">
+    <%= render "experiments/progress", experiment: @experiment %>
+  </div>
+<% elsif @experiment.failed? %>
+  <div class="analysis-failed-container">
+    <h1 class="failed-title">The experiment could not finish</h1>
+    <p class="failed-message">Repositories that were analysed are still available in your history.</p>
+    <% if @experiment.error_message.present? %><p class="failed-detail"><%= @experiment.error_message %></p><% end %>
+    <% if @experiment.failures.any? %>
+      <ul class="exp-failures">
+        <% @experiment.failures.each do |f| %><li><b><%= f["name"] %></b>: <%= f["error"] %></li><% end %>
+      </ul>
+    <% end %>
+    <div class="exp-empty-actions">
+      <%= link_to "Edit and try again", new_experiment_path(from: @experiment.id), class: "btn-primary" %>
+      <%= link_to "All experiments", experiments_path, class: "btn-outline" %>
+    </div>
+  </div>
+<% else %>
+  <% r = @result %>
+  <% meta = r[:meta] %>
+  <div class="results-header">
+    <div class="min-w-0">
+      <p class="page-eyebrow">Experiment</p>
+      <h1 class="results-title"><%= @experiment.name %></h1>
+      <p class="results-subtitle">
+        <span><%= meta[:projects] %> repositories &middot; <%= number_with_delimiter(@experiment.total_files, delimiter: ",") %> files &middot;
+          <%= number_with_delimiter(@experiment.total_loc, delimiter: ",") %> lines of code</span>
+        <span class="results-dot"></span>
+        <span>dataset of <%= Time.zone.parse(meta[:dataset_created_at].to_s)&.strftime("%d %b %Y") %>, analyser <code><%= meta[:analyzer_version] %></code></span>
+      </p>
+    </div>
+    <div class="results-actions">
+      <%= link_to "Results (ZIP)", download_experiment_path(@experiment), class: "btn-outline", data: { turbo: false } %>
+      <%= link_to "Dataset (JSON)", download_experiment_path(@experiment, file: "dataset"), class: "btn-outline", data: { turbo: false } %>
+      <%= button_to "Repeat from scratch", repeat_experiment_path(@experiment), class: "btn-outline", form_class: "inline",
+            data: { turbo_confirm: "Clone and analyse all #{@experiment.projects.size} repositories again?" } %>
+      <%= link_to "Change repositories", new_experiment_path(from: @experiment.id), class: "btn-outline" %>
+    </div>
+  </div>
+
+  <% if @experiment.failures.any? %>
+    <div class="exp-note exp-note--warn">
+      Skipped <%= @experiment.failures.size %> repositories:
+      <%= @experiment.failures.map { |f| "#{f['name']} (#{f['error'].truncate(80)})" }.join("; ") %>
+    </div>
+  <% end %>
+
+  <div data-controller="tabs" class="tabs-wrapper">
+    <nav class="tabs-nav" role="tablist">
+      <% [ [ "summary", "Summary" ], [ "weights", "Weights" ], [ "stability", "Stability" ], [ "configurations", "Configurations" ],
+           [ "thresholds", "Thresholds" ], [ "correlations", "Correlations" ], [ "settings", "Settings" ] ].each do |key, label| %>
+        <button class="tabs-tab" role="tab" data-tabs-target="tab" data-tabs-value="<%= key %>"
+                data-action="click->tabs#switch keydown->tabs#navigate"><%= label %></button>
+      <% end %>
+    </nav>
+
+    <section data-tabs-target="panel" data-tabs-panel-value="summary" class="hidden">
+      <div class="exp-hypotheses">
+        <% @hypotheses.each do |h| %>
+          <div class="exp-hypothesis">
+            <div class="exp-hypothesis-head">
+              <span class="exp-hypothesis-code"><%= h.code %></span>
+              <span class="exp-verdict exp-verdict--<%= h.supported ? 'yes' : 'no' %>"><%= h.supported ? "Supported" : "Not supported" %></span>
+            </div>
+            <p class="exp-hypothesis-title"><%= h.title %></p>
+            <p class="exp-hypothesis-evidence"><%= h.evidence %></p>
+            <p class="exp-hypothesis-criterion"><%= h.criterion %></p>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">Ranking of the sample</h2>
+        <p class="section-note">Component scores and the quality index exactly as the system computes them. Click a project to open its full report.</p>
+      </div>
+      <div class="data-table-wrap table-scroll">
+        <table class="data-table" data-controller="table-sort">
+          <thead>
+            <tr>
+              <th class="center">#</th><th>Project</th><th>Type</th><th class="right">Files</th><th class="right">LOC</th>
+              <% Research::IqSensitivity::COMPONENTS.each do |c| %><th class="right" title="<%= component_name(c) %>"><%= component_short_name(c) %></th><% end %>
+              <th class="right">IQ</th><th class="center">Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% ids = @experiment.analysis_ids %>
+            <% r[:baseline].sort_by { |b| b[:rank] }.each do |b| %>
+              <tr>
+                <td class="center num"><%= b[:rank] %></td>
+                <td class="primary">
+                  <% analysis = current_user.analyses.find_by(id: ids[b[:name]]) %>
+                  <%= analysis ? link_to(b[:name], analysis_path(analysis), class: "exp-link") : b[:name] %>
+                </td>
+                <td class="muted"><%= b[:kind] %></td>
+                <td class="right num"><%= number_with_delimiter(b[:files], delimiter: ",") %></td>
+                <td class="right num"><%= number_with_delimiter(b[:loc], delimiter: ",") %></td>
+                <% Research::IqSensitivity::COMPONENTS.each do |c| %><td class="right num"><%= exp_num(b[:scores][c], 0) %></td><% end %>
+                <td class="right num"><b><%= exp_num(b[:iq]) %></b></td>
+                <td class="center"><span class="rating-badge-sm rating-badge-sm--<%= b[:grade] %>"><%= b[:grade] %></span></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-tabs-target="panel" data-tabs-panel-value="weights" class="hidden">
+      <div class="exp-explain">
+        Each component has a fixed weight, but the ranking only moves with components whose scores differ between projects.
+        The share of IQ variance shows how much each component really decides.
+      </div>
+      <div class="charts-grid">
+        <div class="card">
+          <h2 class="chart-title">Nominal weight vs real influence</h2>
+          <p class="chart-note">Share of the differences in IQ between projects that each component explains.</p>
+          <div class="exp-chart" style="height: 300px" data-controller="chart" data-chart-type-value="spec" data-chart-data-value="<%= weights_chart(r) %>">
+            <canvas data-chart-target="canvas"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="chart-title">Spread of component scores</h2>
+          <p class="chart-note">Each dot is a project. A narrow row cannot change the ranking whatever its weight.</p>
+          <div class="exp-chart" style="height: 300px" data-controller="chart" data-chart-type-value="spec" data-chart-data-value="<%= spread_chart(r) %>">
+            <canvas data-chart-target="canvas"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Component</th><th class="right">Weight</th><th class="right">Share of variance</th><th class="right">95 % CI</th><th class="right">Mean</th><th class="right">σ</th><th class="right">Range</th></tr></thead>
+          <tbody>
+            <% r[:contributions].each do |c| %>
+              <% d = r[:descriptive].find { |x| x[:component] == c[:component] } %>
+              <tr>
+                <td class="primary"><%= component_name(c[:component]) %></td>
+                <td class="right num"><%= exp_pct(c[:nominal], 0) %></td>
+                <td class="right num"><b><%= exp_pct(c[:effective]) %></b></td>
+                <td class="right num muted"><%= exp_pct(c[:ci_low]) %> – <%= exp_pct(c[:ci_high]) %></td>
+                <td class="right num"><%= exp_num(d[:mean]) %></td>
+                <td class="right num"><%= exp_num(d[:sd]) %></td>
+                <td class="right num"><%= exp_num(d[:min], 0) %>–<%= exp_num(d[:max], 0) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-tabs-target="panel" data-tabs-panel-value="stability" class="hidden">
+      <div class="exp-explain">
+        Kendall τ compares two rankings: 1 means the same order, 0 means no relation.
+        First one weight is changed at a time, then all weights are drawn at random <%= number_with_delimiter(meta[:samples], delimiter: ",") %> times.
+      </div>
+      <div class="charts-grid">
+        <div class="card">
+          <h2 class="chart-title">Changing one weight</h2>
+          <p class="chart-note">The other weights are rescaled so that they still sum to one.</p>
+          <div class="exp-chart" style="height: 320px" data-controller="chart" data-chart-type-value="spec" data-chart-data-value="<%= oat_chart(r) %>">
+            <canvas data-chart-target="canvas"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="chart-title">Where each project can land</h2>
+          <p class="chart-note">Places between the 5th and 95th percentile of the random draws.</p>
+          <div class="exp-chart" style="height: <%= 90 + r[:baseline].size * 22 %>px" data-controller="chart" data-chart-type-value="spec" data-chart-data-value="<%= rank_range_chart(r) %>">
+            <canvas data-chart-target="canvas"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Random weights</th><th class="right">Mean τ</th><th class="right">5th percentile τ</th><th class="right">P(τ ≥ 0.9)</th><th class="right">P(τ ≥ 0.8)</th><th class="right">Same ranking</th></tr></thead>
+          <tbody>
+            <% { local: "Small changes around the system weights (κ = #{meta[:kappa]})", uniform: "Any weights at all" }.each do |key, label| %>
+              <% s = r[:montecarlo][key][:summary] %>
+              <tr>
+                <td class="primary"><%= label %></td>
+                <td class="right num"><%= exp_num(s[:tau_mean], 3) %></td>
+                <td class="right num"><%= exp_num(s[:tau_p05], 3) %></td>
+                <td class="right num"><%= exp_pct(s[:share_tau_ge_09]) %></td>
+                <td class="right num"><b><%= exp_pct(s[:share_tau_ge_08]) %></b></td>
+                <td class="right num"><%= exp_pct(s[:share_identical]) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-tabs-target="panel" data-tabs-panel-value="configurations" class="hidden">
+      <div class="exp-explain">
+        The same weights with different rules for aggregating C&K metrics over files and for normalising components.
+        τ shows how much the ranking differs from the system; ρ(LOC, IQ) shows whether bigger projects get lower scores just for being big.
+      </div>
+      <div class="data-table-wrap table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Code</th><th>Configuration</th><th class="right">τ with system</th><th class="right">σ(IQ)</th><th class="right">IQ range</th><th class="right">Grades used</th><th class="right">σ C&K</th><th class="right">ρ(LOC, IQ)</th></tr></thead>
+          <tbody>
+            <% r[:variants][:summary].each do |v| %>
+              <tr>
+                <td class="center num"><b><%= v[:key] %></b></td>
+                <td class="primary"><%= config_name(v[:key]) %></td>
+                <td class="right num"><%= exp_num(v[:tau_vs_base], 2) %></td>
+                <td class="right num"><%= exp_num(v[:iq_sd]) %></td>
+                <td class="right num"><%= exp_num(v[:iq_min], 0) %>–<%= exp_num(v[:iq_max], 0) %></td>
+                <td class="right num"><%= v[:grades_used] %></td>
+                <td class="right num"><%= exp_num(v[:component_sd][:ck]) %></td>
+                <td class="right num"><b><%= exp_num(v[:size_rho], 2) %></b></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <div class="card mt-5">
+        <h2 class="chart-title">Does the index punish size?</h2>
+        <p class="chart-note">Spearman correlation between project size and IQ; close to zero is better.</p>
+        <div class="exp-chart" style="height: 320px" data-controller="chart" data-chart-type-value="spec" data-chart-data-value="<%= size_chart(r) %>">
+          <canvas data-chart-target="canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section data-tabs-target="panel" data-tabs-panel-value="thresholds" class="hidden">
+      <% b = r[:benchmark] %>
+      <div class="exp-explain">
+        Well-calibrated thresholds flag a similar share of files for every metric. The calibrated thresholds are the smallest values
+        at which no more than <%= exp_pct(b[:target_shares][:warning], 0) %> of files reach “warning” and <%= exp_pct(b[:target_shares][:critical], 0) %> reach “critical”
+        (every project counts equally).
+      </div>
+      <div class="charts-grid">
+        <div class="card">
+          <h2 class="chart-title">Files flagged by each metric</h2>
+          <p class="chart-note">Share of files at “warning” or worse.</p>
+          <div class="exp-chart" style="height: 300px" data-controller="chart" data-chart-type-value="spec" data-chart-data-value="<%= thresholds_chart(r) %>">
+            <canvas data-chart-target="canvas"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="chart-title">Size groups</h2>
+          <p class="chart-note">90th percentile of each metric by project size.</p>
+          <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Metric</th><% b[:size_groups].each do |g| %><th class="right"><%= size_group_name(g[:key]) %><br><span class="muted"><%= g[:projects].size %> projects</span></th><% end %></tr></thead>
+            <tbody>
+              <% b[:thresholds].each do |t| %>
+                <tr><td class="primary"><%= metric_name(t[:metric]) %></td><% b[:size_groups].each do |g| %><td class="right num"><%= exp_num(t[:p90_by_size][g[:key].to_sym], 0) %></td><% end %></tr>
+              <% end %>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Metric</th><th class="right">P50</th><th class="right">P75</th><th class="right">P90</th><th class="right">System thresholds</th><th class="right">Files flagged</th><th class="right">Calibrated thresholds</th><th class="right">Files flagged</th></tr></thead>
+          <tbody>
+            <% b[:thresholds].each do |t| %>
+              <tr>
+                <td class="primary"><%= metric_name(t[:metric]) %></td>
+                <% %i[p50 p75 p90].each do |q| %><td class="right num"><%= exp_num(t[:percentiles][q], 0) %></td><% end %>
+                <td class="right num"><%= t[:system][:warning] %> / <%= t[:system][:critical] %></td>
+                <td class="right num"><%= exp_pct(t[:system_shares][:warning]) %> / <%= exp_pct(t[:system_shares][:critical]) %></td>
+                <td class="right num"><b><%= t[:calibrated][:warning] %> / <%= t[:calibrated][:critical] %></b></td>
+                <td class="right num"><%= exp_pct(t[:calibrated_shares][:warning]) %> / <%= exp_pct(t[:calibrated_shares][:critical]) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-tabs-target="panel" data-tabs-panel-value="correlations" class="hidden">
+      <% c = r[:benchmark][:correlations] %>
+      <div class="exp-explain">
+        Spearman correlations between file metrics over all <%= number_with_delimiter(r[:benchmark][:files], delimiter: ",") %> files.
+        The right matrix removes the effect of file size: what remains is what a metric says beyond “the file is long”.
+      </div>
+      <div class="charts-grid">
+        <% [ [ :pooled, "All files" ], [ :partial_loc, "With file size (LOC) controlled" ] ].each do |key, title| %>
+          <div class="card">
+            <h2 class="chart-title"><%= title %></h2>
+            <div class="table-scroll">
+              <table class="exp-heatmap">
+                <thead><tr><th></th><% c[:labels].each do |l| %><th><%= metric_name(l) %></th><% end %></tr></thead>
+                <tbody>
+                  <% c[:labels].each_with_index do |l, i| %>
+                    <tr>
+                      <th><%= metric_name(l) %></th>
+                      <% c[key][i].each do |v| %>
+                        <td style="<%= correlation_cell_style(v) %>"><%= v.nil? ? "" : exp_num(v, 2) %></td>
+                      <% end %>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </section>
+
+    <section data-tabs-target="panel" data-tabs-panel-value="settings" class="hidden">
+      <% max_diff = r[:reproduction].map { |x| x[:diff].to_f }.max %>
+      <div class="exp-note <%= max_diff.zero? ? 'exp-note--ok' : 'exp-note--warn' %>">
+        Reproducibility check: component scores and IQ recomputed from the dataset differ from the values stored by the system by at most
+        <b><%= exp_num(max_diff, 3) %></b><%= max_diff.zero? ? ", so the experiment studies exactly the formula the system uses." : "." %>
+      </div>
+      <div class="two-col-grid">
+        <div class="card">
+          <h2 class="chart-title">Recompute with other settings</h2>
+          <p class="chart-note">Uses the same frozen dataset, so it takes seconds and does not clone anything.</p>
+          <%= form_with url: reanalyze_experiment_path(@experiment), method: :post, class: "exp-settings-grid" do %>
+            <% { "seed" => "Random seed", "samples" => "Monte Carlo draws", "kappa" => "Concentration κ", "bootstrap" => "Bootstrap resamples" }.each do |key, label| %>
+              <div>
+                <%= label_tag "settings_#{key}", label, class: "form-label" %>
+                <%= number_field_tag "experiment[settings][#{key}]", @experiment.setting(key), class: "form-input", id: "settings_#{key}",
+                      min: Experiment::SETTING_LIMITS[key].min, max: Experiment::SETTING_LIMITS[key].max %>
+              </div>
+            <% end %>
+            <div class="exp-form-actions"><%= submit_tag "Recompute", class: "btn-primary" %></div>
+          <% end %>
+        </div>
+        <div class="card">
+          <h2 class="chart-title">Repositories</h2>
+          <p class="chart-note">Versions analysed in this dataset.</p>
+          <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Project</th><th>Requested</th><th>Commit</th><th class="right">Time, s</th></tr></thead>
+            <tbody>
+              <% @experiment.dataset_projects.sort_by { |p| p["name"] }.each do |p| %>
+                <tr>
+                  <td class="primary"><%= p["name"] %></td>
+                  <td class="muted"><%= p["ref"].to_s.match?(/\A\h{40}\z/) ? p["ref"].first(10) : (p["ref"].presence || "default branch") %></td>
+                  <td><code><%= p["commit_sha"].to_s.first(10) %></code></td>
+                  <td class="right num"><%= exp_num(p["duration_s"]) %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+          </div>
+          <div class="exp-danger">
+            <%= button_to "Delete experiment", experiment_path(@experiment), method: :delete, class: "btn-row hover:text-brick-600",
+                  form_class: "inline", data: { turbo_confirm: "Delete this experiment? The analyses stay in your history." } %>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+<% end %>

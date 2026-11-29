@@ -1,0 +1,66 @@
+<% content_for :title, "New experiment – SolidAudit" %>
+<div class="page-head">
+  <div>
+    <p class="page-eyebrow">Research</p>
+    <h1 class="page-title">New experiment</h1>
+    <p class="page-subtitle">
+      Every repository is cloned at the given tag or commit and analysed with the current version of the system.
+      The results are frozen into a dataset, and all series of the experiment are computed from it.
+    </p>
+  </div>
+</div>
+
+<%= form_with model: @experiment, url: experiments_path, class: "exp-form" do |f| %>
+  <% if @experiment.errors.any? %>
+    <div class="form-errors">
+      <p class="form-errors-title">The experiment could not be started</p>
+      <ul class="form-errors-list">
+        <% @experiment.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card exp-form-card">
+    <div>
+      <%= f.label :name, "Name", class: "form-label" %>
+      <%= f.text_field :name, class: "form-input", required: true, maxlength: 120 %>
+    </div>
+
+    <div>
+      <div class="exp-label-row">
+        <%= f.label :projects_text, "Repositories", class: "form-label" %>
+        <span class="exp-presets">
+          Fill with:
+          <%= link_to "thesis sample (16)", new_experiment_path(preset: "thesis"), class: "btn-link" %>
+        </span>
+      </div>
+      <%= f.text_area :projects_text, value: @projects_text, rows: 14, class: "form-input exp-textarea", spellcheck: false,
+            placeholder: "https://github.com/heartcombo/devise v5.0.4 library\nhttps://github.com/sinatra/sinatra v4.2.1\nhttps://github.com/redmine/redmine 7.0.1 application" %>
+      <p class="form-hint">
+        One repository per line: GitHub URL, then optionally a tag, branch or commit SHA and the type
+        (<code>library</code> or <code>application</code>). Without a tag the default branch is used,
+        so a rerun later may analyse different code. Between <%= Experiment::MIN_PROJECTS %> and <%= Experiment::MAX_PROJECTS %> repositories.
+      </p>
+    </div>
+
+    <details class="exp-advanced">
+      <summary>Advanced settings</summary>
+      <div class="exp-settings-grid">
+        <% { "seed" => "Random seed", "samples" => "Monte Carlo draws", "kappa" => "Concentration κ (local noise)", "bootstrap" => "Bootstrap resamples" }.each do |key, label| %>
+          <div>
+            <%= label_tag "experiment_settings_#{key}", label, class: "form-label" %>
+            <%= number_field_tag "experiment[settings][#{key}]", @experiment.setting(key), class: "form-input",
+                  id: "experiment_settings_#{key}", min: Experiment::SETTING_LIMITS[key].min, max: Experiment::SETTING_LIMITS[key].max %>
+          </div>
+        <% end %>
+      </div>
+      <p class="form-hint">The same seed and dataset always give the same numbers. The thesis uses the defaults.</p>
+    </details>
+
+    <div class="exp-form-actions">
+      <%= f.submit "Start experiment", class: "btn-primary" %>
+      <%= link_to "Cancel", experiments_path, class: "btn-link" %>
+      <span class="form-hint">Collecting takes about 15 s per repository.</span>
+    </div>
+  </div>
+<% end %>

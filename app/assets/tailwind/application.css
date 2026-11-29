@@ -8,3 +8,140 @@
 @import "./components/analysis.css";
 @import "./components/progress.css";
 @import "./components/landing.css";
+@import "./components/report.css";
+@import "./components/experiments.css";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SolidAudit design tokens — "Blueprint on paper"
+
+   Warm stone neutrals (paper) + a deep petrol brand + an earthy five-step
+   semantic ramp for grades A–E and severities. Flat surfaces, hairline
+   borders, no gradients, no glow. Elevation is expressed entirely with
+   hairline borders — there are no drop shadows anywhere in this UI.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Type ──────────────────────────────────────────────────────────────── */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── Neutrals — warm stone. Never #000, never #fff for surfaces. ───────── */
+  --color-gray-25:  #faf9f7;
+  --color-gray-50:  #f5f3f0;
+  --color-gray-100: #edeae4;
+  --color-gray-200: #dfdad2;
+  --color-gray-300: #c6bfb4;
+  --color-gray-400: #a29a8e;
+  --color-gray-500: #7d756a;
+  --color-gray-600: #5e5750;
+  --color-gray-700: #45403a;
+  --color-gray-800: #2c2925;
+  --color-gray-900: #1b1917;
+  --color-gray-950: #121110;
+
+  /* ── Brand — deep petrol blue ──────────────────────────────────────────── */
+  --color-petrol-50:  #eff5f8;
+  --color-petrol-100: #dae9f0;
+  --color-petrol-200: #b4d2e0;
+  --color-petrol-300: #7fb0c8;
+  --color-petrol-400: #4a8aa8;
+  --color-petrol-500: #256b8b;
+  --color-petrol-600: #14536f;
+  --color-petrol-700: #0e4058;
+  --color-petrol-800: #0b3245;
+  --color-petrol-900: #082533;
+
+  /* ── Semantic ramp: A → E / good → critical ────────────────────────────── */
+  --color-moss-50:  #edf3ec;
+  --color-moss-100: #d9e8d6;
+  --color-moss-200: #b6d2b1;
+  --color-moss-500: #4a7c4e;
+  --color-moss-600: #3a6a3f;
+  --color-moss-700: #2c5230;
+
+  --color-olive-50:  #f2f4e6;
+  --color-olive-100: #e4e9cc;
+  --color-olive-200: #cdd6a5;
+  --color-olive-500: #7d8d36;
+  --color-olive-600: #6c7a2e;
+  --color-olive-700: #566124;
+
+  --color-ochre-50:  #faf3e2;
+  --color-ochre-100: #f4e7c4;
+  --color-ochre-200: #e8d294;
+  --color-ochre-500: #a37b16;
+  --color-ochre-600: #8a6612;
+  --color-ochre-700: #6e5210;
+
+  --color-clay-50:  #fbeee6;
+  --color-clay-100: #f6dccb;
+  --color-clay-200: #eabf9f;
+  --color-clay-500: #c2632a;
+  --color-clay-600: #a9551f;
+  --color-clay-700: #8a4418;
+
+  --color-brick-50:  #fbebe9;
+  --color-brick-100: #f6d6d2;
+  --color-brick-200: #ebb0a9;
+  --color-brick-500: #c04436;
+  --color-brick-600: #a83a2e;
+  --color-brick-700: #8a2f25;
+
+  /* ── Radii ─────────────────────────────────────────────────────────────── */
+  --radius-panel: 0.625rem;
+  --radius-field: 0.375rem;
+}
+
+@layer base {
+  /* Tailwind v4 defaults border-color to currentColor; anchor it to the ramp. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-gray-200);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-petrol-100);
+    color: var(--color-petrol-900);
+  }
+
+  /* R11 — one designed focus ring, never a removed outline. */
+  :focus-visible {
+    outline: 2px solid var(--color-petrol-500);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  /* Figures that line up in columns always align. */
+  table,
+  input[type="number"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
