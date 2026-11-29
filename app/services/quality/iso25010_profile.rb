@@ -88,10 +88,12 @@ module Quality
       values.sum / values.size
     end
 
-    # avg_cc isn't stored on FileReport; estimate it from WMC vs method count
-    # using the file's overall debt as a hint. Falls back to 1.0.
     def compute_avg_cc(reports)
       return 1.0 if reports.empty?
+
+      measured = reports.filter_map(&:avg_cc)
+      return measured.sum / measured.size if measured.size == reports.size
+
       wmcs = reports.map { |r| r.wmc.to_f }.reject(&:zero?)
       return 1.0 if wmcs.empty?
       ratio = wmcs.sum / wmcs.size / 8.0

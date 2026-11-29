@@ -10,14 +10,4 @@ class Violation < ApplicationRecord
   def remediation_hours
     (remediation_minutes.to_i / 60.0).round(1)
   end
-
-  def severity_color
-    case severity
-    when "critical" then "red"
-    when "high" then "orange"
-    when "medium" then "yellow"
-    when "low" then "blue"
-    else "gray"
-    end
-  end
 end

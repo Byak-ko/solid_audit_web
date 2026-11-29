@@ -12,14 +12,6 @@ module Quality
 
     STATUS_SCORE = { good: 100, warning: 60, critical: 20 }.freeze
 
-    METRIC_LABELS = {
-      wmc:   "Weighted Methods per Class",
-      cbo:   "Coupling Between Objects",
-      lcom4: "Lack of Cohesion (LCOM4)",
-      dit:   "Depth of Inheritance Tree",
-      rfc:   "Response For a Class"
-    }.freeze
-
     module_function
 
     def status_for(metric, value)
@@ -38,24 +30,21 @@ module Quality
       return 100 if file_reports.empty?
 
       worst_per_metric = THRESHOLDS.keys.map do |m|
-        worst = file_reports.map { |r| status_for(m, r.public_send(m)) }
-        worst_status = if worst.include?(:critical)
-                         :critical
-                       elsif worst.include?(:warning)
-                         :warning
-                       else
-                         :good
-                       end
-        STATUS_SCORE[worst_status]
+        statuses = file_reports.map { |r| status_for(m, r.public_send(m)) }
+        STATUS_SCORE[worst_of(statuses)]
       end
 
       (worst_per_metric.sum.to_f / worst_per_metric.size).round
     end
 
     def file_worst_status(file_report)
-      worst = THRESHOLDS.keys.map { |m| status_for(m, file_report.public_send(m)) }
-      return :critical if worst.include?(:critical)
-      return :warning  if worst.include?(:warning)
+      worst_of(THRESHOLDS.keys.map { |m| status_for(m, file_report.public_send(m)) })
+    end
+
+    def worst_of(statuses)
+      return :critical if statuses.include?(:critical)
+      return :warning  if statuses.include?(:warning)
+
       :good
     end
   end

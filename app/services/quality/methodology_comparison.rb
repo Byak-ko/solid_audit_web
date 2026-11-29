@@ -11,7 +11,7 @@ module Quality
   #   - file_reports.flagged_by_sqale / ck / mi / halstead (boolean)
   #   - file_reports.consensus_count (integer 0..4)
   class MethodologyComparison
-    MI_BAND_LOW = 65
+    MI_BAND_LOW = Metrics::MaintainabilityIndexMetric::MEDIUM_BAND
     HALSTEAD_BUGS_FLAG = 1.0
     SQALE_TOP_QUARTILE = 0.75 # cumulative percentile threshold
 
@@ -33,10 +33,10 @@ module Quality
     def update_project_scores
       reports = @analysis.file_reports.to_a
 
-      ck_score        = CkThresholds.project_score(reports)
-      mi_avg          = average_mi(reports)
+      ck_score        = ComponentScores.ck(reports)
+      mi_avg          = ComponentScores.mi(reports.map(&:mi))
       total_bugs      = reports.sum { |r| r.halstead_bugs.to_f }
-      halstead_health = compute_halstead_health(total_bugs, reports)
+      halstead_health = ComponentScores.halstead(total_bugs, reports.sum { |r| r.loc.to_i })
 
       @analysis.update!(
         ck_score: ck_score,
@@ -69,24 +69,6 @@ module Quality
           consensus_count:     count
         )
       end
-    end
-
-    def average_mi(reports)
-      values = reports.map { |r| r.mi.to_f }.reject(&:zero?)
-      return 100 if values.empty?
-      (values.sum / values.size).round
-    end
-
-    # Industry-calibrated normalisation: Halstead estimates ~0.3-0.5 bugs/kLOC
-    # for clean code and 5+ for risky code. Each bug per kLOC subtracts 7
-    # points, so a typical project (1 bug/kLOC) lands around 93 and a
-    # 15+ bugs/kLOC project hits 0.
-    def compute_halstead_health(total_bugs, reports)
-      total_loc = reports.sum { |r| r.loc.to_i }
-      return 100 if total_loc.zero?
-      bug_density_per_kloc = total_bugs / [ total_loc / 1000.0, 0.001 ].max
-      penalty = (bug_density_per_kloc * 7.0).clamp(0, 100)
-      (100.0 - penalty).round
     end
 
     # Top quartile threshold of file_reports.debt_score; files at or above

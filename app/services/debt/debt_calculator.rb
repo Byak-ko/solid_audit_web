@@ -23,7 +23,9 @@ module Debt
 
       development_cost = total_loc * DEVELOPMENT_COST_PER_LOC_MINUTES
       tdr = development_cost > 0 ? (total_debt.to_f / development_cost) * 100 : 0
-      rating = calculate_rating(tdr)
+      # Rate the rounded value that is stored and shown; the float cost constant
+      # (28.799999…) would otherwise push an exact 5.00 % into band B.
+      rating = self.class.rating_for(tdr)
 
       Rails.logger.info "[DebtCalculator] Total LOC=#{total_loc}, Total debt=#{total_debt}min (#{(total_debt / 60.0).round(1)}h), TDR=#{tdr.round(2)}%, Rating=#{rating}"
 
@@ -36,6 +38,12 @@ module Debt
       }
     end
 
+    def self.rating_for(tdr_percent)
+      rounded = tdr_percent.to_f.round(2)
+      RATING_THRESHOLDS.each { |rating, threshold| return rating if rounded <= threshold }
+      "E"
+    end
+
     def self.score_violations(violations, metrics, project_stats: {})
       violations.map do |violation|
         result = AdaptiveScorer.new(violation, metrics, project_stats: project_stats).call
@@ -45,15 +53,6 @@ module Debt
           base_score: result[:base_score]
         )
       end
-    end
-
-    private
-
-    def calculate_rating(tdr)
-      RATING_THRESHOLDS.each do |rating, threshold|
-        return rating if tdr <= threshold
-      end
-      "E"
     end
   end
 end

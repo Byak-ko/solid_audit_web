@@ -18,13 +18,4 @@ class SecurityFinding < ApplicationRecord
   def kind_label
     KIND_LABELS[kind] || kind.to_s.humanize
   end
-
-  def severity_color
-    case severity
-    when "critical" then "red"
-    when "high"     then "orange"
-    when "medium"   then "yellow"
-    else "gray"
-    end
-  end
 end

@@ -31,7 +31,7 @@ class SecurityAnalyzer
     body = @parsed_class.class_body_node
     return findings unless body.is_a?(AST::Node)
 
-    AstBoundedWalk.each_node(body) do |node|
+    AstBoundedWalk.each_node(body, skip_nested_scopes: true) do |node|
       case node.type
       when :lvasgn, :ivasgn, :cvasgn, :gvasgn
         check_secret_assignment(node, findings)
@@ -134,7 +134,7 @@ class SecurityAnalyzer
 
   def string_literal?(node)
     return false unless node.is_a?(AST::Node)
-    return true if node.type == :str
+    return !node.children[0].to_s.empty? if node.type == :str
     if node.type == :dstr
       return node.children.all? { |c| c.is_a?(AST::Node) && c.type == :str }
     end

@@ -1,60 +1,54 @@
 class AnalysisRunner
-  STEPS = %w[cloning parsing metrics violations security debt quality ai_suggestions ai_summary].freeze
-  BROADCAST_EVERY = 25
+  PROGRESS_INTERVAL_SECONDS = 0.5
 
   def initialize(analysis)
     @analysis = analysis
     @total_files = 0
     @violations_found = 0
-    @current_debt_minutes = 0
+    @raw_violation_count = 0
     @skipped_classes = 0
     @security_counts = { critical: 0, high: 0, medium: 0 }
+    @file_loc = {}
+    @last_progress_at = nil
   end
 
   def call
     fetcher = SourceFetcher.for(@analysis)
+    @fetcher = fetcher
 
     begin
       update_step("cloning")
-      Rails.logger.info "[AnalysisRunner] Step 1/9: Acquiring source (#{@analysis.source_kind}) for #{@analysis.display_source} | mem=#{memory_mb}MB"
+      Rails.logger.info "[AnalysisRunner] Step 1/7: Acquiring source (#{@analysis.source_kind}) for #{@analysis.display_source} | mem=#{memory_mb}MB"
       files = fetcher.call
-      repo_path = fetcher.repo_path
       @total_files = files.size
+      @analysis.update_columns(commit_sha: fetcher.commit_sha) if fetcher.commit_sha
       Rails.logger.info "[AnalysisRunner] Source acquisition complete: #{@total_files} Ruby files found | mem=#{memory_mb}MB"
 
       update_step("parsing")
       Rails.logger.info "[AnalysisRunner] Step 2/7: Parsing #{@total_files} files | mem=#{memory_mb}MB"
-      all_parsed = parse_all_files(files, repo_path)
+      all_parsed = parse_all_files(files)
       Rails.logger.info "[AnalysisRunner] Parsing complete: #{all_parsed.size} class/module definitions extracted | mem=#{memory_mb}MB"
 
       update_step("metrics")
-      Rails.logger.info "[AnalysisRunner] Step 3/9: Calculating metrics | mem=#{memory_mb}MB"
+      Rails.logger.info "[AnalysisRunner] Step 3/7: Calculating metrics | mem=#{memory_mb}MB"
       update_step("violations")
-      Rails.logger.info "[AnalysisRunner] Step 4/9: Detecting SOLID violations | mem=#{memory_mb}MB"
-      file_results = analyze_classes(all_parsed, repo_path)
+      Rails.logger.info "[AnalysisRunner] Step 4/7: Detecting SOLID violations | mem=#{memory_mb}MB"
+      file_results = analyze_classes(all_parsed)
       Rails.logger.info "[AnalysisRunner] Violations complete: #{@violations_found} violations found, #{@skipped_classes} classes skipped | mem=#{memory_mb}MB"
 
       update_step("security")
-      Rails.logger.info "[AnalysisRunner] Step 5/9: Scanning for security issues | mem=#{memory_mb}MB"
+      Rails.logger.info "[AnalysisRunner] Step 5/7: Scanning for security issues | mem=#{memory_mb}MB"
       total_security = file_results.sum { |f| f[:security_findings].size }
       Rails.logger.info "[AnalysisRunner] Security scan complete: #{total_security} findings (#{@security_counts.inspect}) | mem=#{memory_mb}MB"
 
       update_step("debt")
-      Rails.logger.info "[AnalysisRunner] Step 6/9: Calculating technical debt | mem=#{memory_mb}MB"
+      Rails.logger.info "[AnalysisRunner] Step 6/7: Calculating technical debt | mem=#{memory_mb}MB"
       project_summary = Debt::DebtCalculator.new(file_results).call
       save_results(file_results, project_summary)
 
       update_step("quality")
-      Rails.logger.info "[AnalysisRunner] Step 7/9: Building quality profile, methodologies, and improvement report | mem=#{memory_mb}MB"
+      Rails.logger.info "[AnalysisRunner] Step 7/7: Building quality profile, methodologies, and improvement report | mem=#{memory_mb}MB"
       build_quality_outputs(all_parsed)
-
-      update_step("ai_suggestions")
-      Rails.logger.info "[AnalysisRunner] Step 8/9: Generating AI suggestions | mem=#{memory_mb}MB"
-      generate_ai_suggestions
-
-      update_step("ai_summary")
-      Rails.logger.info "[AnalysisRunner] Step 9/9: Generating AI summary | mem=#{memory_mb}MB"
-      generate_ai_summary
 
       Rails.logger.info "[AnalysisRunner] Complete: #{@analysis.total_files} files, #{@analysis.total_violations} violations, TDR=#{@analysis.tdr_percent}%, Rating=#{@analysis.rating} | mem=#{memory_mb}MB"
       @analysis
@@ -80,7 +74,8 @@ class AnalysisRunner
   def update_file_progress(index, file_path)
     @analysis.update_columns(
       files_processed: index,
-      current_file: file_path
+      current_file: file_path,
+      total_violations: @raw_violation_count
     )
     broadcast_progress
   end
@@ -99,34 +94,36 @@ class AnalysisRunner
     Rails.logger.warn "[AnalysisRunner] Broadcast failed: #{e.message}"
   end
 
-  def should_broadcast?(pos, total = nil)
-    return true if pos == 1
-    return true if total && pos == total
-    (pos % BROADCAST_EVERY).zero?
+  def report_progress(pos, file_path, force: false)
+    now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    return unless force || @last_progress_at.nil? || now - @last_progress_at >= PROGRESS_INTERVAL_SECONDS
+
+    @last_progress_at = now
+    update_file_progress(pos, file_path)
   end
 
-  def parse_all_files(files, repo_path)
+  def parse_all_files(files)
     parsed = []
     files.each_with_index do |file_path, index|
       pos = index + 1
-      if should_broadcast?(pos, @total_files)
-        rel = relative_path(file_path, repo_path)
-        Rails.logger.info "[AnalysisRunner] Parsing file #{pos}/#{@total_files}: #{rel}"
-        update_file_progress(pos, rel)
-      end
+      rel = relative_path(file_path)
+      Rails.logger.debug { "[AnalysisRunner] Parsing file #{pos}/#{@total_files}: #{rel}" }
+      report_progress(pos, rel)
 
       begin
-        result = ::Parser::FileParser.new(file_path).call
+        parser = ::Parser::FileParser.new(file_path)
+        result = parser.call
+        @file_loc[file_path] = Metrics::LocMetric.count(parser.source.lines) if result.any?
         parsed.concat(result)
       rescue StandardError, SystemStackError => e
-        Rails.logger.warn "[AnalysisRunner] Failed to parse #{relative_path(file_path, repo_path)}: #{e.class}: #{e.message}"
+        Rails.logger.warn "[AnalysisRunner] Failed to parse #{rel}: #{e.class}: #{e.message}"
       end
     end
-    update_file_progress(@total_files, nil)
+    report_progress(@total_files, nil, force: true)
     parsed
   end
 
-  def analyze_classes(all_parsed, repo_path)
+  def analyze_classes(all_parsed)
     files_by_path = all_parsed.group_by(&:file_path)
     total_unique_files = files_by_path.size
 
@@ -137,13 +134,14 @@ class AnalysisRunner
 
     files_by_path.each_with_index do |(file_path, classes), index|
       pos = index + 1
-      rel = relative_path(file_path, repo_path)
+      rel = relative_path(file_path)
       file_t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
-      mem_note = (pos % 25).zero? || pos == total_unique_files ? " mem=#{memory_mb}MB" : ""
-      Rails.logger.info "[AnalysisRunner] #{pos}/#{total_unique_files} #{rel} (#{classes.size})#{mem_note}"
+      if (pos % 50).zero? || pos == total_unique_files
+        Rails.logger.info "[AnalysisRunner] #{pos}/#{total_unique_files} files analysed | mem=#{memory_mb}MB"
+      end
 
-      update_file_progress(pos, rel)
+      report_progress(pos, rel, force: pos == total_unique_files)
 
       file_violations = []
       file_security = []
@@ -160,21 +158,21 @@ class AnalysisRunner
         begin
           metrics = Metrics::MetricsCollector.new(parsed_class, class_map: class_map).call
 
-          file_metrics[:loc] = [ file_metrics[:loc], metrics[:loc] ].max
+          file_metrics[:loc] = [ file_metrics[:loc], metrics[:loc] ].max unless @file_loc.key?(file_path)
           file_metrics[:wmc] += metrics[:wmc]
           file_metrics[:cbo] = [ file_metrics[:cbo], metrics[:cbo] ].max
           file_metrics[:lcom4] = [ file_metrics[:lcom4], metrics[:lcom4] ].max
           file_metrics[:dit] = [ file_metrics[:dit], metrics[:dit] ].max
           file_metrics[:rfc] += metrics[:rfc]
-          file_metrics[:avg_cc] = metrics[:avg_cc]
           cc_samples << metrics[:avg_cc] if metrics[:avg_cc]
 
           halstead = Metrics::HalsteadMetric.new(parsed_class).call
           halstead[:operators].each { |k, v| file_operators[k] += v }
           halstead[:operands].each  { |k, v| file_operands[k]  += v }
 
-          violations = run_analyzers(parsed_class, metrics, all_parsed)
+          violations = run_analyzers(parsed_class, metrics, class_map)
           violations.each { |v| violation_counts[v[:principle]] += 1 }
+          @raw_violation_count += violations.size
           file_violations.concat(violations)
 
           findings = SecurityAnalyzer.new(parsed_class).call
@@ -192,9 +190,10 @@ class AnalysisRunner
       file_metrics[:halstead_effort]     = file_halstead[:effort]
       file_metrics[:halstead_bugs]       = file_halstead[:bugs]
 
-      file_avg_cc = cc_samples.empty? ? 1.0 : cc_samples.sum.to_f / cc_samples.size
+      file_metrics[:loc] = @file_loc[file_path] if @file_loc.key?(file_path)
+      file_metrics[:avg_cc] = cc_samples.empty? ? 1.0 : cc_samples.sum.to_f / cc_samples.size
       file_metrics[:mi] = Metrics::MaintainabilityIndexMetric.call(
-        volume: file_halstead[:volume], avg_cc: file_avg_cc, loc: file_metrics[:loc]
+        volume: file_halstead[:volume], avg_cc: file_metrics[:avg_cc], loc: file_metrics[:loc]
       )
 
       file_elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - file_t0
@@ -230,7 +229,6 @@ class AnalysisRunner
       )
       debt_minutes = scored.sum { |v| v[:remediation_minutes] }
       @violations_found += scored.size
-      @current_debt_minutes += debt_minutes
 
       {
         file_path: result[:file_path],
@@ -266,12 +264,12 @@ class AnalysisRunner
     }
   end
 
-  def run_analyzers(parsed_class, metrics, all_parsed)
+  def run_analyzers(parsed_class, metrics, class_map)
     [
       Analyzers::SrpAnalyzer.new(parsed_class, metrics),
       Analyzers::OcpAnalyzer.new(parsed_class, metrics),
-      Analyzers::LspAnalyzer.new(parsed_class, metrics, all_classes: all_parsed),
-      Analyzers::IspAnalyzer.new(parsed_class, metrics, all_classes: all_parsed),
+      Analyzers::LspAnalyzer.new(parsed_class, metrics, class_map: class_map),
+      Analyzers::IspAnalyzer.new(parsed_class, metrics, class_map: class_map),
       Analyzers::DipAnalyzer.new(parsed_class, metrics)
     ].flat_map(&:call)
   end
@@ -301,6 +299,7 @@ class AnalysisRunner
           lcom4: fr[:metrics][:lcom4],
           dit: fr[:metrics][:dit],
           rfc: fr[:metrics][:rfc],
+          avg_cc: fr[:metrics][:avg_cc].round(2),
           debt_minutes: fr[:debt_minutes],
           violations_count: fr[:violations].size,
           debt_score: fr[:debt_score],
@@ -348,29 +347,13 @@ class AnalysisRunner
     Rails.logger.info "[AnalysisRunner] Results saved to DB | mem=#{memory_mb}MB"
   end
 
-  # Granular security grading: -10 per critical, -5 per high, -2 per medium.
-  # Clamped to [10, 100] so a few isolated findings in a 200+ file project
-  # cannot collapse the project-wide score to absolute zero — the user still
-  # gets a meaningful score and the findings list shows what to fix.
-  SECURITY_PENALTIES = { critical: 10, high: 5, medium: 2 }.freeze
-  SECURITY_FLOOR = 10
-
   def compute_security_grade
-    penalty = @security_counts.sum { |sev, count| (SECURITY_PENALTIES[sev] || 0) * count }
-    score = (100 - penalty).clamp(SECURITY_FLOOR, 100)
-
-    rating =
-      if score >= 90 then "S:A"
-      elsif score >= 75 then "S:B"
-      elsif score >= 60 then "S:C"
-      elsif score >= 40 then "S:D"
-      else "S:E"
-      end
-    [ score, rating ]
+    score = Quality::ComponentScores.security(@security_counts)
+    [ score, Quality::ComponentScores.security_rating(score) ]
   end
 
   def build_quality_outputs(all_parsed)
-    mood = Quality::MoodCalculator.new(all_parsed, analysis: @analysis).call
+    mood = Quality::MoodCalculator.new(all_parsed).call
     Quality::MethodologyComparison.new(@analysis, mood: mood).call
 
     # Combine the now-normalised methodologies + security into one composite.
@@ -384,34 +367,7 @@ class AnalysisRunner
     Rails.logger.error e.backtrace&.first(5)&.join("\n")
   end
 
-  def generate_ai_suggestions
-    suggestion_service = Ai::SuggestionService.new
-    high_critical = @analysis.violations.where(severity: [ :high, :critical ])
-    count = high_critical.count
-    Rails.logger.info "[AnalysisRunner] Generating AI suggestions for #{count} high/critical violations"
-
-    high_critical.find_each.with_index do |violation, i|
-      Rails.logger.info "[AnalysisRunner] AI suggestion #{i + 1}/#{count}"
-      begin
-        text = suggestion_service.call(violation)
-        violation.update!(ai_suggestion: text) if text
-      rescue => e
-        Rails.logger.error "[AnalysisRunner] AI suggestion failed for violation ##{violation.id}: #{e.message}"
-      end
-    end
-  end
-
-  def generate_ai_summary
-    Rails.logger.info "[AnalysisRunner] Generating AI summary"
-    begin
-      summary = Ai::SummaryService.new.call(@analysis)
-      @analysis.update!(ai_summary: summary) if summary
-    rescue => e
-      Rails.logger.error "[AnalysisRunner] AI summary failed: #{e.message}"
-    end
-  end
-
-  def relative_path(file_path, repo_path)
-    file_path.sub(%r{\A#{Regexp.escape(repo_path)}/[^/]+/}, "")
+  def relative_path(file_path)
+    @fetcher.relative_path(file_path)
   end
 end

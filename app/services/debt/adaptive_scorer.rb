@@ -71,8 +71,8 @@ module Debt
     end
 
     def isp_score
-      methods = @metrics[:wmc] || 0
-      usage_ratio = @violation.fetch(:usage_ratio, 1.0)
+      methods = @violation[:module_methods] || 0
+      usage_ratio = @violation[:usage_ratio] || 1.0
       [ 100, (methods.to_f / 10) * 50 + (1 - usage_ratio) * 50 ].min
     end
 

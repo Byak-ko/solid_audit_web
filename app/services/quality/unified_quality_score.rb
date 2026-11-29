@@ -62,7 +62,7 @@ module Quality
     # Raw per-methodology scores (already normalised to 0..100, higher = better).
     def self.component_scores(analysis)
       {
-        sqale:    [ 100 - analysis.tdr_percent.to_f, 0 ].max.round,
+        sqale:    ComponentScores.sqale(analysis.tdr_percent),
         ck:       analysis.ck_score.to_i,
         mi:       analysis.maintainability_index.to_i,
         security: analysis.security_score.to_i,

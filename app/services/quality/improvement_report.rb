@@ -150,10 +150,7 @@ module Quality
       remaining_debt = [ @analysis.total_debt_minutes.to_i - reduction_minutes, 0 ].max
       new_tdr = development_cost > 0 ? (remaining_debt.to_f / development_cost) * 100 : 0
 
-      Debt::DebtCalculator::RATING_THRESHOLDS.each do |rating, threshold|
-        return rating if new_tdr <= threshold
-      end
-      "E"
+      Debt::DebtCalculator.rating_for(new_tdr)
     end
   end
 end
