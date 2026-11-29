@@ -1,0 +1,1 @@
+ENV["GIT_TERMINAL_PROMPT"] = "0"

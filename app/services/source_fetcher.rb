@@ -14,20 +14,35 @@ class SourceFetcher
     when "zip"
       SourceFetcher::ZipStrategy.new(analysis)
     else
-      SourceFetcher::GitStrategy.new(analysis.github_url)
+      SourceFetcher::GitStrategy.new(analysis.github_url, ref: analysis.git_ref)
     end
   end
 
-  def initialize(*)
+  def initialize(*, **)
     @tmp_dir = nil
+    @root = nil
+  end
+
+  def commit_sha
+    nil
+  end
+
+  def root
+    @root || @tmp_dir
   end
 
   def call
     acquire_source!
-    all_rb = Dir.glob(File.join(@tmp_dir, "**", "*.rb"))
-    files = self.class.filter_files(all_rb)
-    Rails.logger.info "[SourceFetcher] Found #{all_rb.size} total .rb files, #{files.size} after filtering (excluded #{all_rb.size - files.size} test/vendor files)"
-    files
+    candidates = Dir.glob("**/*.rb", base: root)
+    files = self.class.filter_files(candidates).reject { |rel| File.symlink?(File.join(root, rel)) }
+    Rails.logger.info "[SourceFetcher] Found #{candidates.size} .rb files, #{files.size} after excluding tests, vendored code and symlinks"
+    raise FetchError, "No Ruby source files were found outside test and vendor directories" if files.empty?
+
+    files.sort.map { |rel| File.join(root, rel) }
+  end
+
+  def relative_path(path)
+    path.to_s.delete_prefix("#{root}/")
   end
 
   def cleanup
@@ -37,18 +52,15 @@ class SourceFetcher
     end
   end
 
-  def repo_path
-    @tmp_dir
-  end
-
-  def self.filter_files(files)
-    files.reject do |f|
-      excluded_dir?(f) || excluded_filename?(f)
+  def self.filter_files(relative_paths)
+    relative_paths.reject do |path|
+      excluded_dir?(path) || excluded_filename?(path)
     end
   end
 
   def self.excluded_dir?(path)
-    EXCLUDED_DIRS.any? { |dir| path.include?(dir) }
+    anchored = "/#{path}"
+    EXCLUDED_DIRS.any? { |dir| anchored.include?(dir) }
   end
 
   def self.excluded_filename?(path)
