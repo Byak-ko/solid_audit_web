@@ -10,6 +10,16 @@ module ActiveSupport
     # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
     fixtures :all
 
-    # Add more helper methods to be used by all tests here...
+    def parse_ruby(source)
+      Tempfile.create([ "sample", ".rb" ]) do |f|
+        f.write(source)
+        f.flush
+        Parser::FileParser.new(f.path).call
+      end
+    end
+
+    def parsed_class(source, name)
+      parse_ruby(source).find { |c| c.name == name } or raise "class #{name} not parsed"
+    end
   end
 end
