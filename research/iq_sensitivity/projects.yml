@@ -1,0 +1,31 @@
+# Вибірка проєктів для експерименту «Чутливість інтегрального індексу якості (IQ)».
+#
+# Кожен запис фіксує конкретну версію коду (ref = тег релізу або SHA коміту),
+# тому повторний запуск дає ті самі вхідні дані. Критерії відбору:
+#   • різний розмір — від ~15 до ~1800 файлів;
+#   • різний тип — бібліотеки (library) і вебзастосунки на Rails (application);
+#   • різна «репутація» якості — активно підтримувані проєкти поряд із застарілими
+#     (paperclip — deprecated з 2018 р.) і великими легасі-кодовими базами (redmine).
+#
+# Щоб додати власний проєкт з архіву, використовуйте ключ zip замість git/ref:
+#   - name: commerce_box
+#     zip: /абсолютний/шлях/до/архіву.zip
+#     kind: application
+
+projects:
+  - { name: pundit,          git: https://github.com/varvet/pundit,          ref: v2.5.2,       kind: library }
+  - { name: kaminari,        git: https://github.com/kaminari/kaminari,      ref: v1.2.2,       kind: library }
+  - { name: sinatra,         git: https://github.com/sinatra/sinatra,        ref: v4.2.1,       kind: library }
+  - { name: rack,            git: https://github.com/rack/rack,              ref: v3.2.7,       kind: library }
+  - { name: devise,          git: https://github.com/heartcombo/devise,      ref: v5.0.4,       kind: library }
+  - { name: paperclip,       git: https://github.com/thoughtbot/paperclip,   ref: v6.1.0,       kind: library }
+  - { name: sidekiq,         git: https://github.com/sidekiq/sidekiq,        ref: v8.1.7,       kind: library }
+  - { name: pry,             git: https://github.com/pry/pry,                ref: v0.16.0,      kind: library }
+  - { name: jekyll,          git: https://github.com/jekyll/jekyll,          ref: v4.4.1,       kind: library }
+  - { name: faker,           git: https://github.com/faker-ruby/faker,       ref: v3.8.0,       kind: library }
+  - { name: errbit,          git: https://github.com/errbit/errbit,          ref: v0.11.5,      kind: application }
+  - { name: huginn,          git: https://github.com/huginn/huginn,          ref: v2026.09.22,  kind: application }
+  - { name: rubygems.org,    git: https://github.com/rubygems/rubygems.org,  ref: 36e040d0c8a3282959bff078894a5d458f991472, kind: application }
+  - { name: redmine,         git: https://github.com/redmine/redmine,        ref: 7.0.1,        kind: application }
+  - { name: spree,           git: https://github.com/spree/spree,            ref: v5.6.1,       kind: application }
+  - { name: solid_audit_web, git: https://github.com/Byak-ko/solid_audit_web, ref: e2f3f91ba8149ba96af9a99176e23ca2403358be, kind: application }

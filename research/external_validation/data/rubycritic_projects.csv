@@ -1,0 +1,17 @@
+project,rubycritic_score,modules
+pundit,91.2,13
+kaminari,85.34,16
+sinatra,80.21,42
+rack,73.79,44
+devise,82.42,53
+paperclip,80.94,55
+sidekiq,71.8,82
+pry,81.26,133
+jekyll,79.03,90
+faker,63.76,249
+errbit,84.44,75
+huginn,72.46,264
+rubygems.org,90.3,777
+redmine,77.13,642
+spree,84.73,1256
+solid_audit_web,86.61,41
