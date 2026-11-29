@@ -64,7 +64,11 @@
           <div class="exp-hypothesis">
             <div class="exp-hypothesis-head">
               <span class="exp-hypothesis-code"><%= h.code %></span>
-              <span class="exp-verdict exp-verdict--<%= h.supported ? 'yes' : 'no' %>"><%= h.supported ? "Supported" : "Not supported" %></span>
+              <% if h.supported.nil? %>
+                <span class="exp-verdict exp-verdict--info">Finding</span>
+              <% else %>
+                <span class="exp-verdict exp-verdict--<%= h.supported ? 'yes' : 'no' %>"><%= h.supported ? "Supported" : "Not supported" %></span>
+              <% end %>
             </div>
             <p class="exp-hypothesis-title"><%= h.title %></p>
             <p class="exp-hypothesis-evidence"><%= h.evidence %></p>

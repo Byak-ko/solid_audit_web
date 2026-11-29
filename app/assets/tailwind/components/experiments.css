@@ -118,6 +118,7 @@
 
 .exp-verdict--yes { @apply border-moss-200 bg-moss-50 text-moss-700; }
 .exp-verdict--no  { @apply border-clay-200 bg-clay-50 text-clay-700; }
+.exp-verdict--info { @apply border-petrol-100 bg-petrol-50 text-petrol-700; }
 
 .exp-hypothesis-title {
   @apply text-[0.9375rem] font-semibold leading-snug text-gray-900;

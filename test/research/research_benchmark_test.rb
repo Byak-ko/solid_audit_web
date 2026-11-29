@@ -47,14 +47,14 @@ class ResearchMetricBenchmarkTest < ActiveSupport::TestCase
 end
 
 class ResearchHypothesesTest < ActiveSupport::TestCase
-  test "every hypothesis gets a verdict with evidence on the thesis dataset" do
+  test "hypotheses get verdicts and research questions get findings on the thesis dataset" do
     dataset = JSON.parse(Rails.root.join("research", "iq_sensitivity", "data", "dataset.json").read)
     result = Research::IqSensitivity.new(dataset, samples: 300, bootstrap: 100).call
     stored = JSON.parse(result.to_json).deep_symbolize_keys
     verdicts = Research::Hypotheses.new(stored).call
 
-    assert_equal %w[H1 H2 H3 H6 H7 H8], verdicts.map(&:code)
-    assert verdicts.all? { |v| [ true, false ].include?(v.supported) && v.evidence.present? }
-    assert verdicts.find { |v| v.code == "H7" }.supported
+    assert_equal %w[H1 H2 H3 Q1 Q2 Q3], verdicts.map(&:code)
+    assert verdicts.first(3).all? { |v| [ true, false ].include?(v.supported) && v.evidence.present? }
+    assert verdicts.last(3).all? { |v| v.supported.nil? && v.evidence.present? }
   end
 end

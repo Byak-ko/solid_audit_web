@@ -66,10 +66,10 @@ module Research
       lo = shares.min_by(&:last)
       hi = shares.max_by(&:last)
       Verdict.new(
-        code: "H6", title: "System C&K thresholds are calibrated unevenly",
-        supported: lo[1] <= target / 2 && hi[1] >= target * 2,
+        code: "Q1", title: "How evenly do the C&K thresholds flag files?",
+        supported: nil,
         evidence: "files flagged “warning” or worse: #{pct(lo[1])} for #{lo[0]} up to #{pct(hi[1])} for #{hi[0]} (target #{pct(target, 0)})",
-        criterion: "Some metric flags at most half and some at least twice the target share of files"
+        criterion: "Exploratory question: shares close to the target mean evenly calibrated thresholds"
       )
     end
 
@@ -81,11 +81,11 @@ module Research
       others = %w[wmc cbo lcom4 dit rfc debt_minutes].map { |m| labels.index(m) }
       partial = %w[mi halstead_bugs].flat_map { |m| others.map { |j| c[:partial_loc][labels.index(m)][j].to_f.abs } }.max
       Verdict.new(
-        code: "H7", title: "MI and Halstead mostly measure file size",
-        supported: size.("mi").abs >= 0.8 && size.("halstead_bugs").abs >= 0.8 && partial < 0.3,
+        code: "Q2", title: "How much do MI and Halstead depend on file size?",
+        supported: nil,
         evidence: "ρ(MI, LOC) = #{num(size.('mi'))}, ρ(B, LOC) = #{num(size.('halstead_bugs'))}; " \
                   "largest |ρ| with C&K and debt once LOC is controlled = #{num(partial)}",
-        criterion: "|ρ| with LOC ≥ 0.8 and every partial |ρ| with C&K metrics and debt < 0.3"
+        criterion: "Exploratory question: strong correlation with LOC and weak partial correlations mean the component mostly measures size"
       )
     end
 
@@ -93,11 +93,11 @@ module Research
       rho = @r[:variants][:summary].to_h { |v| [ v[:key], v[:size_rho] ] }
       return if rho["B0"].nil? || rho["V3"].nil?
       Verdict.new(
-        code: "H8", title: "IQ penalises size mainly through the security penalty",
-        supported: rho["B0"].to_f <= -0.5 && rho["V3"].to_f.abs < 0.3,
+        code: "Q3", title: "What links IQ to project size?",
+        supported: nil,
         evidence: "ρ(LOC, IQ) = #{num(rho['B0'])} in the system, #{num(rho['V3'])} with size-adjusted security, " \
                   "#{num(rho['V7'])} with calibrated thresholds as well",
-        criterion: "ρ(LOC, IQ) ≤ −0.5 in the system and |ρ| < 0.3 once the security penalty is scaled to size"
+        criterion: "Exploratory question: compares ρ(LOC, IQ) across model configurations"
       )
     end
   end

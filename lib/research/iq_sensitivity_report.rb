@@ -350,7 +350,7 @@ module Research
       ck = @r[:variants][:summary].to_h { |v| [ v[:key], v[:component_sd][:ck] ] }
       ck_distinct = @r[:variants][:projects].group_by { |v| v[:key] }.transform_values { |vs| vs.map { |v| v[:scores][:ck].round }.uniq.size }
 
-      [ "## Показники для перевірки гіпотез", "",
+      [ "## Показники для перевірки гіпотез і дослідницьких питань", "",
         "- **H1** (ефективні ваги компонент відрізняються від номінальних): найбільший розрив — #{LABELS[gap[:component].to_sym]}: " \
         "номінальна #{pct(gap[:nominal], 0)}, ефективна #{pct(gap[:effective])} (95 % ДІ #{pct(gap[:ci_low])} … #{pct(gap[:ci_high])}).",
         "- **H2** (рейтинг стійкий до помірної зміни ваг): при δ = ±25 % мінімальне τ = #{num(oat25.map { |o| o[:tau] }.min, 3)}, " \
@@ -372,11 +372,11 @@ module Research
       size_of = ->(m) { c[:pooled][c[:labels].index(m)][loc] }
       partial = %w[mi halstead_bugs].flat_map { |m| i = c[:labels].index(m); %w[wmc cbo lcom4 dit rfc debt_minutes].map { |o| c[:partial_loc][i][c[:labels].index(o)].abs } }.max
       rho = @r[:variants][:summary].to_h { |v| [ v[:key], v[:size_rho] ] }
-      [ "- **H6** (пороги C&K відкалібровані нерівномірно): частка файлів зі статусом «увага» і гірше — від #{pct(lo[1])} (#{lo[0]}) до #{pct(hi[1])} (#{hi[0]}) " \
+      [ "- **Q1** (наскільки рівномірно пороги C&K позначають файли): частка файлів зі статусом «увага» і гірше — від #{pct(lo[1])} (#{lo[0]}) до #{pct(hi[1])} (#{hi[0]}) " \
         "за цільової #{pct(b[:target_shares][:warning], 0)}.",
-        "- **H7** (MI і Халстед відображають обсяг файлу): ρ(MI, LOC) = #{num(size_of.("mi"), 2)}, ρ(B, LOC) = #{num(size_of.("halstead_bugs"), 2)}; " \
+        "- **Q2** (наскільки MI і Халстед залежать від обсягу файлу): ρ(MI, LOC) = #{num(size_of.("mi"), 2)}, ρ(B, LOC) = #{num(size_of.("halstead_bugs"), 2)}; " \
         "після контролю обсягу найбільша |ρ| з метриками C&K і боргом — #{num(partial, 2)}.",
-        "- **H8** (зв’язок IQ з розміром спричинений штрафом безпеки): ρ(LOC, IQ) = #{num(rho['B0'], 2)} у системі, #{num(rho['V3'], 2)} після нормування штрафу (V3), " \
+        "- **Q3** (чим зумовлений зв’язок IQ з розміром проєкту): ρ(LOC, IQ) = #{num(rho['B0'], 2)} у системі, #{num(rho['V3'], 2)} після нормування штрафу (V3), " \
         "#{num(rho['V7'], 2)} разом із відкаліброваними порогами (V7)." ]
     end
 
