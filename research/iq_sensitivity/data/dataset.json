@@ -1,7 +1,7 @@
 {
   "experiment": "iq_sensitivity",
-  "created_at": "2026-11-29T10:37:59Z",
-  "analyzer_version": "96bfe3d",
+  "created_at": "2026-11-29T11:27:26Z",
+  "analyzer_version": "ee7dabd",
   "weights": {
     "sqale": 0.3,
     "ck": 0.25,
@@ -17,7 +17,7 @@
       "source": "https://github.com/varvet/pundit",
       "ref": "v2.5.2",
       "commit_sha": "2d665d67a26f794987df926e49676948fe115289",
-      "analysis_id": 140,
+      "analysis_id": 156,
       "files": 13,
       "loc": 424,
       "violations": 5,
@@ -37,8 +37,8 @@
         "halstead": 90
       },
       "uqi": 80,
-      "duration_s": 1.03,
-      "analyzed_at": "2026-11-29T10:37:00Z",
+      "duration_s": 1.14,
+      "analyzed_at": "2026-11-29T11:26:17Z",
       "file_reports": [
         {
           "file_path": "lib/generators/pundit/install/install_generator.rb",
@@ -217,7 +217,7 @@
       "source": "https://github.com/kaminari/kaminari",
       "ref": "v1.2.2",
       "commit_sha": "508caf4653b2ea7f4264680c9af28aa5105551ff",
-      "analysis_id": 141,
+      "analysis_id": 157,
       "files": 16,
       "loc": 775,
       "violations": 14,
@@ -237,8 +237,8 @@
         "halstead": 76
       },
       "uqi": 72,
-      "duration_s": 0.93,
-      "analyzed_at": "2026-11-29T10:37:01Z",
+      "duration_s": 1.06,
+      "analyzed_at": "2026-11-29T11:26:18Z",
       "file_reports": [
         {
           "file_path": "kaminari-actionview/lib/kaminari/actionview/action_view_extension.rb",
@@ -456,7 +456,7 @@
       "source": "https://github.com/sinatra/sinatra",
       "ref": "v4.2.1",
       "commit_sha": "599a007a779dc9940e49f34e9077220f4c209f4b",
-      "analysis_id": 142,
+      "analysis_id": 158,
       "files": 42,
       "loc": 4136,
       "violations": 43,
@@ -476,8 +476,8 @@
         "halstead": 69
       },
       "uqi": 66,
-      "duration_s": 1.36,
-      "analyzed_at": "2026-11-29T10:37:02Z",
+      "duration_s": 1.55,
+      "analyzed_at": "2026-11-29T11:26:20Z",
       "file_reports": [
         {
           "file_path": "lib/sinatra/base.rb",
@@ -1033,7 +1033,7 @@
       "source": "https://github.com/rack/rack",
       "ref": "v3.2.7",
       "commit_sha": "70d2e1046789a70e240e01b9ac0b3ffc9b26d33f",
-      "analysis_id": 143,
+      "analysis_id": 159,
       "files": 44,
       "loc": 5551,
       "violations": 64,
@@ -1053,8 +1053,8 @@
         "halstead": 67
       },
       "uqi": 68,
-      "duration_s": 1.82,
-      "analyzed_at": "2026-11-29T10:37:04Z",
+      "duration_s": 2.13,
+      "analyzed_at": "2026-11-29T11:26:22Z",
       "file_reports": [
         {
           "file_path": "lib/rack/auth/abstract/handler.rb",
@@ -1636,7 +1636,7 @@
       "source": "https://github.com/heartcombo/devise",
       "ref": "v5.0.4",
       "commit_sha": "9ea459de9aec5f1217ad738c58e0d23fb9f5beaa",
-      "analysis_id": 144,
+      "analysis_id": 160,
       "files": 53,
       "loc": 3485,
       "violations": 40,
@@ -1656,8 +1656,8 @@
         "halstead": 82
       },
       "uqi": 58,
-      "duration_s": 1.27,
-      "analyzed_at": "2026-11-29T10:37:05Z",
+      "duration_s": 1.45,
+      "analyzed_at": "2026-11-29T11:26:23Z",
       "file_reports": [
         {
           "file_path": "app/controllers/devise/confirmations_controller.rb",
@@ -2356,7 +2356,7 @@
       "source": "https://github.com/thoughtbot/paperclip",
       "ref": "v6.1.0",
       "commit_sha": "acbb03f76da032d9d5eca0adcc32c8bee9f5ab60",
-      "analysis_id": 145,
+      "analysis_id": 161,
       "files": 55,
       "loc": 3249,
       "violations": 38,
@@ -2376,8 +2376,8 @@
         "halstead": 79
       },
       "uqi": 63,
-      "duration_s": 1.22,
-      "analyzed_at": "2026-11-29T10:37:06Z",
+      "duration_s": 1.41,
+      "analyzed_at": "2026-11-29T11:26:25Z",
       "file_reports": [
         {
           "file_path": "lib/generators/paperclip/paperclip_generator.rb",
@@ -3102,7 +3102,7 @@
       "source": "https://github.com/sidekiq/sidekiq",
       "ref": "v8.1.7",
       "commit_sha": "1bb4aa06e5aa178a114a5e855f9f3d5c24f6c61b",
-      "analysis_id": 146,
+      "analysis_id": 162,
       "files": 82,
       "loc": 7324,
       "violations": 115,
@@ -3122,8 +3122,8 @@
         "halstead": 68
       },
       "uqi": 62,
-      "duration_s": 2.31,
-      "analyzed_at": "2026-11-29T10:37:09Z",
+      "duration_s": 2.13,
+      "analyzed_at": "2026-11-29T11:26:27Z",
       "file_reports": [
         {
           "file_path": "examples/por.rb",
@@ -4199,7 +4199,7 @@
       "source": "https://github.com/pry/pry",
       "ref": "v0.16.0",
       "commit_sha": "5a267df08ad6a69dcb890733a2765b47585439c8",
-      "analysis_id": 147,
+      "analysis_id": 163,
       "files": 133,
       "loc": 9255,
       "violations": 132,
@@ -4219,8 +4219,8 @@
         "halstead": 77
       },
       "uqi": 56,
-      "duration_s": 1.88,
-      "analyzed_at": "2026-11-29T10:37:11Z",
+      "duration_s": 2.13,
+      "analyzed_at": "2026-11-29T11:26:29Z",
       "file_reports": [
         {
           "file_path": "lib/pry/basic_object.rb",
@@ -5959,7 +5959,7 @@
       "source": "https://github.com/jekyll/jekyll",
       "ref": "v4.4.1",
       "commit_sha": "1f319fb273b6cdf876bc6edd38d7477935cdda8c",
-      "analysis_id": 148,
+      "analysis_id": 164,
       "files": 90,
       "loc": 6805,
       "violations": 103,
@@ -5979,8 +5979,8 @@
         "halstead": 75
       },
       "uqi": 59,
-      "duration_s": 1.85,
-      "analyzed_at": "2026-11-29T10:37:13Z",
+      "duration_s": 2.1,
+      "analyzed_at": "2026-11-29T11:26:31Z",
       "file_reports": [
         {
           "file_path": "benchmark/path-manager.rb",
@@ -7160,7 +7160,7 @@
       "source": "https://github.com/faker-ruby/faker",
       "ref": "v3.8.0",
       "commit_sha": "e48d35f4fa0d4bda8257975d9549e4d9422a0ba4",
-      "analysis_id": 149,
+      "analysis_id": 165,
       "files": 249,
       "loc": 8163,
       "violations": 4,
@@ -7180,8 +7180,8 @@
         "halstead": 83
       },
       "uqi": 65,
-      "duration_s": 2.17,
-      "analyzed_at": "2026-11-29T10:37:15Z",
+      "duration_s": 2.21,
+      "analyzed_at": "2026-11-29T11:26:33Z",
       "file_reports": [
         {
           "file_path": "lib/faker.rb",
@@ -10428,7 +10428,7 @@
       "source": "https://github.com/errbit/errbit",
       "ref": "v0.11.5",
       "commit_sha": "fa7ae712a89b115c0229675642bbe4eb2b9cfc9b",
-      "analysis_id": 150,
+      "analysis_id": 166,
       "files": 75,
       "loc": 2980,
       "violations": 46,
@@ -10448,8 +10448,8 @@
         "halstead": 78
       },
       "uqi": 67,
-      "duration_s": 1.62,
-      "analyzed_at": "2026-11-29T10:37:16Z",
+      "duration_s": 2.0,
+      "analyzed_at": "2026-11-29T11:26:38Z",
       "file_reports": [
         {
           "file_path": "app/controllers/api/v1/comments_controller.rb",
@@ -11434,7 +11434,7 @@
       "source": "https://github.com/huginn/huginn",
       "ref": "v2026.09.22",
       "commit_sha": "07163d4fbc3e8667dd68d711530e838677f88cf4",
-      "analysis_id": 151,
+      "analysis_id": 167,
       "files": 264,
       "loc": 19084,
       "violations": 260,
@@ -11455,7 +11455,7 @@
       },
       "uqi": 64,
       "duration_s": 3.53,
-      "analyzed_at": "2026-11-29T10:37:23Z",
+      "analyzed_at": "2026-11-29T11:26:42Z",
       "file_reports": [
         {
           "file_path": "app/concerns/agent_controller_concern.rb",
@@ -14897,7 +14897,7 @@
       "source": "https://github.com/rubygems/rubygems.org",
       "ref": "36e040d0c8a3282959bff078894a5d458f991472",
       "commit_sha": "36e040d0c8a3282959bff078894a5d458f991472",
-      "analysis_id": 152,
+      "analysis_id": 168,
       "files": 777,
       "loc": 21436,
       "violations": 265,
@@ -14917,8 +14917,8 @@
         "halstead": 78
       },
       "uqi": 63,
-      "duration_s": 5.54,
-      "analyzed_at": "2026-11-29T10:37:28Z",
+      "duration_s": 5.41,
+      "analyzed_at": "2026-11-29T11:26:47Z",
       "file_reports": [
         {
           "file_path": "app/avo/actions/add_owner.rb",
@@ -25029,7 +25029,7 @@
       "source": "https://github.com/redmine/redmine",
       "ref": "7.0.1",
       "commit_sha": "752772866745192659850a632cd2c7a159856994",
-      "analysis_id": 153,
+      "analysis_id": 169,
       "files": 642,
       "loc": 44226,
       "violations": 474,
@@ -25049,8 +25049,8 @@
         "halstead": 66
       },
       "uqi": 55,
-      "duration_s": 7.03,
-      "analyzed_at": "2026-11-29T10:37:35Z",
+      "duration_s": 13.48,
+      "analyzed_at": "2026-11-29T11:27:01Z",
       "file_reports": [
         {
           "file_path": "app/controllers/account_controller.rb",
@@ -33406,7 +33406,7 @@
       "source": "https://github.com/spree/spree",
       "ref": "v5.6.1",
       "commit_sha": "95739365949b0c78dd3a8bde4d59f642b84f68e5",
-      "analysis_id": 154,
+      "analysis_id": 170,
       "files": 1256,
       "loc": 55386,
       "violations": 792,
@@ -33426,8 +33426,8 @@
         "halstead": 77
       },
       "uqi": 54,
-      "duration_s": 19.19,
-      "analyzed_at": "2026-11-29T10:37:57Z",
+      "duration_s": 21.64,
+      "analyzed_at": "2026-11-29T11:27:25Z",
       "file_reports": [
         {
           "file_path": "spree/admin/app/controllers/concerns/spree/admin/analytics_concern.rb",
@@ -49763,9 +49763,9 @@
       "name": "solid_audit_web",
       "kind": "application",
       "source": "https://github.com/Byak-ko/solid_audit_web",
-      "ref": "e2f3f91ba8149ba96af9a99176e23ca2403358be",
-      "commit_sha": "e2f3f91ba8149ba96af9a99176e23ca2403358be",
-      "analysis_id": 155,
+      "ref": "a187b71bde628a5f1776ad3477cf2b77235a00e7",
+      "commit_sha": "a187b71bde628a5f1776ad3477cf2b77235a00e7",
+      "analysis_id": 171,
       "files": 41,
       "loc": 1588,
       "violations": 18,
@@ -49785,8 +49785,8 @@
         "halstead": 67
       },
       "uqi": 71,
-      "duration_s": 1.15,
-      "analyzed_at": "2026-11-29T10:37:59Z",
+      "duration_s": 1.14,
+      "analyzed_at": "2026-11-29T11:27:26Z",
       "file_reports": [
         {
           "file_path": "app/controllers/analyses_controller.rb",
