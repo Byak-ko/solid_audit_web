@@ -8,13 +8,6 @@ module Debt
       "dip" => 30
     }.freeze
 
-    # Each contextual factor adds a small bonus (0..0.5) that is then averaged.
-    # The average is added to 1, so the final contextual multiplier sits between
-    # 1.0 (no contextual bonus) and 1.5 (everything maxed out). Combined with
-    # severity (max ×2.0) this caps a critical SRP fix at ≈3 hours and a high
-    # SRP fix at ≈2.25 hours, regardless of project size — matching empirical
-    # remediation studies. The previous purely multiplicative chain inflated
-    # those fixes to 8+ hours for large repositories.
     BONUS_CEILING = 0.5
 
     def initialize(violation, file_metrics, project_stats: {})

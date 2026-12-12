@@ -1,5 +1,4 @@
 module Quality
-  # Empirically validated bands from Chidamber & Kemerer / NASA / SEI literature.
   # Each band returns :good / :warning / :critical for a given metric value.
   module CkThresholds
     THRESHOLDS = {
